@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English</title>
+<meta name="description" content="How do robots see? A plain guide to object detection, segmentation, depth estimation and pose estimation, and where each one fails in the real world.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/how-robot-vision-works-detection-and-segmentation">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English"><meta property="og:description" content="How do robots see? A plain guide to object detection, segmentation, depth estimation and pose estimation, and where each one fails in the real world."><meta property="og:url" content="https://robotintelligence.bot/articles/how-robot-vision-works-detection-and-segmentation">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English"><meta name="twitter:description" content="How do robots see? A plain guide to object detection, segmentation, depth estimation and pose estimation, and where each one fails in the real world."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English", "description": "How do robots see? A plain guide to object detection, segmentation, depth estimation and pose estimation, and where each one fails in the real world.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/how-robot-vision-works-detection-and-segmentation", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Perception</div><h1>How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">A camera gives a robot millions of numbers per frame. Robot vision is the work of turning those numbers into facts a machine can act on: what is in the scene, where it is, and how far away it sits. This guide covers the main tasks and their limits.</p>
+<h2>From pixels to meaning</h2>
+<p>An image is a grid of brightness and color values. It has no objects in it, only patterns. Vision software learns to link patterns to concepts. Modern systems mostly use neural networks trained on large sets of labeled images, and they output structured results rather than raw pictures.</p><p>Different robot jobs need different outputs, so vision is split into several tasks.</p>
+<h2>Classification and detection</h2>
+<p>Classification answers one question about a whole image, such as whether it shows a cup. That is rarely enough for a robot. Object detection finds each object and draws a box around it with a label and a confidence score. A pick-and-place robot uses detection to find parts on a conveyor. A mobile robot uses it to spot people, doors and pallets.</p><p>Detection is fast and robust, but a box is a rough shape. It tells the robot roughly where something is, not exactly which pixels belong to it.</p>
+<h2>Segmentation</h2>
+<p>Semantic segmentation labels every pixel with a class, such as floor, wall or person. Instance segmentation goes further and separates individual objects of the same class, so two boxes on a shelf become two separate masks. Masks matter for grasping, because the robot needs the real outline of an item, and for navigation, where it needs to know which pixels are drivable floor.</p>
+<h2>Depth</h2>
+<p>Robots need distance, and a single image does not contain it directly. Stereo cameras estimate depth from the small shift between two views, the way human eyes do. Time-of-flight and structured-light sensors measure depth actively. Neural networks can also guess depth from a single image, using learned cues about size and perspective. These guesses are useful but less reliable for exact measurements.</p><p>Combining color with depth gives the robot a three-dimensional view of the scene.</p>
+<h2>Pose estimation and tracking</h2>
+<p>For manipulation, the robot often needs the six-degree pose of an object: its position in three directions and its rotation about three axes. Pose estimation compares what the camera sees with a known model of the object. Tracking follows objects over time, so the robot can keep working on a part that is moving or being handed to it.</p>
+<h2>Where vision fails</h2>
+<p>Vision systems are sensitive to conditions they were not trained on. Glare, shadows, reflective metal, transparent plastic and cluttered piles all cause errors. A model trained on one factory may drop in accuracy in another, because of lighting or camera position. Teams reduce these problems with controlled lighting, calibrated cameras, varied training data, and checks that reject low-confidence results instead of acting on them.</p>
+<h2>Choosing an approach</h2>
+<p>For a fixed task in a controlled space, a simple detector with good lighting often beats a large general model. For open-ended environments, larger models trained on broad data handle surprises better but need more computing power. In either case, measure performance on images from your own site, not only on published benchmarks.</p>
+<h2>Common questions</h2>
+<p>Do robots need a neural network for vision? Not for every job. Fixed barcodes, markers and high-contrast parts can be found with classical image processing, which is fast, cheap and easy to verify. Neural networks pay off when objects vary, backgrounds are cluttered or lighting changes.</p><p>How much training data is needed? A fine-tuned detector for a few object types can work with hundreds of labeled images, if they reflect the real scene. A model meant to handle thousands of item types needs far more, or a pretrained base model.</p><p>How is accuracy checked? By running the system on a held-out set of images from the real site, counting missed and false detections, and reviewing the failures by eye. Checking regularly after deployment catches drift when products or lighting change.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/how-robots-sense-the-world-sensors-guide">How Robots Sense the World: Cameras, Lidar, Force Sensors and More</a></li><li><a href="/articles/robot-grasping-and-manipulation-explained">Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard</a></li><li><a href="/articles/lidar-vs-camera-vs-radar-for-autonomous-robots">Lidar vs Camera vs Radar: Choosing Sensors for Autonomous Robots</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
