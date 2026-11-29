@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks</title>
+<meta name="description" content="GPS does not work inside buildings. See how indoor robots localize and navigate using lidar maps, visual landmarks, wheel odometry, beacons and floor markers.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/how-robots-navigate-indoors-without-gps">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks"><meta property="og:description" content="GPS does not work inside buildings. See how indoor robots localize and navigate using lidar maps, visual landmarks, wheel odometry, beacons and floor markers."><meta property="og:url" content="https://robotintelligence.bot/articles/how-robots-navigate-indoors-without-gps">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks"><meta name="twitter:description" content="GPS does not work inside buildings. See how indoor robots localize and navigate using lidar maps, visual landmarks, wheel odometry, beacons and floor markers."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks", "description": "GPS does not work inside buildings. See how indoor robots localize and navigate using lidar maps, visual landmarks, wheel odometry, beacons and floor markers.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/how-robots-navigate-indoors-without-gps", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Navigation</div><h1>How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Satellite signals are weak or absent inside buildings, so indoor robots need other ways to know where they are. Several methods exist, and each trades cost, setup effort and flexibility differently.</p>
+<h2>Why GPS fails indoors</h2>
+<p>GPS relies on faint radio signals from satellites. Walls and roofs block or distort them, and even outdoors, tall buildings cause errors. Standard accuracy of several meters is also too coarse for a robot that must pass through a doorway or stop at a shelf.</p>
+<h2>Dead reckoning</h2>
+<p>The simplest method counts wheel rotations and uses inertial sensors to estimate how far the robot moved and turned. It works instantly and needs no infrastructure. Errors accumulate, because wheels slip and sensors drift, so position gets worse over distance. It is rarely used alone, and mostly serves as the short-term backbone for other methods.</p>
+<h2>Map-based localization</h2>
+<p>Many robots store a map and match live lidar scans against it to find where they are. If the map was built earlier by SLAM, the robot can localize at start-up and correct drift continuously. This needs no changes to the building, and works well in stable spaces. Frequently rearranged areas can confuse it, so maps are refreshed or the system tolerates moving objects.</p>
+<h2>Visual landmarks</h2>
+<p>Cameras can recognize features in the scene, such as door frames, signs and shelf patterns, and use them as references. Fiducial markers, printed square codes placed on walls or ceilings, give very reliable position fixes at low cost. Ceiling-facing cameras are used in some warehouses, since ceilings change little.</p>
+<h2>Beacons and radio</h2>
+<p>Ultra-wideband radio tags measure distance to fixed anchors with accuracy of tens of centimeters. Bluetooth beacons and Wi-Fi signal strength give coarser results, useful for zone-level location. These methods require installing hardware, and metal and people can disturb signals, but they work in places where visual features are weak.</p>
+<h2>Floor-based guidance</h2>
+<p>Older systems follow magnetic tape or painted lines on the floor, and some use embedded markers. They are dependable and simple, with the cost of fixed routes. Changing a path means changing the floor, which is why free-navigation robots have been replacing them.</p>
+<h2>Putting it together</h2>
+<p>Practical robots fuse several sources: dead reckoning for smooth motion, lidar map matching for drift correction, and markers or beacons where precision is critical, such as docking at a charger. Good designs also include a recovery behavior for when the robot gets lost, like moving to a known marker or asking for help, since every localization system fails sometimes.</p>
+<h2>Common questions</h2>
+<p>Which indoor method is cheapest to deploy? Map-based lidar localization usually needs no changes to the building, so installation is low. Beacons and markers add hardware cost, though they can improve precision in places where it matters.</p><p>What happens when the robot gets lost? Systems detect large mismatches between sensor data and the map, then slow down, search for a known landmark or ask for help. Charging docks and marked home positions give an easy reset point.</p><p>Do elevators and doors cause problems? Yes. Many buildings need integration with elevator controllers and automatic doors, or a human-assisted step. This practical detail often decides whether an indoor delivery robot works in a given building.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/slam-explained-how-robots-map-and-locate-themselves">SLAM Explained: How a Robot Builds a Map and Finds Itself on It at the Same Time</a></li><li><a href="/articles/sensor-fusion-and-kalman-filters-for-robots">Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements</a></li><li><a href="/articles/path-planning-algorithms-a-star-rrt-explained">Path Planning Algorithms Explained: A*, Dijkstra, RRT and When Robots Use Each</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
