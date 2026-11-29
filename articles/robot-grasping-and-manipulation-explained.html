@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard</title>
+<meta name="description" content="Why robot grasping is difficult, how grippers, vision and force sensing work together, and what makes some objects much harder to pick than others.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-grasping-and-manipulation-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard"><meta property="og:description" content="Why robot grasping is difficult, how grippers, vision and force sensing work together, and what makes some objects much harder to pick than others."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-grasping-and-manipulation-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard"><meta name="twitter:description" content="Why robot grasping is difficult, how grippers, vision and force sensing work together, and what makes some objects much harder to pick than others."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard", "description": "Why robot grasping is difficult, how grippers, vision and force sensing work together, and what makes some objects much harder to pick than others.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-grasping-and-manipulation-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Manipulation</div><h1>Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">People pick up objects without thinking. For a robot, grasping combines perception, planning, contact physics and fine control. It is one of the oldest open problems in robotics, and still one of the most useful to solve.</p>
+<h2>What a grasp is</h2>
+<p>A grasp is a choice of where and how a gripper touches an object so that it can lift and move it without dropping it. The choice depends on the object's shape, weight, surface and where it is going next. A good grasp for lifting a bottle may be a bad grasp for pouring from it.</p>
+<h2>Types of grippers</h2>
+<p>Parallel-jaw grippers close two fingers on an object. They are simple, strong and common in factories. Vacuum grippers use suction cups, and suit boxes and smooth surfaces, which is why warehouses use them widely. Soft and adaptive grippers conform to irregular shapes. Multi-fingered hands copy the flexibility of a human hand, but are costly and hard to control. Picking the gripper often solves half the problem.</p>
+<h2>Finding where to grasp</h2>
+<p>The robot first locates the object with cameras or depth sensors, then proposes candidate grasps. Classical methods compute them from a three-dimensional model of the object. Learning-based methods look at a depth image and score possible grasp positions directly, and can work on objects never seen before. The system then picks the highest-scoring grasp that the arm can reach without collision.</p>
+<h2>Contact and force</h2>
+<p>Once the gripper touches the object, physics takes over. Friction, weight distribution and small slips decide whether the object stays in the hand. Force and torque sensors in the wrist, and tactile sensors in the fingers, let the robot notice a slip and tighten its grip. Controlling force matters as much as position: too little drops the item, too much crushes it.</p>
+<h2>Hard cases</h2>
+<p>Transparent and shiny objects confuse depth sensors. Deformable things like bags, cables and cloth have no fixed shape. Piles of items hide each other, so the robot must decide what to pick first. Very small parts need high precision. In logistics, the sheer variety of products makes a hand-tuned approach impractical, which is why learning is common there.</p>
+<h2>Beyond picking</h2>
+<p>Manipulation includes more than grasping. Placing an object accurately, inserting a peg into a hole, opening a door, or using a tool all require controlling contact over time. Techniques such as compliance control let the arm give way slightly, so small position errors do not cause jams.</p>
+<h2>Measuring success</h2>
+<p>A grasp success rate under ideal lab conditions says little. Useful numbers cover many object types, how long each pick takes, how often the robot needs human help, and what happens when a pick fails. A system that picks ninety-nine of a hundred items but cannot recover from the last one may still need a person nearby.</p>
+<h2>Common questions</h2>
+<p>Why do warehouses use suction so often? Suction cups handle many cardboard boxes and plastic bags with one simple tool, and a single device can pick a wide range of products. Items with holes, rough surfaces or soft wrapping can still fail.</p><p>Do robot hands need touch sensing? For precise or delicate work, yes. Touch lets a robot notice slip, measure contact and adjust grip. For rigid, well-known parts in fixed positions, many factory cells work well without it.</p><p>How long does it take to set up a new pick? With a learning-based picker, it can be minutes to days depending on the product and the gripper. With hand-tuned programs it may take longer. Time to add new items is a good question to ask any vendor.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/how-robot-vision-works-detection-and-segmentation">How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English</a></li><li><a href="/articles/path-planning-algorithms-a-star-rrt-explained">Path Planning Algorithms Explained: A*, Dijkstra, RRT and When Robots Use Each</a></li><li><a href="/articles/how-robots-sense-the-world-sensors-guide">How Robots Sense the World: Cameras, Lidar, Force Sensors and More</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
