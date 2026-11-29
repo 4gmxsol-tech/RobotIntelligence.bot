@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Evaluate Robot Intelligence: Benchmarks, Success Rates and What Demos Hide</title>
+<meta name="description" content="How to judge claims about robot intelligence. Learn which metrics matter, how benchmarks work, what demo videos leave out, and questions to ask any vendor.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/how-to-evaluate-robot-intelligence-benchmarks-and-metrics">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="How to Evaluate Robot Intelligence: Benchmarks, Success Rates and What Demos Hide"><meta property="og:description" content="How to judge claims about robot intelligence. Learn which metrics matter, how benchmarks work, what demo videos leave out, and questions to ask any vendor."><meta property="og:url" content="https://robotintelligence.bot/articles/how-to-evaluate-robot-intelligence-benchmarks-and-metrics">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Evaluate Robot Intelligence: Benchmarks, Success Rates and What Demos Hide"><meta name="twitter:description" content="How to judge claims about robot intelligence. Learn which metrics matter, how benchmarks work, what demo videos leave out, and questions to ask any vendor."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Evaluate Robot Intelligence: Benchmarks, Success Rates and What Demos Hide", "description": "How to judge claims about robot intelligence. Learn which metrics matter, how benchmarks work, what demo videos leave out, and questions to ask any vendor.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/how-to-evaluate-robot-intelligence-benchmarks-and-metrics", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Evaluation</div><h1>How to Evaluate Robot Intelligence: Benchmarks, Success Rates and What Demos Hide</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Robot demonstrations are easy to film and hard to interpret. A clip of a robot folding laundry says little about how it performs on the hundredth try, in a different room, with a different towel. Good evaluation asks what was tested, how often and under what conditions.</p>
+<h2>Start with success rate</h2>
+<p>The most useful number is how often the robot completes the task. It needs a clear definition of success, a count of trials, and the setup used. Ninety percent over ten trials is weak evidence. The same rate over several hundred trials across varied conditions is much stronger. Ask for confidence ranges, or at least the raw counts, so you can see the uncertainty.</p>
+<h2>Look at variation</h2>
+<p>A robot tested in one fixed arrangement may fail when an object moves a few centimeters or the light changes. Good tests vary object types, positions, lighting, backgrounds and people nearby. They also include unseen cases not present in training. Generalization is the real question, and a single scene cannot answer it.</p>
+<h2>Time, cost and effort</h2>
+<p>Success alone is not enough. A robot that completes a pick in forty seconds may be too slow to be useful. Track cycle time, throughput, energy use, how often a human must intervene and how long it takes to set up a new task. Interventions per hour is a practical measure that exposes hidden human help.</p>
+<h2>Benchmarks and their limits</h2>
+<p>Shared benchmarks let teams compare methods on the same tasks, in simulation or on standard hardware setups. They give fair comparisons and reproducible results. They also invite overfitting, where methods are tuned to the test and do not carry over to real use. Simulated benchmarks hide the sim-to-real gap, so results there are a starting point, not proof.</p>
+<h2>What demos leave out</h2>
+<p>A video shows the best take. It may be sped up, edited, remotely operated or run in a staged environment. Questions to ask: Was it autonomous? Was it a single take? Was the scene prepared in advance? What happened on the failed attempts? Honest teams share failure videos and describe the human role plainly.</p>
+<h2>Safety and reliability metrics</h2>
+<p>For robots working near people, measure the rate of unsafe events, the stopping distance, and behavior when sensors fail. Reliability over long runs also matters: mean time between failures, recovery from errors, and performance after hours of use. A system that works in the first hour may drift or overheat in the eighth.</p>
+<h2>A short checklist</h2>
+<p>Ask for the number of trials, the variation in conditions, the definition of success, the intervention rate, the failure modes and the hardware used. Ask whether results come from the real robot or simulation. Run your own pilot on your own site before committing, because that is the only test that matches your actual conditions.</p>
+<h2>Common questions</h2>
+<p>What is a good success rate? It depends on the cost of failure. For a task where errors are harmless and cheap to retry, eighty or ninety percent with automatic retry may be fine. For safety-critical work, the standard is far higher and the failure behavior matters more than the average.</p><p>Should I trust published benchmark rankings? As a guide to the research field, yes. As a purchase decision, no. Benchmarks rarely match your objects, space and lighting.</p><p>How long should a pilot run? Long enough to see variation: different shifts, product batches and lighting, plus some bad days. A few weeks is common, with logs of every intervention and failure.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/sim-to-real-gap-explained">The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life</a></li><li><a href="/articles/large-language-models-in-robots-what-they-can-and-cannot-do">Large Language Models in Robots: What They Can Do and What They Cannot</a></li><li><a href="/articles/robot-safety-and-human-robot-collaboration">Robot Safety and Human-Robot Collaboration: How Machines Share Space With People</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
