@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud</title>
+<meta name="description" content="Why robots run AI models on-device, what hardware they use, how models are shrunk to fit, and when a cloud connection still makes sense.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/edge-ai-for-robots-running-models-on-device">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud"><meta property="og:description" content="Why robots run AI models on-device, what hardware they use, how models are shrunk to fit, and when a cloud connection still makes sense."><meta property="og:url" content="https://robotintelligence.bot/articles/edge-ai-for-robots-running-models-on-device">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud"><meta name="twitter:description" content="Why robots run AI models on-device, what hardware they use, how models are shrunk to fit, and when a cloud connection still makes sense."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud", "description": "Why robots run AI models on-device, what hardware they use, how models are shrunk to fit, and when a cloud connection still makes sense.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/edge-ai-for-robots-running-models-on-device", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Robot AI</div><h1>Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">A robot cannot always wait for a server to answer. Edge AI means running the models on the robot itself. It reduces delay, works without a network and keeps data local, but it forces tradeoffs in model size and power.</p>
+<h2>Why on-device</h2>
+<p>Latency is the first reason. A round trip to a data center may take tens or hundreds of milliseconds, and it varies. A robot avoiding an obstacle or adjusting its grip needs fast, predictable answers. Reliability is the second: warehouses, farms, mines and basements have poor connectivity. Privacy and cost also matter, since streaming video from many robots uses bandwidth and sends sensitive images off-site.</p>
+<h2>Hardware</h2>
+<p>Robots use embedded computers with a mix of processors. Central processors handle general code. Graphics processors run neural networks in parallel. Dedicated accelerators, sometimes called neural processing units, run common model operations with less power. Power and heat are hard limits, because a battery-powered robot cannot carry a large cooling system. Designers choose hardware by measured performance per watt on their own models.</p>
+<h2>Making models smaller</h2>
+<p>Several techniques shrink a model. Quantization stores numbers with fewer bits, such as eight instead of thirty-two, which cuts memory and speeds up inference with small accuracy loss. Pruning removes connections that contribute little. Distillation trains a small model to copy the outputs of a large one. Efficient architectures are designed from the start to use less computing. Compilers then optimize the model for the specific chip.</p>
+<h2>Splitting the work</h2>
+<p>Few systems are purely local or purely cloud. A common pattern keeps fast perception and control on the robot and sends heavy, slow tasks to the cloud: updating maps, training new models from fleet data, or answering open-ended questions. The robot must keep working safely if the connection drops, so cloud features should add capability rather than be required for basic operation.</p>
+<h2>Timing guarantees</h2>
+<p>For control loops, average speed is not enough. Worst-case time matters. Teams measure the slowest runs and leave margin. Real-time operating settings, separate processor cores for critical tasks and simple fallback behaviors help ensure a late model result does not cause a failure.</p>
+<h2>Updating models in the field</h2>
+<p>A fleet of robots needs safe update paths: signed model files, staged rollouts to a few units first, and a way to roll back. Logs of surprising inputs can be sent back for retraining, with attention to privacy rules. Version tracking is vital, since a behavior change may be traced to a model update.</p>
+<h2>Choosing a setup</h2>
+<p>Start from the deadlines your tasks impose, then pick the smallest model that meets accuracy on your own data, and test it on the target hardware early. Benchmark numbers from a desktop graphics card rarely match what a power-limited module achieves in a closed enclosure at high temperature.</p>
+<h2>Common questions</h2>
+<p>Is on-device always better than cloud? No. It is better for fast, safety-relevant and offline work. The cloud is better for heavy computation that is not time-critical and for pooling data across a fleet. Most robots use both.</p><p>How much accuracy is lost when shrinking a model? Often one or two percentage points or less for careful eight-bit quantization, though it depends on the model and task. The only reliable way to know is to measure on your own data.</p><p>What about battery life? Running models draws real power. A heavier perception stack can shorten runtime noticeably, so teams measure energy per inference and choose frame rates and model sizes to meet an operating-hours target.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/large-language-models-in-robots-what-they-can-and-cannot-do">Large Language Models in Robots: What They Can Do and What They Cannot</a></li><li><a href="/articles/ros-2-explained-robot-operating-system">ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It</a></li><li><a href="/articles/how-robot-vision-works-detection-and-segmentation">How Robot Vision Works: Object Detection, Segmentation and Depth in Plain English</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
