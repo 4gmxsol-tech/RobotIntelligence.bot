@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It</title>
+<meta name="description" content="A plain introduction to ROS 2, the open-source robotics framework. Learn what nodes, topics and services are, what it provides, and what it does not do.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-explained-robot-operating-system">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It"><meta property="og:description" content="A plain introduction to ROS 2, the open-source robotics framework. Learn what nodes, topics and services are, what it provides, and what it does not do."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-explained-robot-operating-system">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It"><meta name="twitter:description" content="A plain introduction to ROS 2, the open-source robotics framework. Learn what nodes, topics and services are, what it provides, and what it does not do."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It", "description": "A plain introduction to ROS 2, the open-source robotics framework. Learn what nodes, topics and services are, what it provides, and what it does not do.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/ros-2-explained-robot-operating-system", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">ROS 2 is the second generation of the Robot Operating System, an open-source set of tools and libraries used widely in research and industry. Despite the name, it is not an operating system. It is middleware: software that helps the parts of a robot talk to each other.</p>
+<h2>The problem it solves</h2>
+<p>A robot has many software parts: camera drivers, a mapping module, a planner, motor controllers, a user interface. Without a standard way to connect them, every team writes its own glue code. ROS gives a common structure, so a camera driver written by one group works with a planner written by another.</p>
+<h2>Nodes and topics</h2>
+<p>A ROS system is made of nodes, small programs that each do one job. Nodes communicate by publishing messages on named topics and subscribing to topics they need. A camera node publishes images on one topic, and a detection node subscribes to it and publishes results on another. Neither needs to know who else is listening, which makes parts easy to swap.</p>
+<h2>Services and actions</h2>
+<p>Topics are streams. Services are request and reply calls, such as asking a node to reset a map. Actions suit long tasks, like driving to a goal: the caller sends the goal, receives progress feedback and gets a final result, and can cancel midway. These three patterns cover most robot communication.</p>
+<h2>What changed in ROS 2</h2>
+<p>The first ROS grew in research labs and relied on a central coordinator. ROS 2 was redesigned for production use. It uses a standard data distribution middleware with configurable reliability and timing, supports multiple robots on a network, runs on Linux, Windows and macOS, and includes better support for real-time control and security features. It is the version to start with for new projects.</p>
+<h2>The ecosystem</h2>
+<p>The main value is the ecosystem. Ready-made packages cover navigation, mapping, arm motion planning, simulation and visualization. Tools can record all messages during a run and play them back later, which is very useful for debugging. Simulators such as Gazebo connect easily, so software can be tested before touching hardware.</p>
+<h2>Limits</h2>
+<p>ROS 2 does not guarantee safe behavior by itself. Safety-critical functions such as emergency stops should run in certified hardware or dedicated controllers, not only in ROS nodes. Performance tuning takes effort, since message passing between machines adds delay. New users also face a learning curve with build tools, naming rules and settings for communication quality.</p>
+<h2>Is it right for you</h2>
+<p>For research, prototypes and many commercial robots, ROS 2 saves months of work. For a very small device with one task, a simple program may be enough. A useful test: if your robot has several sensors, several computing modules or a team of developers, a shared framework will probably pay off.</p>
+<h2>Common questions</h2>
+<p>Which programming languages does ROS 2 support? The main ones are C++ and Python, with community support for others. C++ is often used for performance-critical nodes, and Python for quick scripts and prototypes.</p><p>Can ROS 2 run on small microcontrollers? A related project, micro-ROS, brings the same concepts to small devices, which then connect to a larger computer running full ROS 2.</p><p>How do I begin? Install a long-term-support release on a supported Linux system, follow the official tutorials, and try a simulated robot before touching hardware. Learning to record and replay data early will save time later.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/behavior-trees-vs-state-machines-for-robots">Behavior Trees vs State Machines: How Robots Organize What They Do</a></li><li><a href="/articles/edge-ai-for-robots-running-models-on-device">Edge AI for Robots: Why and How Models Run on the Robot Instead of the Cloud</a></li><li><a href="/articles/robot-planning-and-control-explained">Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
