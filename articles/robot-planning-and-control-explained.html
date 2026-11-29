@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement</title>
+<meta name="description" content="How robots plan and control motion: path planning, trajectories, feedback loops and PID. A plain guide to the software between a goal and a smooth, safe movement.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-planning-and-control-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement"><meta property="og:description" content="How robots plan and control motion: path planning, trajectories, feedback loops and PID. A plain guide to the software between a goal and a smooth, safe movement."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-planning-and-control-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement"><meta name="twitter:description" content="How robots plan and control motion: path planning, trajectories, feedback loops and PID. A plain guide to the software between a goal and a smooth, safe movement."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement", "description": "How robots plan and control motion: path planning, trajectories, feedback loops and PID. A plain guide to the software between a goal and a smooth, safe movement.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-planning-and-control-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Planning and control</div><h1>Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Telling a robot to go to the door or pick up the box sounds like one instruction. Inside the machine it becomes several layers of software, each with a different job and a different speed. This guide explains the main layers: planning, trajectory generation and control, and how they fit together.</p>
+<h2>Three layers, three time scales</h2>
+<p>A useful way to think about robot software is by how often each part runs. At the top is task planning, which decides what to do and in what order. It might run once per task or once per few seconds. In the middle is motion planning, which finds a path through space. Below that is control, which runs hundreds or thousands of times per second and makes the motors follow the plan.</p>
+<p>The layers pass information both ways. If control cannot follow a path, the planner needs to know. If the sensors show a new obstacle, the plan changes.</p>
+<h2>Task planning</h2>
+<p>Task planning answers the question of what steps achieve a goal. To make a cup of coffee, a robot must find the cup, grasp it, move it to the machine, and so on. Classical planners search through possible action sequences. Newer systems use language and learned models to propose steps, often checked by rules that make sure each step is physically possible.</p>
+<p>The hard part is dealing with failure. A grasp may slip, and the plan has to include a way to notice that and retry.</p>
+<h2>Motion planning</h2>
+<p>Motion planning finds a collision-free path between two positions. For a mobile robot, this is a route across a map. For an arm, the space is more complex, because every joint adds a dimension, so the planner searches in joint space instead of ordinary space.</p>
+<p>Common methods include graph search for maps and sampling-based planners for arms. Sampling-based planners try many random configurations, connect the ones that are safe, and find a route through them. They handle high-dimensional problems well, though the paths may need smoothing afterward.</p>
+<h2>From path to trajectory</h2>
+<p>A path says where to go. A trajectory says where to be at each moment, including speed and acceleration. This step matters because real motors and loads have limits. Accelerating too hard can shake a payload loose or stress a joint.</p>
+<p>Trajectory generation produces smooth curves that respect those limits. Smooth motion is also kinder to hardware and quieter, and it makes the robot look more predictable to people nearby.</p>
+<h2>Feedback control</h2>
+<p>Control compares what the robot is doing with what it should be doing and corrects the difference. The classic example is the PID controller. It looks at the present error, the sum of past errors and the rate of change of the error, and combines them into a command. It is simple, widely used and works well for many joints and motors.</p>
+<p>More advanced methods model the robot&#x27;s dynamics, for example computed torque control or model predictive control. Model predictive control looks a short time ahead and picks the best sequence of commands under constraints. It is common in legged robots and vehicles.</p>
+<h2>Where learning fits in</h2>
+<p>Learning is now used in each layer. Learned perception feeds planners. Learned policies can replace parts of the planner. Reinforcement learning has been used to train controllers for walking and manipulation, usually in simulation first.</p>
+<p>Many practical systems still wrap learned parts inside classical safeguards. The learned part proposes, and a conventional layer checks speed, force and position limits before anything reaches the motors.</p>
+<h2>Common failure points</h2>
+<p>Delays: sensor and network latency make the robot react to old information. Calibration errors: if the camera and arm positions are slightly off, the robot misses its target. Unmodeled contact: friction and deformation can break a plan that assumed rigid bodies. Local minima: a planner may get stuck in a spot from which no simple move helps.</p>
+<p>Good engineering anticipates these. Systems add monitoring, timeouts and recovery behaviors, so a failed step leads to a safe retry rather than a stall or a crash.</p>
+<h2>What to remember</h2>
+<p>Robot movement is not one algorithm. It is a stack of methods that trade off speed, accuracy and flexibility. When you read about a robot learning to do a task, ask which layer was learned and which remained classical. That tells you how much of the system is flexible and how much is carefully engineered.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/reinforcement-learning-vs-imitation-learning-for-robots">Reinforcement Learning vs Imitation Learning for Robots: Which Approach Fits Which Task?</a></li><li><a href="/articles/sim-to-real-gap-explained">The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life</a></li><li><a href="/articles/robot-safety-and-human-robot-collaboration">Robot Safety and Human-Robot Collaboration: How Machines Share Space With People</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+</body></html>
