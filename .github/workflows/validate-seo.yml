@@ -68,6 +68,8 @@ jobs:
               assert url.startswith("https://robotintelligence.bot/"), f"Unexpected sitemap host: {url}"
               path = url.removeprefix("https://robotintelligence.bot/")
               target = root / (path or "index.html")
+              if not target.is_file() and (root / (path + ".html")).is_file():
+                  target = root / (path + ".html")
               assert target.is_file(), f"Sitemap target does not exist: {url}"
               html = target.read_text(encoding="utf-8")
               title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
