@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://robotintelligence.bot/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://robotintelligence.bot/agent.html</loc><lastmod>2026-10-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://robotintelligence.bot/buyer-radar.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robotintelligence.bot/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://robotintelligence.bot/agent</loc><lastmod>2026-10-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robotintelligence.bot/buyer-radar</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://robotintelligence.bot/privacy</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://robotintelligence.bot/articles</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/embodied-ai-explained-why-a-body-matters</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/how-robots-sense-the-world-sensors-guide</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/how-to-name-a-robotics-or-physical-ai-company</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/humanoid-robots-hardest-problems</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/reinforcement-learning-vs-imitation-learning-for-robots</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-planning-and-control-explained</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-safety-and-human-robot-collaboration</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/sim-to-real-gap-explained</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/types-of-robots-complete-guide</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/what-is-physical-ai-plain-guide</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
