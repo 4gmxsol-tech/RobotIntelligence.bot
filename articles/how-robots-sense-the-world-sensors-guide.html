@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Robots Sense the World: Cameras, Lidar, Force Sensors and More</title>
+<meta name="description" content="A guide to the main robot sensors: cameras, depth sensors, lidar, IMUs, encoders and force sensors. Learn what each measures, where it fails, and why robots combine them.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/how-robots-sense-the-world-sensors-guide">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="How Robots Sense the World: Cameras, Lidar, Force Sensors and More"><meta property="og:description" content="A guide to the main robot sensors: cameras, depth sensors, lidar, IMUs, encoders and force sensors. Learn what each measures, where it fails, and why robots combine them."><meta property="og:url" content="https://robotintelligence.bot/articles/how-robots-sense-the-world-sensors-guide">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Robots Sense the World: Cameras, Lidar, Force Sensors and More"><meta name="twitter:description" content="A guide to the main robot sensors: cameras, depth sensors, lidar, IMUs, encoders and force sensors. Learn what each measures, where it fails, and why robots combine them."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Robots Sense the World: Cameras, Lidar, Force Sensors and More", "description": "A guide to the main robot sensors: cameras, depth sensors, lidar, IMUs, encoders and force sensors. Learn what each measures, where it fails, and why robots combine them.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/how-robots-sense-the-world-sensors-guide", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Perception</div><h1>How Robots Sense the World: Cameras, Lidar, Force Sensors and More</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">A robot can only act on what it can measure. Sensors are its eyes, ears, balance and sense of touch, and each type has strengths and blind spots. This guide walks through the sensors that appear most often in robots, what they measure, and why good systems combine several of them.</p>
+<h2>Cameras</h2>
+<p>Cameras are the most common sensor because they are cheap and rich in information. A color camera gives texture, color and shape, which is useful for recognizing objects and reading signs or labels. Modern vision models can extract a great deal from a single image.</p>
+<p>The weaknesses are well known. A single camera does not directly give distance. Lighting changes, glare and shadows can confuse algorithms. Fast motion can blur the image. For these reasons, cameras are usually paired with other sensors.</p>
+<h2>Depth sensors and stereo vision</h2>
+<p>Depth sensing adds the missing distance. Stereo cameras use two lenses and compare the two views, much as human eyes do. Other depth sensors project a pattern or a pulse of light and measure how it returns, which gives a distance for each pixel.</p>
+<p>Depth data lets a robot reason about surfaces, free space and the shape of objects. Typical problems include shiny or transparent objects, which can reflect light in confusing ways, and strong sunlight, which can overwhelm some active depth sensors.</p>
+<h2>Lidar</h2>
+<p>Lidar measures distance by sending out light and timing the return. Spinning or solid-state units produce a set of points, often called a point cloud, that describes the surroundings in three dimensions. It is widely used for mapping and obstacle detection in mobile robots and vehicles.</p>
+<p>Lidar works well at measuring geometry, but it does not give color or fine texture, and it can struggle with heavy rain, fog or surfaces that absorb or scatter light. Cost has fallen over time, though it still varies a lot by performance.</p>
+<h2>Inertial measurement units</h2>
+<p>An inertial measurement unit, usually called an IMU, contains accelerometers and gyroscopes. It reports how the robot is accelerating and rotating. That information is valuable for balance, for estimating motion between camera frames, and for keeping a drone level.</p>
+<p>The catch is drift. If you add up small errors over time, the estimated position slowly goes wrong. IMUs are therefore combined with sensors that give an absolute reference, such as cameras, lidar or satellite positioning outdoors.</p>
+<h2>Joint encoders and proprioception</h2>
+<p>Proprioception is a robot&#x27;s sense of its own body. Encoders on each joint report angles, and motor controllers report current and speed. Together they tell the robot where its arm or leg is without using any camera.</p>
+<p>This is the foundation for precise movement. When an arm moves to a position, it is the encoder readings that let the controller correct errors many times per second.</p>
+<h2>Force, torque and touch sensing</h2>
+<p>Force and torque sensors measure how hard the robot is pushing or pulling. They are placed at the wrist or in the fingers, and they allow tasks such as inserting a part, polishing a surface or handing an object to a person without squeezing too hard.</p>
+<p>Tactile skins and fingertip sensors are an active area of research. They aim to give robot hands something closer to the feel of human touch, including slip detection. Availability and reliability vary, and many production robots still manage with simple force sensing.</p>
+<h2>Microphones and other sensors</h2>
+<p>Microphones support voice commands and sound-based monitoring. Temperature, gas and radiation sensors serve specialized inspection robots. Satellite positioning helps outdoor machines, though it is unreliable indoors and in dense urban areas.</p>
+<p>The right set depends on the job. A robot vacuum needs far less than a surgical system or an outdoor delivery vehicle.</p>
+<h2>Why sensor fusion matters</h2>
+<p>No sensor is perfect, so robust systems combine several. Sensor fusion merges their readings into one estimate that is better than any single input. A camera can correct IMU drift. Lidar can confirm distances that a camera guesses. Encoders can reveal when a wheel is slipping.</p>
+<p>Fusion also supports safety. If two independent sensors disagree, the system can slow down or stop. That kind of redundancy is a common design principle in machines that work near people.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-planning-and-control-explained">Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement</a></li><li><a href="/articles/reinforcement-learning-vs-imitation-learning-for-robots">Reinforcement Learning vs Imitation Learning for Robots: Which Approach Fits Which Task?</a></li><li><a href="/articles/sim-to-real-gap-explained">The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+</body></html>
