@@ -36,7 +36,9 @@
     };
     // Keep the opening readable: place the rectangle after paragraph two when possible.
     const firstIndex = paragraphs.length >= 3 ? 1 : 0;
-    paragraphs[firstIndex].insertAdjacentElement("afterend", makeSlot("rectangle"));
+    // Phones get the small 320x50 banner instead of the 300x250 rectangle.
+    const small = window.matchMedia("(max-width: 640px)").matches;
+    paragraphs[firstIndex].insertAdjacentElement("afterend", makeSlot(small ? "banner" : "rectangle"));
     // Longer articles get one compact banner around the middle; short articles get one unit.
     if (paragraphs.length >= 7) {
       const midpoint = paragraphs[Math.floor(paragraphs.length * 0.6)];

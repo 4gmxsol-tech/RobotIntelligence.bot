@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Actuators Explained: Electric Motors, Servos, Hydraulics and Artificial Muscles</title>
+<meta name="description" content="Actuators make robots move. Compare brushed and brushless motors, servos, gearboxes, hydraulics and series elastic designs, and see how each fits different robots.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-actuators-motors-servos-and-hydraulics-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Actuators Explained: Electric Motors, Servos, Hydraulics and Artificial Muscles"><meta property="og:description" content="Actuators make robots move. Compare brushed and brushless motors, servos, gearboxes, hydraulics and series elastic designs, and see how each fits different robots."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-actuators-motors-servos-and-hydraulics-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Actuators Explained: Electric Motors, Servos, Hydraulics and Artificial Muscles"><meta name="twitter:description" content="Actuators make robots move. Compare brushed and brushless motors, servos, gearboxes, hydraulics and series elastic designs, and see how each fits different robots."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Actuators Explained: Electric Motors, Servos, Hydraulics and Artificial Muscles", "description": "Actuators make robots move. Compare brushed and brushless motors, servos, gearboxes, hydraulics and series elastic designs, and see how each fits different robots.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-actuators-motors-servos-and-hydraulics-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Hardware</div><h1>Robot Actuators Explained: Electric Motors, Servos, Hydraulics and Artificial Muscles</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Sensors tell a robot about the world, and software decides what to do, but nothing happens until an actuator moves something. The choice of actuator shapes how strong, fast, quiet, safe and expensive a robot turns out to be.</p>
+<h2>What an actuator is</h2>
+<p>An actuator converts energy into motion or force. In most robots that energy is electricity, but some use pressurized oil or air. Designers care about a handful of numbers: torque, which is twisting force; speed; precision; efficiency; weight; and how the actuator behaves when it is pushed from outside.</p><p>No actuator is best on every measure, so the choice is a set of tradeoffs.</p>
+<h2>Brushed and brushless motors</h2>
+<p>A brushed DC motor is simple and cheap, with physical contacts that switch the current. The contacts wear out and make electrical noise. A brushless motor moves the switching into electronics, which gives longer life, better efficiency and higher power for its size. Most serious robots now use brushless motors.</p><p>Stepper motors move in fixed small steps and are common in 3D printers and low-cost arms. They hold position without feedback in many cases, but can lose steps under load.</p>
+<h2>Gearboxes</h2>
+<p>Motors turn fast with low torque, while robot joints need slow, strong motion. A gearbox trades speed for torque. Common types include planetary gears, harmonic drives and cycloidal drives. Harmonic drives have very little play and are popular in arms, though they are costly.</p><p>Gears add friction, backlash and noise. Another approach is quasi-direct drive, which uses a large motor with a low ratio gearbox. It gives gentle, responsive motion and the ability to feel external forces, useful for legged robots.</p>
+<h2>Servos</h2>
+<p>A servo bundles a motor, a gearbox, a position sensor and a small controller in one package. You send a target angle and it handles the rest. Hobby servos are cheap and fine for small projects. Smart servos for robotics add feedback on load, temperature and position over a digital bus.</p><p>They are a quick way to build a working arm or small humanoid, though they offer less torque and precision than industrial joints.</p>
+<h2>Hydraulics and pneumatics</h2>
+<p>Hydraulic actuators use pressurized fluid to push a piston. They deliver very high force for their size, which is why they appear in excavators and in some heavy legged robots. They also need pumps, valves and hoses, can leak and are noisy.</p><p>Pneumatic actuators use compressed air. They are light, fast and naturally soft, making them good for grippers and soft robots, but air is compressible, so precise positioning is harder.</p>
+<h2>Series elastic and soft actuators</h2>
+<p>A series elastic actuator places a spring between the motor and the load. By measuring how much the spring stretches, the robot knows the force it applies. The spring also absorbs shocks and makes contact gentler, which suits robots that work near people or walk over rough ground.</p><p>Research continues on artificial muscles made from polymers, shape-memory alloys and fluid-filled sleeves. Most are still less practical than motors, but they promise lighter, quieter and softer machines.</p>
+<h2>Matching actuator to job</h2>
+<p>A warehouse mobile base needs efficient wheel motors and can use simple controllers. A surgical arm needs smooth, precise, backdrivable joints. A humanoid needs high torque in small, light packages and good heat handling. A low-cost education robot needs cheap servos and robust gears.</p><p>Write down the required torque, speed and duty cycle first, then add a safety margin. Many failures come from motors that overheat under continuous load.</p>
+<h2>Heat and duty cycle</h2>
+<p>A motor's rated torque usually applies for a short time. For continuous use, the limit is heat. Holding an arm out against gravity draws current all the time, and the windings warm up even though nothing moves. Data sheets list a continuous torque figure that is lower than the peak figure, and you should design around the continuous value.</p><p>Temperature sensors in the motor or driver let the software reduce load before damage happens. Fans, heat sinks and good airflow in the housing extend life.</p>
+<h2>Common questions</h2>
+<p>Why do robots use gearboxes if motors are strong? Because motors are most efficient at high speed, while joints need torque at low speed.</p><p>What is backdrivable? An actuator is backdrivable if pushing the output turns the motor. It lets a robot yield to contact.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/humanoid-robots-hardest-problems">Humanoid Robots: The Hardest Problems Between a Demo and a Working Product</a></li><li><a href="/articles/pid-control-for-robots-explained">PID Control for Robots Explained: The Simple Loop Behind Smooth Motion</a></li><li><a href="/articles/robot-power-systems-batteries-and-runtime-explained">Robot Power Systems Explained: Batteries, Runtime and Charging Strategy</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

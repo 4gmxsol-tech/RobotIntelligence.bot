@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path</title>
+<meta name="description" content="How motion planners move a robot arm around obstacles. Covers configuration space, sampling planners, trajectory smoothing and collision checking in plain language.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-arm-motion-planning-and-collision-avoidance-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path"><meta property="og:description" content="How motion planners move a robot arm around obstacles. Covers configuration space, sampling planners, trajectory smoothing and collision checking in plain language."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-arm-motion-planning-and-collision-avoidance-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path"><meta name="twitter:description" content="How motion planners move a robot arm around obstacles. Covers configuration space, sampling planners, trajectory smoothing and collision checking in plain language."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path", "description": "How motion planners move a robot arm around obstacles. Covers configuration space, sampling planners, trajectory smoothing and collision checking in plain language.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-arm-motion-planning-and-collision-avoidance-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Planning</div><h1>Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Telling an arm to reach a target is easy. Getting it there without hitting the table, the shelf, the camera mount or itself is the real job of motion planning, and it is a different and harder problem than planning for a wheeled robot.</p>
+<h2>Why arms are harder</h2>
+<p>A wheeled robot on a floor has two or three degrees of freedom: position and heading. An arm with six or seven joints has six or seven. Every extra joint multiplies the number of possible poses, so a search that works on a flat map becomes huge when applied to joint angles.</p><p>The shape of the arm also matters. Obstacles can touch the forearm, the wrist or the gripper, not just a single point, so the planner has to reason about the whole body.</p>
+<h2>Configuration space</h2>
+<p>Planners work in configuration space, where one point stands for one complete pose of the arm. A six-joint arm lives in a six-dimensional space. Some regions of that space are forbidden because the arm would hit something there. The rest is free space.</p><p>Planning becomes finding a continuous route through free space from the start pose to the goal pose. It is hard to picture in six dimensions, but the math is the same as finding a path through a maze.</p>
+<h2>Collision checking</h2>
+<p>The basic tool is a function that takes a pose and answers whether the arm collides with anything. It compares a model of the arm against a model of the world, often built from camera depth data, a known workcell layout, or both. To keep it fast, the shapes are simplified into spheres, boxes and capsules, with detailed meshes used only for a final check.</p><p>Planners call this function thousands of times, so speed matters. Some systems test not only single poses but short segments between poses, to be sure the arm does not clip a corner in between.</p>
+<h2>Sampling-based planners</h2>
+<p>Mapping the forbidden regions of a high-dimensional space exactly is impractical, so most arm planners sample. A rapidly exploring random tree, or RRT, picks random poses, connects them to the nearest known pose when the connecting motion is safe, and grows a tree until it reaches the goal. A probabilistic roadmap builds a reusable graph of safe poses ahead of time.</p><p>These methods are not guaranteed to find the shortest path, but they are likely to find some path if one exists, and the likelihood improves the longer they run.</p>
+<h2>Optimization-based planners</h2>
+<p>Another family starts from a rough path and improves it. Methods such as CHOMP and TrajOpt treat smoothness and distance from obstacles as a cost, then adjust the path to lower the cost. They give smoother motion than raw sampling and work well when a decent starting path is available.</p><p>Many production systems combine the two: sample to find any valid route, then optimize to make it short, smooth and well clear of obstacles.</p>
+<h2>From path to trajectory</h2>
+<p>A path is only a sequence of poses. A trajectory adds timing: how fast each joint moves and how quickly it speeds up and slows down. Time parameterization respects the limits on joint speed, acceleration and sometimes jerk, which is the rate of change of acceleration. Abrupt jerk shakes the arm and wears gearboxes.</p><p>Smooth timing also affects what the arm carries. A cup of liquid or a fragile part may need tighter acceleration limits than an empty gripper.</p>
+<h2>Dealing with a changing world</h2>
+<p>Planning once and executing blindly works in a fixed workcell. In shared spaces, objects and people move. Reactive layers watch the plan during execution and replan or stop if something enters the path. Speed and separation monitoring, a safety technique, slows the arm as a person gets close.</p><p>Perception errors are a frequent cause of failures. If the camera sees an object a few centimeters off, a path that looked safe may touch it. Adding clearance margins is a cheap way to absorb that error.</p>
+<h2>Common questions</h2>
+<p>Does a planner always find a path? Not always. If the goal is blocked or the passage is very narrow, the planner may time out, and the system should report that clearly.</p><p>Which library should a beginner try? MoveIt with OMPL planners is a common starting point in the ROS ecosystem.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/path-planning-algorithms-a-star-rrt-explained">Path Planning Algorithms Explained: A*, Dijkstra, RRT and When Robots Use Each</a></li><li><a href="/articles/forward-and-inverse-kinematics-explained-for-robot-arms">Forward and Inverse Kinematics Explained: How a Robot Arm Knows Where Its Hand Is</a></li><li><a href="/articles/robot-grasping-and-manipulation-explained">Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
