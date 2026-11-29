@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements</title>
+<meta name="description" content="Why robots combine several sensors, and how a Kalman filter blends noisy readings into one better estimate. A plain explanation without heavy math.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/sensor-fusion-and-kalman-filters-for-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements"><meta property="og:description" content="Why robots combine several sensors, and how a Kalman filter blends noisy readings into one better estimate. A plain explanation without heavy math."><meta property="og:url" content="https://robotintelligence.bot/articles/sensor-fusion-and-kalman-filters-for-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements"><meta name="twitter:description" content="Why robots combine several sensors, and how a Kalman filter blends noisy readings into one better estimate. A plain explanation without heavy math."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements", "description": "Why robots combine several sensors, and how a Kalman filter blends noisy readings into one better estimate. A plain explanation without heavy math.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/sensor-fusion-and-kalman-filters-for-robots", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Perception</div><h1>Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">No single sensor tells a robot the truth. Each one is noisy, delayed or blind in some situations. Sensor fusion combines several imperfect measurements into an estimate that is better than any of them alone.</p>
+<h2>Why one sensor is not enough</h2>
+<p>Wheel encoders count rotations, but wheels slip. An inertial unit reports acceleration and rotation quickly, but its errors grow when integrated over time. A GPS receiver gives position without drift, but updates slowly and fails indoors. A camera sees detail but depends on light. Each sensor is strong where another is weak, so combining them is the practical route to reliable state estimation.</p>
+<h2>Uncertainty is part of the answer</h2>
+<p>Good fusion treats every measurement as a value with an error range. A reading with a small range should count for more than one with a large range. The result is also a value with its own error range, which downstream software can use to decide how careful to be.</p>
+<h2>The Kalman filter idea</h2>
+<p>A Kalman filter works in two steps that repeat. In the predict step, it uses a motion model to guess where the robot is now, based on where it was and what commands it sent. The uncertainty grows, since the model is imperfect. In the update step, a new sensor reading arrives. The filter compares the reading with the prediction and blends them, giving more weight to whichever has less uncertainty. The uncertainty then shrinks.</p><p>The weight given to the measurement is called the Kalman gain. When the sensor is trusted, the gain is high and the estimate follows the sensor. When the model is trusted, the gain is low.</p>
+<h2>Extensions for real robots</h2>
+<p>The basic filter assumes linear motion and Gaussian noise. Robots turn, so the extended Kalman filter linearizes the model around the current estimate. The unscented Kalman filter uses a small set of sample points to capture nonlinearity more accurately. Particle filters drop the Gaussian assumption entirely and track many hypotheses, at higher computing cost.</p>
+<h2>A common example</h2>
+<p>Many mobile robots fuse wheel odometry, an inertial unit and a lidar-based position correction. Odometry and the inertial unit give smooth, fast updates. The lidar match gives slower but drift-free corrections. The filter uses the fast sources between corrections and snaps back when a correction arrives. Drones use the same pattern with a barometer, magnetometer and GPS.</p>
+<h2>Practical pitfalls</h2>
+<p>Timing is a common failure. If sensor timestamps are not aligned, the filter blends readings from different moments and gives wrong results. Calibration errors, such as a camera offset measured wrongly by a few centimeters, bias the estimate. Overconfident noise settings make the filter ignore good measurements, and underconfident ones make it jumpy. Engineers tune these values using logged data and check that the reported uncertainty matches the actual error.</p>
+<h2>Fusion beyond filters</h2>
+<p>Newer systems also use factor graphs and learned fusion, where a neural network combines camera and lidar features. These can extract more information, but they are harder to inspect. Many teams keep a simple filter as a safety check next to learned components, because its behavior is well understood.</p>
+<h2>Common questions</h2>
+<p>Do I need to understand the math to use a Kalman filter? You need the concepts: a model that predicts, measurements that correct, and uncertainty values that decide the balance. Libraries handle the equations. The hard part is choosing sensible noise settings and checking them against logged data.</p><p>What if a sensor fails? A well-built system detects readings that are far from the prediction and discards or down-weights them. It should also report that its estimate has become less certain, so the planner can slow down or stop.</p><p>When is a particle filter better? When the situation is strongly nonlinear or has several possible answers, such as a robot that is lost and could be in many places. The cost is more computing, which grows with the number of particles.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/how-robots-sense-the-world-sensors-guide">How Robots Sense the World: Cameras, Lidar, Force Sensors and More</a></li><li><a href="/articles/slam-explained-how-robots-map-and-locate-themselves">SLAM Explained: How a Robot Builds a Map and Finds Itself on It at the Same Time</a></li><li><a href="/articles/lidar-vs-camera-vs-radar-for-autonomous-robots">Lidar vs Camera vs Radar: Choosing Sensors for Autonomous Robots</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
