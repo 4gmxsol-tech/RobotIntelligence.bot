@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life</title>
+<meta name="description" content="Why do robot policies trained in simulation fail on real hardware? Learn the causes of the sim-to-real gap and the main techniques used to close it.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/sim-to-real-gap-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life"><meta property="og:description" content="Why do robot policies trained in simulation fail on real hardware? Learn the causes of the sim-to-real gap and the main techniques used to close it."><meta property="og:url" content="https://robotintelligence.bot/articles/sim-to-real-gap-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life"><meta name="twitter:description" content="Why do robot policies trained in simulation fail on real hardware? Learn the causes of the sim-to-real gap and the main techniques used to close it."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life", "description": "Why do robot policies trained in simulation fail on real hardware? Learn the causes of the sim-to-real gap and the main techniques used to close it.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://robotintelligence.bot/articles/sim-to-real-gap-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Simulation</div><h1>The Sim-to-Real Gap Explained: Why Robots That Work in Simulation Fail in Real Life</h1><div class="meta">Published 2026-11-29 · RobotIntelligence.bot</div><p class="lead">Simulation is one of the most useful tools in robotics. It lets engineers test ideas quickly, run thousands of trials at once and avoid breaking hardware. Yet a robot that performs well in a simulator often performs worse in the real world. That difference is called the sim-to-real gap. This guide explains where it comes from and what researchers do about it.</p>
+<h2>Why teams use simulation</h2>
+<p>Real robot time is scarce. A machine can run only so many hours, it needs supervision, and failures can be expensive. In simulation, an experiment can run faster than real time, and many copies can run in parallel on a computer. Engineers can also create dangerous or rare situations safely, such as a sudden obstacle or a slipping grip.</p>
+<p>Simulation also gives perfect information. The simulator knows the exact position of every object, which helps with debugging and with generating labels for training perception models.</p>
+<h2>What the gap is</h2>
+<p>The sim-to-real gap is the loss of performance when a policy or model trained in simulation is deployed on a physical robot. The simulator is a model of the world, and every model leaves something out. The policy may learn to rely on details that exist only in the simulation.</p>
+<p>The gap can be small for simple tasks, such as moving a mobile robot on flat ground, and large for contact-rich tasks, such as manipulating soft or slippery objects.</p>
+<h2>Main causes</h2>
+<p>Physics errors: friction, contact, deformation and fluid behavior are hard to model exactly. Small errors can change how an object slides or bounces. Actuator differences: real motors have delays, backlash and limits that are often simplified in simulation. Sensor differences: real cameras have noise, blur, lens effects and lighting changes that simple renderers do not capture. Unmodeled variation: real objects differ in weight, size and surface, and real environments contain clutter.</p>
+<p>These errors interact. A policy tuned to a clean simulated world may become unstable when several small mismatches add up.</p>
+<h2>Technique: domain randomization</h2>
+<p>One widely used approach is domain randomization. During training, the simulator changes its parameters at random: friction, mass, lighting, textures, camera position and delays. The policy has to work across the whole range. If the real world falls inside that range, the policy often transfers.</p>
+<p>The method is simple and effective, but the randomization has to be chosen wisely. Too little leaves the gap open. Too much can make the task impossible or the policy overly cautious.</p>
+<h2>Technique: system identification and better models</h2>
+<p>Another approach is to improve the simulator itself. Engineers measure real robot behavior and adjust simulation parameters until the two match, a process called system identification. They may also learn a correction model from real data that fixes the simulator&#x27;s errors.</p>
+<p>Better rendering and more faithful physics also help, although they usually cost computing time.</p>
+<h2>Technique: fine-tuning on the real robot</h2>
+<p>Many systems train in simulation and then spend a short time adapting on the real machine. A small amount of real data can correct errors that simulation could not. Teams also use the real robot to collect examples where the policy fails and feed them back into training.</p>
+<p>This blends the speed of simulation with the truth of real experience.</p>
+<h2>How to read results</h2>
+<p>When you see a robot demonstration trained in simulation, look for three things. Was it tested on real hardware, and how many trials were run? Were the test conditions varied, or one carefully prepared setup? Did the team report failures along with successes?</p>
+<p>The gap does not mean simulation is the wrong tool. It means simulation results should be treated as promising evidence that still needs to be confirmed in the physical world.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-safety-and-human-robot-collaboration">Robot Safety and Human-Robot Collaboration: How Machines Share Space With People</a></li><li><a href="/articles/types-of-robots-complete-guide">Types of Robots: A Complete Guide to Arms, Mobile Robots, Humanoids, Drones and More</a></li><li><a href="/articles/humanoid-robots-hardest-problems">Humanoid Robots: The Hardest Problems Between a Demo and a Working Product</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+</body></html>
