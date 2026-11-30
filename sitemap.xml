@@ -4,7 +4,7 @@
   <url><loc>https://robotintelligence.bot/agent</loc><lastmod>2026-10-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robotintelligence.bot/buyer-radar</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://robotintelligence.bot/privacy</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://robotintelligence.bot/articles</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://robotintelligence.bot/articles</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://robotintelligence.bot/articles/embodied-ai-explained-why-a-body-matters</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/how-robots-sense-the-world-sensors-guide</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/how-to-name-a-robotics-or-physical-ai-company</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -40,4 +40,14 @@
   <url><loc>https://robotintelligence.bot/articles/how-robot-training-datasets-are-collected-labeled-and-curated</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/robot-power-systems-batteries-and-runtime-explained</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/why-robots-fail-common-failure-modes-and-how-systems-recover</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/trajectory-generation-and-motion-profiles-for-robots</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/digital-twins-in-robotics-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/semantic-mapping-and-scene-graphs-for-robots</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-calibration-accuracy-and-repeatability-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/force-torque-sensors-and-impedance-control-for-robots</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/model-predictive-control-for-robots-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/object-pose-estimation-for-robot-manipulation</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/how-robots-map-outdoors-gps-rtk-and-gnss-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-communication-protocols-can-ethercat-and-dds-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/diffusion-policies-for-robot-manipulation-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
