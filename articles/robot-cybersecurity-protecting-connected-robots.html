@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Cybersecurity: How to Protect Connected Robots</title>
+<meta name="description" content="Connected robots can be attacked like any computer, with physical consequences. Learn the main risks, from weak passwords to open networks, and practical ways to protect them.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-cybersecurity-protecting-connected-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Cybersecurity: How to Protect Connected Robots"><meta property="og:description" content="Connected robots can be attacked like any computer, with physical consequences. Learn the main risks, from weak passwords to open networks, and practical ways to protect them."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-cybersecurity-protecting-connected-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Cybersecurity: How to Protect Connected Robots"><meta name="twitter:description" content="Connected robots can be attacked like any computer, with physical consequences. Learn the main risks, from weak passwords to open networks, and practical ways to protect them."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Cybersecurity: How to Protect Connected Robots", "description": "Connected robots can be attacked like any computer, with physical consequences. Learn the main risks, from weak passwords to open networks, and practical ways to protect them.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-cybersecurity-protecting-connected-robots", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Safety</div><h1>Robot Cybersecurity: How to Protect Connected Robots</h1><div class="meta">Published 2026-11-30 · RobotIntelligence.bot</div><p class="lead">A robot is a computer with arms, wheels or legs. When it connects to a network, it can be attacked like any other machine, but the damage may be physical. Securing robots is now part of safe design, not an optional extra.</p>
+<h2>Why robot security is different</h2>
+<p>When a laptop is hacked, data is lost. When a robot is hacked, something can also move. A compromised arm might swing into a person, a delivery robot might be steered away, and a camera on a home robot might be watched by a stranger.</p><p>Robots also live a long time. A factory arm may run for fifteen years, long past the end of software support for its controller. Security that assumes frequent updates fits poorly with that reality, so planning has to start at the design stage.</p>
+<h2>Common weaknesses</h2>
+<p>Many incidents come from basic mistakes. Default passwords left unchanged, open remote-access ports, unencrypted communication and outdated operating systems appear again and again in security reviews of robots. Attackers look for these first because they are easy.</p><p>Robot middleware can add risk. Some common frameworks were built for research labs and trust every device on the network by default. Used in a real building without extra protection, any device that joins the network could send commands.</p>
+<h2>Network design</h2>
+<p>A strong first step is separation. Robots should sit on their own network segment, apart from office computers and guest Wi-Fi. A firewall between segments allows only the traffic that is truly needed, and everything else is blocked.</p><p>Remote access should go through a secure gateway with strong login, not through a port opened to the internet. Where a vendor needs support access, it is better to enable it for a limited time and turn it off afterwards.</p>
+<h2>Authentication and updates</h2>
+<p>Every user and device should have its own identity. Shared accounts make it impossible to tell who did what. Multi-factor login for engineers and signed software images for the robot itself help keep unknown code from running.</p><p>Updates need a process. A tested update pipeline that can be rolled back is safer than skipping patches for fear of breaking something. Keeping a list of every software component, often called a bill of materials, helps teams react fast when a flaw is announced.</p>
+<h2>Protecting the safety layer</h2>
+<p>Safety functions such as emergency stops, speed limits and protective zones should be separate from ordinary networked software. A hardware-based safety controller keeps working even if the main computer is compromised.</p><p>This idea is called defence in depth. No single control is trusted alone. If an attacker breaks one layer, the next one still limits the harm, and the robot can fall back to a safe stop.</p>
+<h2>Monitoring and response</h2>
+<p>Logging gives early warning. Unusual commands, new devices on the network or sudden changes in behavior can be flagged for review. Logs should be sent to a central store so they survive if the robot itself is damaged.</p><p>Teams should also prepare a response plan. Who disconnects the robot? Who contacts the vendor? How is a clean copy of the software restored? Practising the plan before an incident turns a crisis into a routine procedure.</p>
+<h2>Practical checklist</h2>
+<p>Change every default password, close unused ports, segment the network, enable encryption and keep software updated. Ask suppliers how long they will provide security patches and how they handle reports of flaws.</p><p>None of these steps is exotic. Most are the same habits used to protect servers, applied to a machine that moves. Teams that treat robot security as part of safety, rather than an add-on, avoid the worst surprises.</p>
+<h2>Standards and responsibility</h2>
+<p>Industry standards now address robot and industrial control security, including the IEC 62443 family for automation systems. They describe roles for makers, integrators and owners, since no single party controls the whole system. Buyers can ask suppliers which standards they follow.</p><p>Responsibility is shared. The maker provides secure defaults and patches, the integrator configures the network, and the owner manages accounts and updates. When roles are unclear, gaps appear. Writing the split into the contract avoids arguments after an incident.</p>
+<h2>Common questions</h2>
+<p>Is an air-gapped robot safe? It is safer, but not immune. Infected laptops and USB drives can still carry malware across the gap, so removable media and maintenance tools need rules too.</p><p>Do small robots need this? Yes. Consumer robots with cameras and microphones hold private data, and weak cloud accounts have been abused. Strong passwords and timely updates matter at every size.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-safety-and-human-robot-collaboration">Robot Safety and Human-Robot Collaboration: How Machines Share Space With People</a></li><li><a href="/articles/robot-communication-protocols-can-ethercat-and-dds-explained">Robot Communication Protocols Explained: CAN, EtherCAT and DDS</a></li><li><a href="/articles/robot-fleet-management-and-orchestration-explained">Robot Fleet Management Explained: Orchestrating Many Robots in One Facility</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
