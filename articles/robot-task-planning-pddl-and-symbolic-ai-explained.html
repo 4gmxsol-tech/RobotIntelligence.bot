@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Task Planning Explained: PDDL, Symbolic AI and Long-Horizon Plans</title>
+<meta name="description" content="Task planning decides which actions a robot should take and in what order. Learn about symbolic planners, PDDL, hierarchical plans and how LLMs are joining in.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-task-planning-pddl-and-symbolic-ai-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Task Planning Explained: PDDL, Symbolic AI and Long-Horizon Plans"><meta property="og:description" content="Task planning decides which actions a robot should take and in what order. Learn about symbolic planners, PDDL, hierarchical plans and how LLMs are joining in."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-task-planning-pddl-and-symbolic-ai-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Task Planning Explained: PDDL, Symbolic AI and Long-Horizon Plans"><meta name="twitter:description" content="Task planning decides which actions a robot should take and in what order. Learn about symbolic planners, PDDL, hierarchical plans and how LLMs are joining in."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Task Planning Explained: PDDL, Symbolic AI and Long-Horizon Plans", "description": "Task planning decides which actions a robot should take and in what order. Learn about symbolic planners, PDDL, hierarchical plans and how LLMs are joining in.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-task-planning-pddl-and-symbolic-ai-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Planning</div><h1>Robot Task Planning Explained: PDDL, Symbolic AI and Long-Horizon Plans</h1><div class="meta">Published 2026-11-30 · RobotIntelligence.bot</div><p class="lead"><p>Motion planning figures out how to move an arm without hitting things. Task planning sits a level above it and decides what to do at all. To set a table, a robot must choose to fetch plates, then cups, in a sensible order, and know that it cannot pick up a second plate with a full hand. That reasoning belongs to task planning.</p></p>
+<h2>Two layers of planning</h2>
+<p>Robots usually plan at more than one level. The high level picks a sequence of steps, such as open the door, pick the box, place the box on the shelf. The low level turns each step into smooth motion that avoids obstacles. The two layers need each other, because a step is only valid if a motion exists to carry it out.</p><p>Splitting the job keeps each part tractable. Searching every possible joint motion for a ten-step chore would be hopeless, while reasoning over a short list of named actions is quick.</p>
+<h2>Symbolic planning basics</h2>
+<p>Symbolic planners describe the world as facts, such as the cup is on the table or the gripper is empty. Each action has preconditions that must hold and effects that change the facts. Picking up a cup needs an empty gripper and a reachable cup, and it leaves the gripper full.</p><p>The planner searches for a chain of actions that takes the world from the start facts to the goal facts. Because the rules are explicit, plans can be checked, and the planner can explain why a step is there.</p>
+<h2>PDDL</h2>
+<p>The Planning Domain Definition Language, or PDDL, is a standard way to write these descriptions. One file describes the domain, meaning the types of objects and the available actions. Another describes a specific problem with its starting facts and its goal.</p><p>The common format lets researchers share domains and swap planners. Many ready-made planners accept PDDL, so a team can describe a task once and try several solvers. Writing a good domain is still a skill, since missing or wrong preconditions lead to plans that fail in the real world.</p>
+<h2>Hierarchical task networks</h2>
+<p>Hierarchical planners break big tasks into smaller ones using known recipes. Make coffee might expand into fetch a cup, fill the machine and press start, and each of those expands again. The planner chooses among recipes instead of searching from scratch.</p><p>This captures human knowledge directly and runs fast, which suits repeatable work such as assembly lines. The trade-off is that the system is only as flexible as its recipe library, and it can struggle with truly new situations.</p>
+<h2>Combining task and motion</h2>
+<p>A symbolic plan can look fine and still be impossible. The cup might be out of reach, or the shelf too crowded to place the box. Task and motion planning handles this by checking motion feasibility while building the plan, and backing up to try another option when a step cannot be carried out.</p><p>This is computationally heavy, but it avoids the common failure of a clean plan that falls apart in execution. Many practical systems use cheap checks, such as a reach test, to prune bad options early.</p>
+<h2>Uncertainty and replanning</h2>
+<p>Real robots rarely see the full state. An object might be hidden, or a grasp might fail. Planners that handle uncertainty reason over beliefs rather than certainties, but they are costly to run.</p><p>The pragmatic answer is to plan, act, sense and replan. The robot executes a step, checks the result, and builds a new plan when reality differs from expectation. This loop is simple and works well when steps are quick to check.</p>
+<h2>Language models and planning</h2>
+<p>Large language models can suggest task steps from a plain request such as clean the kitchen. They bring broad common sense, which classic planners lack. They also make errors, such as proposing actions the robot cannot do or skipping a necessary step.</p><p>A promising pattern pairs the two. The language model proposes candidate steps, and a symbolic checker or a skill library verifies that each is possible. The model supplies breadth, and the planner supplies correctness.</p>
+<h2>Common questions</h2>
+<p>Is task planning still needed with end-to-end learning? For long, multi-step jobs, explicit planning remains valuable because it is easier to inspect and fix.</p><p>What makes a plan fail on a real robot? Most often a missing precondition, a failed grasp or a changed scene, which is why replanning matters.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-planning-and-control-explained">Robot Planning and Control Explained: How a Machine Turns a Goal Into Movement</a></li><li><a href="/articles/behavior-trees-vs-state-machines-for-robots">Behavior Trees vs State Machines: How Robots Organize What They Do</a></li><li><a href="/articles/large-language-models-in-robots-what-they-can-and-cannot-do">Large Language Models in Robots: What They Can Do and What They Cannot</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

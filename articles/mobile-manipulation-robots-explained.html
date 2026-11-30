@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Manipulation Explained: Robots That Drive Up and Pick Things</title>
+<meta name="description" content="Mobile manipulators combine a moving base with an arm. Learn why coordinating the two is hard, how whole-body control works, and where these robots are used.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/mobile-manipulation-robots-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Mobile Manipulation Explained: Robots That Drive Up and Pick Things"><meta property="og:description" content="Mobile manipulators combine a moving base with an arm. Learn why coordinating the two is hard, how whole-body control works, and where these robots are used."><meta property="og:url" content="https://robotintelligence.bot/articles/mobile-manipulation-robots-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mobile Manipulation Explained: Robots That Drive Up and Pick Things"><meta name="twitter:description" content="Mobile manipulators combine a moving base with an arm. Learn why coordinating the two is hard, how whole-body control works, and where these robots are used."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mobile Manipulation Explained: Robots That Drive Up and Pick Things", "description": "Mobile manipulators combine a moving base with an arm. Learn why coordinating the two is hard, how whole-body control works, and where these robots are used.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://robotintelligence.bot/articles/mobile-manipulation-robots-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Systems</div><h1>Mobile Manipulation Explained: Robots That Drive Up and Pick Things</h1><div class="meta">Published 2026-11-30 · RobotIntelligence.bot</div><p class="lead"><p>A robot arm bolted to a table can only reach what is nearby. Put the arm on a mobile base and the reach becomes a whole building. That combination, called mobile manipulation, is behind warehouse helpers, hospital delivery robots with arms and home assistants. It also brings problems that neither a fixed arm nor a plain rolling robot has.</p></p>
+<h2>Why it is harder than the parts</h2>
+<p>A fixed arm knows exactly where its base is. A mobile manipulator does not. The base position comes from navigation and carries some error, often a few centimeters. That is too much for a tight task such as pressing a small button or inserting a plug.</p><p>The robot must therefore look at the target after it arrives and correct its arm motion from what it sees, rather than trusting a map coordinate. This pairing of coarse navigation with fine visual correction is a basic pattern of the field.</p>
+<h2>Choosing where to park</h2>
+<p>Before reaching, the robot must decide where to stop. A good base position keeps the target within the arm comfortable reach, with room to move and no collision with furniture. A poor spot may leave the arm stretched near its limits.</p><p>Planners score candidate positions by reach, clearance and how easily the arm can approach. Some systems search over base and arm poses together. A simple rule, such as stopping at a set distance from the target face, works for many routine tasks.</p>
+<h2>Whole-body control</h2>
+<p>Rather than moving the base first and the arm second, whole-body control treats the base and the arm as one machine with many joints. The controller coordinates them to move the hand smoothly, using the base to extend reach and the arm to fine-tune.</p><p>This allows moves such as opening a door while driving through it. It also adds redundancy, since many joint combinations reach the same hand position, and the controller can use that freedom to avoid limits or keep the camera view clear.</p>
+<h2>Stability and payload</h2>
+<p>A tall base with an extended arm can tip over. Payload makes it worse, because the center of mass moves outward as the arm reaches. Designers choose a wide or heavy base, and controllers watch the tipping margin and slow the arm when it grows small.</p><p>Motion also shakes the arm. Starting and stopping the base creates vibration at the hand, so robots usually stop moving the base before delicate manipulation begins, unless the control is designed for motion.</p>
+<h2>Perception in the loop</h2>
+<p>Mobile manipulators need perception for navigation and for manipulation. Lidar or depth sensors map the room, and cameras find objects and grasp points. Wrist cameras are especially useful for the final approach.</p><p>The sensors have to work together. A robot may navigate with a map built from lidar, then identify a mug with a camera, and finally use depth data to plan the grasp. Keeping all of these frames of reference aligned depends on careful calibration.</p>
+<h2>Software structure</h2>
+<p>Most systems rely on a framework such as ROS 2 to connect navigation, perception, planning and control modules. A high-level behavior layer sequences the steps, such as go to the shelf, find the item, pick it and return.</p><p>Reliability grows from handling failures cleanly. If a grasp fails, the behavior layer retries, repositions or asks for help. Logging every attempt makes it possible to see where tasks go wrong and to improve them.</p>
+<h2>Where these robots work</h2>
+<p>Warehouses use mobile manipulators to pick items from shelves and move them to packing stations. Hospitals and labs use them to carry supplies and operate simple equipment. Factories use them for machine tending, loading parts into machines across several stations with one arm.</p><p>Homes are the long-term prize, but they are the most varied setting. Clutter, soft objects and the need for safety around people make household work much harder than the same tasks in a controlled facility.</p>
+<h2>Common questions</h2>
+<p>Can a mobile base be accurate enough for assembly? Usually not on its own, so robots use docking fixtures or vision to correct the final position.</p><p>Is it better to buy a combined robot or build one? Combined products save integration effort, while custom builds give freedom to match the arm and base to the job.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-grasping-and-manipulation-explained">Robot Grasping and Manipulation Explained: Why Picking Up an Object Is Hard</a></li><li><a href="/articles/how-robots-navigate-indoors-without-gps">How Robots Navigate Indoors Without GPS: Maps, Beacons and Landmarks</a></li><li><a href="/articles/robot-arm-motion-planning-and-collision-avoidance-explained">Robot Arm Motion Planning and Collision Avoidance: How a Manipulator Finds a Safe Path</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
