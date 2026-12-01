@@ -70,4 +70,9 @@
   <url><loc>https://robotintelligence.bot/articles/robot-docking-and-charging-strategies-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/voice-and-natural-language-interfaces-for-robots-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/predictive-maintenance-for-robots-explained</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/degrees-of-freedom-in-robotics-explained</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-singularities-explained-why-arms-lose-motion</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/zero-moment-point-explained-how-biped-robots-stay-balanced</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/how-to-read-a-robot-arm-datasheet-payload-reach-and-repeatability</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-coordinate-frames-and-transforms-explained</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
