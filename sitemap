@@ -75,4 +75,9 @@
   <url><loc>https://robotintelligence.bot/articles/zero-moment-point-explained-how-biped-robots-stay-balanced</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/how-to-read-a-robot-arm-datasheet-payload-reach-and-repeatability</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/robot-coordinate-frames-and-transforms-explained</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/brushless-dc-motors-and-field-oriented-control-for-robots</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/series-elastic-actuators-explained-springs-in-robot-joints</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/real-time-control-for-robots-rtos-jitter-and-deadlines-explained</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/soft-robotics-explained-compliant-materials-and-soft-grippers</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/global-shutter-vs-rolling-shutter-cameras-for-robots</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
