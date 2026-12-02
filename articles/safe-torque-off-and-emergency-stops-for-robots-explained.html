@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe Torque Off and Emergency Stops for Robots Explained</title>
+<meta name="description" content="Learn what an emergency stop does, what Safe Torque Off means, and how stop categories 0, 1 and 2 differ in robot cells and mobile robots.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/safe-torque-off-and-emergency-stops-for-robots-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Safe Torque Off and Emergency Stops for Robots Explained"><meta property="og:description" content="Learn what an emergency stop does, what Safe Torque Off means, and how stop categories 0, 1 and 2 differ in robot cells and mobile robots."><meta property="og:url" content="https://robotintelligence.bot/articles/safe-torque-off-and-emergency-stops-for-robots-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Safe Torque Off and Emergency Stops for Robots Explained"><meta name="twitter:description" content="Learn what an emergency stop does, what Safe Torque Off means, and how stop categories 0, 1 and 2 differ in robot cells and mobile robots."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Safe Torque Off and Emergency Stops for Robots Explained", "description": "Learn what an emergency stop does, what Safe Torque Off means, and how stop categories 0, 1 and 2 differ in robot cells and mobile robots.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://robotintelligence.bot/articles/safe-torque-off-and-emergency-stops-for-robots-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Safety</div><h1>Safe Torque Off and Emergency Stops for Robots Explained</h1><div class="meta">Published 2026-12-02 · RobotIntelligence.bot</div><p class="lead">An emergency stop is a manual control that brings a machine to a halt, and Safe Torque Off (STO) is a drive function that removes power to the motor so it cannot produce torque. The two work together: the stop button asks for a halt, and STO makes sure the motor really is de-energised. Stop categories describe how the halt happens.</p>
+<h2>What is an emergency stop on a robot?</h2>
+<p>An emergency stop, or E-stop, is a red mushroom-head button on a yellow background that a person can press to stop dangerous motion at once. It must be easy to reach, latch when pressed and need a deliberate reset. Pressing it must not restart the machine by itself.</p><p>E-stops are a last resort, not a normal way to stop. Machines should use a regular stop for ordinary work, because a hard stop can wear parts and drop loads.</p>
+<h2>What is Safe Torque Off?</h2>
+<p>Safe Torque Off is a safety function built into many motor drives. When it is triggered, the drive removes the energy that would make the motor produce torque, so the motor cannot start unexpectedly. It is defined in the drive standard IEC 61800-5-2.</p><p>STO uses two independent channels, often wired to a safety relay or safety controller. If either channel drops, torque is removed. This redundancy means a single fault cannot leave the motor live.</p>
+<h2>What do stop categories 0, 1 and 2 mean?</h2>
+<p>Standard IEC 60204-1 defines them. Category 0 stops by removing power at once, so the machine coasts or relies on a brake. Category 1 stops with power available to brake the machine in a controlled way, then removes power. Category 2 keeps power on after the stop to hold position.</p><p>Category 1 is common for robot arms, since braking under control avoids shocks to the gears. STO matches the end of a category 0 or category 1 stop, where power is removed.</p>
+<h2>Why do robot arms also need brakes?</h2>
+<p>When torque is removed, a vertical axis can fall under gravity. Holding brakes, usually spring-applied and released by electric power, clamp the joint when power is lost. They are designed to hold and are not meant to stop a moving arm often, because that wears the brake faces.</p><p>For this reason, the usual sequence is to bring the arm to rest with the drive, apply the brake and then remove torque with STO.</p>
+<h2>How are safety functions rated?</h2>
+<p>Safety functions are rated by how reliably they work. ISO 13849-1 uses performance levels from a to e, and IEC 62061 uses safety integrity levels from SIL 1 to SIL 3. Many robot E-stop circuits aim for performance level d, often with category 3 architecture.</p><p>The rating covers the whole chain: the button, the safety relay, the wiring and the drive. A single non-safety component can lower the level of the whole chain.</p>
+<h2>How do mobile robots handle emergency stops?</h2>
+<p>Mobile robots usually have E-stop buttons on the body, and many also have a wireless remote stop. A safety-rated lidar can also trigger a protective stop when someone enters a zone. Standards such as ISO 3691-4 cover driverless industrial trucks.</p><p>Wireless stops need care: the link must fail safe, so if the signal is lost the robot must stop. Fleet software can also send a stop, but it should not replace the hardware chain.</p>
+<h2>What should a designer test?</h2>
+<p>The whole chain should be tested, not just the button. Press each E-stop and confirm that motion stops, that the brake sets and that the machine does not restart on release. Test the loss of each STO channel and check the drive reports a fault.</p><p>Record the stopping distance and time at full speed and full load, since the safe distance to a fence or person depends on them. Repeat the tests after any change to the cell.</p>
+<h2>What mistakes are common in robot stop circuits?</h2>
+<p>A frequent mistake is to wire an E-stop button to a normal input on a programmable controller, which is not a safety-rated device. Another is to bypass a faulty door switch to keep production going, which removes the protection entirely.</p><p>Teams also forget to test after software updates, or to mark which stop category each button triggers. Good practice is to use certified safety relays or safety controllers, label every stop device, and keep a written test record for each cell.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is STO the same as an E-stop?</h3><p>No. The E-stop is the command, and STO is one way the drive carries it out.</p><h3>Does STO stop the motor?</h3><p>It removes torque. The motor may coast, so a brake or controlled stop may also be needed.</p><h3>What colour is an E-stop button?</h3><p>Red, on a yellow background.</p><h3>Can software be an E-stop?</h3><p>Software can request a stop, but the safety chain must also work in hardware.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-safety-and-human-robot-collaboration">Robot Safety and Human-Robot Collaboration: How Machines Share Space With People</a></li><li><a href="/articles/brushless-dc-motors-and-field-oriented-control-for-robots">Brushless DC Motors and Field-Oriented Control for Robots</a></li><li><a href="/articles/robot-fleet-management-and-orchestration-explained">Robot Fleet Management Explained: Orchestrating Many Robots in One Facility</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
