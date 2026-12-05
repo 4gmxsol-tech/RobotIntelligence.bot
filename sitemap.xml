@@ -115,4 +115,9 @@
   <url><loc>https://robotintelligence.bot/articles/robot-arm-configurations-explained-cartesian-scara-articulated-and-delta</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/iso-10218-and-collaborative-robot-safety-modes-explained</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/how-to-program-an-industrial-robot-teach-pendant-lead-through-and-offline</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/denavit-hartenberg-parameters-explained-describing-robot-arm-links</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/quaternions-vs-euler-angles-for-robot-orientation-explained</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/urdf-explained-how-robots-are-described-in-ros</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/the-robot-jacobian-explained-velocity-kinematics-and-singularities</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/camera-calibration-for-robots-intrinsics-extrinsics-and-distortion</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
