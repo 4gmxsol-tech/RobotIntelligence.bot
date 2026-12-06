@@ -120,4 +120,9 @@
   <url><loc>https://robotintelligence.bot/articles/urdf-explained-how-robots-are-described-in-ros</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/the-robot-jacobian-explained-velocity-kinematics-and-singularities</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/camera-calibration-for-robots-intrinsics-extrinsics-and-distortion</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/ball-screws-vs-lead-screws-for-robot-linear-axes-explained</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/timing-belts-pulleys-and-cable-drives-in-robots-explained</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/visual-slam-vs-lidar-slam-explained-which-mapping-method-fits</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-joint-brakes-and-holding-torque-explained</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/robot-motor-heat-and-thermal-management-explained</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
