@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Node Composition Explained: Components and Containers</title>
+<meta name="description" content="ROS 2 components can be loaded into a shared process instead of running as separate executables. Learn when composition helps, how it works and what to test.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-node-composition-explained-components-and-containers">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ROS 2 Node Composition Explained: Components and Containers"><meta property="og:description" content="ROS 2 components can be loaded into a shared process instead of running as separate executables. Learn when composition helps, how it works and what to test."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-node-composition-explained-components-and-containers">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Node Composition Explained: Components and Containers"><meta name="twitter:description" content="ROS 2 components can be loaded into a shared process instead of running as separate executables. Learn when composition helps, how it works and what to test."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 Node Composition Explained: Components and Containers","description":"ROS 2 components can be loaded into a shared process instead of running as separate executables. Learn when composition helps, how it works and what to test.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://robotintelligence.bot/articles/ros-2-node-composition-explained-components-and-containers","author":{"@type":"Organization","name":"RobotIntelligence.bot"},"publisher":{"@type":"Organization","name":"RobotIntelligence.bot","url":"https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Node Composition Explained: Components and Containers</h1><div class="meta">Published 2026-12-07 · RobotIntelligence.bot</div>
+<p class="lead">ROS 2 composable nodes are components that can be loaded into a container process, allowing several nodes to run together. Composition can reduce process overhead and support efficient intra-process communication, but it also changes how teams isolate, restart and debug components.</p>
+<h2>What is a composable node?</h2>
+<p>A composable node is a ROS 2 component designed to be loaded by a component container. Instead of each node requiring its own executable process, a container can host multiple components.</p>
+<h2>Why compose several nodes in one process?</h2>
+<p>Composition can simplify deployment and enable efficient communication between components in the same process. It is useful for systems such as perception pipelines where data passes through several stages.</p>
+<h2>How do components get loaded?</h2>
+<p>A component package registers the node as a component, and a container process loads it. ROS 2 launch can start a container and load components with their own names, namespaces, remappings and parameters.</p>
+<h2>What are the trade-offs of composition?</h2>
+<p>A shared process can use fewer process boundaries, but components also share process-level failure and resource concerns. Separate processes can offer clearer isolation and independent restart behavior, so deployment requirements matter.</p>
+<h2>How should I test a composed robot system?</h2>
+<p>Test each component independently first, then test the container, startup order, shutdown and failure handling. Confirm names and remappings in the live ROS graph, and compare timing and resource use on the target hardware rather than assuming composition is faster.</p>
+<h2>What is the quick comparison?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Interface or tool</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Best fit</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Key detail</th></tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Separate processes</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Isolation</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Independent process boundaries</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Composition</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Shared container</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Multiple components in one process</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Launch description</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Deployment setup</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Starts containers and loads components</td></tr>
+</tbody></table>
+<h2>What should I check before deployment?</h2><ul><li>Confirm each node, interface and package matches the ROS distribution used by the robot.</li><li>Test configuration and failure behavior on a non-production setup before changing a live system.</li><li>Log the commands and parameter files used so another engineer can reproduce the same result.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Are composable nodes a separate communication type?</h3><p>No. Components remain ROS 2 nodes and can use the usual topics, services and actions.</p>
+<h3>Can a launch file load components?</h3><p>Yes. ROS 2 has a launch guide for starting and configuring composable nodes.</p>
+<h3>Should every node be composed?</h3><p>No. Choose composition when its deployment and communication benefits outweigh the need for isolation and independent restarts.</p>
+<h2>What are the sources for this guide?</h2><ul>
+<li><a href="https://github.com/ros2/ros2_documentation/blob/jazzy/source/Tutorials/Intermediate/Composition.rst" rel="nofollow noopener">Composing multiple nodes in one process</a></li>
+<li><a href="https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Intermediate/About-Composition.rst" rel="nofollow noopener">ROS 2 composition concepts</a></li>
+<li><a href="https://docs.ros.org/en/ros2_documentation/jazzy/How-To-Guides/Launching-composable-nodes.html" rel="nofollow noopener">Launching composable nodes</a></li>
+</ul><aside class="rel"><h2>Related guides</h2><ul>
+<li><a href="/articles/ros-2-launch-files-explained-starting-robot-systems">ROS 2 Launch Files Explained: Starting and Configuring Robot Systems</a></li>
+<li><a href="/articles/ros-2-managed-nodes-lifecycle-explained">ROS 2 Managed Nodes Explained: Lifecycle States and Controlled Startup</a></li>
+</ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside></main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

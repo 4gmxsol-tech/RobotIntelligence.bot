@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Actions in Practice: Goals, Feedback and Results</title>
+<meta name="description" content="ROS 2 actions coordinate long-running tasks with goals, feedback and results. Learn when to use actions instead of topics or services in a robot application.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-actions-in-practice-goals-feedback-and-results">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ROS 2 Actions in Practice: Goals, Feedback and Results"><meta property="og:description" content="ROS 2 actions coordinate long-running tasks with goals, feedback and results. Learn when to use actions instead of topics or services in a robot application."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-actions-in-practice-goals-feedback-and-results">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Actions in Practice: Goals, Feedback and Results"><meta name="twitter:description" content="ROS 2 actions coordinate long-running tasks with goals, feedback and results. Learn when to use actions instead of topics or services in a robot application."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 Actions in Practice: Goals, Feedback and Results","description":"ROS 2 actions coordinate long-running tasks with goals, feedback and results. Learn when to use actions instead of topics or services in a robot application.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://robotintelligence.bot/articles/ros-2-actions-in-practice-goals-feedback-and-results","author":{"@type":"Organization","name":"RobotIntelligence.bot"},"publisher":{"@type":"Organization","name":"RobotIntelligence.bot","url":"https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Actions in Practice: Goals, Feedback and Results</h1><div class="meta">Published 2026-12-07 · RobotIntelligence.bot</div>
+<p class="lead">ROS 2 actions are designed for tasks that take time and need progress updates or cancellation. An action client sends a goal to an action server, which can provide feedback while working and return a result when the task finishes.</p>
+<h2>What is a ROS 2 action?</h2>
+<p>An action is a client-server interface for a long-running operation. Its interface defines a goal, a result and feedback, and the client can request cancellation while the server is working.</p>
+<h2>How is an action different from a service?</h2>
+<p>A service handles a request and returns a response, typically for a short computation. An action adds ongoing feedback and goal management, making it a better fit when a robot may need to report progress or stop the task.</p>
+<h2>What are the parts of an action?</h2>
+<p>The goal describes the requested task, feedback reports status during execution, and the result reports the final outcome. The action server accepts and executes goals; clients send them and handle feedback and results.</p>
+<h2>When should a robot use an action?</h2>
+<p>Use an action for operations such as navigating to a pose or moving a manipulator to a target when the operation can take time. Use a topic for continuous data streams and a service for a short request-response operation.</p>
+<h2>How should I handle cancellation and failures?</h2>
+<p>Define what cancellation means for the hardware and task, return a clear result, and test cancellation at different execution stages. The software action protocol does not itself make motion safe; the robot still needs appropriate control and safety design.</p>
+<h2>What is the quick comparison?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Interface or tool</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Best fit</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Key detail</th></tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Topic</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Continuous data</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Publish and subscribe</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Service</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Short request-response</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">One reply</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Action</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Long-running task</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Goal, feedback, result and cancellation</td></tr>
+</tbody></table>
+<h2>What should I check before deployment?</h2><ul><li>Confirm each node, interface and package matches the ROS distribution used by the robot.</li><li>Test configuration and failure behavior on a non-production setup before changing a live system.</li><li>Log the commands and parameter files used so another engineer can reproduce the same result.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Can an action report progress?</h3><p>Yes. Feedback is part of the action interface.</p>
+<h3>Can a client cancel an action goal?</h3><p>Yes, actions support cancellation requests that the server handles.</p>
+<h3>Should every robot command be an action?</h3><p>No. Choose based on behavior: continuous streams fit topics, short request-response fits services, and long tasks with progress or cancellation fit actions.</p>
+<h2>What are the sources for this guide?</h2><ul>
+<li><a href="https://docs.ros.org/en/ros2_documentation/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html" rel="nofollow noopener">Understanding ROS 2 actions</a></li>
+<li><a href="https://docs.ros.org/en/rolling/How-To-Guides/Topics-Services-Actions.html" rel="nofollow noopener">ROS 2 topics, services and actions overview</a></li>
+<li><a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/bt_plugins/actions/NavigateToPose/" rel="nofollow noopener">Nav2 NavigateToPose action documentation</a></li>
+</ul><aside class="rel"><h2>Related guides</h2><ul>
+<li><a href="/articles/nav2-behavior-trees-explained-navigation-to-recovery">Nav2 Behavior Trees Explained: From Navigation Goals to Recovery</a></li>
+<li><a href="/articles/ros-2-explained-robot-operating-system">ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It</a></li>
+</ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside></main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Launch Files in Practice: Robot Bringup and Configuration</title>
+<meta name="description" content="ROS 2 launch files start and configure multiple nodes as one system. Learn what they control, which formats are supported and how to make bringup repeatable.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-launch-files-in-practice-bringup-and-configuration">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ROS 2 Launch Files in Practice: Robot Bringup and Configuration"><meta property="og:description" content="ROS 2 launch files start and configure multiple nodes as one system. Learn what they control, which formats are supported and how to make bringup repeatable."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-launch-files-in-practice-bringup-and-configuration">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Launch Files in Practice: Robot Bringup and Configuration"><meta name="twitter:description" content="ROS 2 launch files start and configure multiple nodes as one system. Learn what they control, which formats are supported and how to make bringup repeatable."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 Launch Files in Practice: Robot Bringup and Configuration","description":"ROS 2 launch files start and configure multiple nodes as one system. Learn what they control, which formats are supported and how to make bringup repeatable.","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://robotintelligence.bot/articles/ros-2-launch-files-in-practice-bringup-and-configuration","author":{"@type":"Organization","name":"RobotIntelligence.bot"},"publisher":{"@type":"Organization","name":"RobotIntelligence.bot","url":"https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Launch Files in Practice: Robot Bringup and Configuration</h1><div class="meta">Published 2026-12-07 · RobotIntelligence.bot</div>
+<p class="lead">A ROS 2 launch file describes how to start and configure one or more processes or nodes for a robot system. It can set names, namespaces, parameters and arguments, making a repeatable bringup easier than starting every component by hand.</p>
+<h2>What does a ROS 2 launch file do?</h2>
+<p>Launch files describe the processes to run and how to configure them. ROS 2 launch supports Python, XML and YAML formats, and can monitor launched processes and respond to events such as process exit.</p>
+<h2>What can a launch file configure?</h2>
+<p>A launch description can start executables, pass arguments, set parameters, apply remappings, create namespaces and include other launch descriptions. This lets a robot bringup share a common structure while changing configuration for a test rig or deployment.</p>
+<h2>How do I run a launch file?</h2>
+<p>After sourcing the ROS 2 installation and workspace, use `ros2 launch package_name file.launch.py`. Launch arguments can be supplied as `name:=value` when that file declares them.</p>
+<h2>Should I use Python, XML or YAML?</h2>
+<p>All three formats can describe launch actions, but they differ in expressiveness and authoring style. Use the format supported by the packages and team workflow, and keep complex system logic testable instead of hiding it in a large launch script.</p>
+<h2>How can I make robot bringup reliable?</h2>
+<p>Keep hardware-specific settings in configuration files, give components clear namespaces, and test startup with missing devices and failed processes. A launch file coordinates processes; it does not replace safety controls or guarantee that every node is ready.</p>
+<h2>What is the quick comparison?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Interface or tool</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Best fit</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Key detail</th></tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Launch file</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Start and configure a system</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Can include multiple nodes</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Parameter file</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Provide node settings</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Keep environment values in configuration</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">ROS executable</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Run one component</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Launch can pass args and remappings</td></tr>
+</tbody></table>
+<h2>What should I check before deployment?</h2><ul><li>Confirm each node, interface and package matches the ROS distribution used by the robot.</li><li>Test configuration and failure behavior on a non-production setup before changing a live system.</li><li>Log the commands and parameter files used so another engineer can reproduce the same result.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Does a launch file compile a ROS 2 package?</h3><p>No. It runs and configures installed executables. Build the workspace separately, commonly with `colcon build`.</p>
+<h3>Can one launch file start several nodes?</h3><p>Yes. A launch description can start multiple processes or composable nodes.</p>
+<h3>Does launch work only with Python?</h3><p>No. ROS 2 documents Python, XML and YAML launch formats.</p>
+<h2>What are the sources for this guide?</h2><ul>
+<li><a href="https://docs.ros.org/en/ros2_documentation/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html" rel="nofollow noopener">Creating a ROS 2 launch file</a></li>
+<li><a href="https://docs.ros.org/en/ros2_documentation/jazzy/How-To-Guides/Launch-file-different-formats.html" rel="nofollow noopener">Launch file formats</a></li>
+<li><a href="https://docs.ros.org/en/ros2_documentation/jazzy/Tutorials/Intermediate/Launch/Using-Event-Handlers.html" rel="nofollow noopener">Launch event handlers</a></li>
+</ul><aside class="rel"><h2>Related guides</h2><ul>
+<li><a href="/articles/ros-2-managed-nodes-lifecycle-explained">ROS 2 Managed Nodes Explained: Lifecycle States and Controlled Startup</a></li>
+<li><a href="/articles/ros-2-explained-robot-operating-system">ROS 2 Explained: What the Robot Operating System Is and Why Robot Teams Use It</a></li>
+</ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside></main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
