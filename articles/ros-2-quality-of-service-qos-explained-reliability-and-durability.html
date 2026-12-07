@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Quality of Service Explained: Reliability, History and Durability</title>
+<meta name="description" content="ROS 2 Quality of Service (QoS) settings control how publishers and subscribers handle message delivery, stored samples and late joiners. The right profile depends on the data and network, and mismatched publisher and subscriber policies can prevent a connection.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-quality-of-service-qos-explained-reliability-and-durability">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="ROS 2 Quality of Service Explained: Reliability, History and Durability"><meta property="og:description" content="ROS 2 Quality of Service (QoS) settings control how publishers and subscribers handle message delivery, stored samples and late joiners. The right profile depends on the data and network, and mismatched publisher and subscriber policies can prevent a connection."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-quality-of-service-qos-explained-reliability-and-durability">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Quality of Service Explained: Reliability, History and Durability"><meta name="twitter:description" content="ROS 2 Quality of Service (QoS) settings control how publishers and subscribers handle message delivery, stored samples and late joiners. The right profile depends on the data and network, and mismatched publisher and subscriber policies can prevent a connection."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 Quality of Service Explained: Reliability, History and Durability", "description": "ROS 2 Quality of Service (QoS) settings control how publishers and subscribers handle message delivery, stored samples and late joiners. The right profile depends on the data and network, and mismatched publisher and subscriber policies can prevent a connection.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "mainEntityOfPage": "https://robotintelligence.bot/articles/ros-2-quality-of-service-qos-explained-reliability-and-durability", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://github.com/ros2/ros2_documentation/blob/kilted/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Quality of Service Explained: Reliability, History and Durability</h1><div class="meta">Published 2026-12-07 · RobotIntelligence.bot</div>
+<p class="lead">ROS 2 Quality of Service (QoS) settings control how publishers and subscribers handle message delivery, stored samples and late joiners. The right profile depends on the data and network, and mismatched publisher and subscriber policies can prevent a connection.</p>
+<h2>What does QoS control in ROS 2?</h2>
+<p>QoS is a set of communication policies for publishers, subscriptions, service servers and clients. A profile groups settings such as history, reliability and durability so a team can choose how data moves through a system.</p>
+<h2>What is the difference between reliable and best-effort delivery?</h2>
+<p>Reliable delivery retries to deliver samples according to the middleware, while best effort does not guarantee every sample arrives. A sensor stream may favor fresh readings over retransmission, while a command or status path may need stronger delivery guarantees.</p>
+<h2>How do history and depth affect messages?</h2>
+<p>History defines whether a publisher keeps a limited recent queue or attempts to keep all samples within resource limits. Depth sets the queue size when the keep-last policy is used; it is not a universal guarantee that every older sample is retained.</p>
+<h2>What does durability mean for a late subscriber?</h2>
+<p>Volatile durability targets current communication, while transient-local durability lets the publisher retain samples for late-joining subscriptions. Both endpoints need compatible policies for the connection to work.</p>
+<h2>How can I troubleshoot a topic with no messages?</h2>
+<p>Compare publisher and subscriber QoS profiles, then inspect the topic and endpoint details with ROS 2 CLI tools. A subscriber requesting a more stringent policy than the publisher offers can be incompatible even when topic names match.</p>
+<h2>What is the quick reference?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Concept</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Use</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Check</th></tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Sensor data</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Often best-effort with a short recent queue when freshness matters.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Check whether loss is acceptable.</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Retained state</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Transient-local durability can help late joiners receive retained state.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Confirm both endpoints are compatible.</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Commands and status</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Reliability and history should reflect the system contract.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">QoS does not replace application safety checks.</td></tr>
+</tbody></table>
+<h2>What should I verify in practice?</h2><ul><li>Check the official documentation for the ROS distribution installed on the target system.</li><li>Test behavior with the actual publishers, subscribers and configuration used by the robot.</li><li>Record enough context for another engineer to reproduce the inspection.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>What does QoS control in ROS 2?</h3>
+<p>QoS is a set of communication policies for publishers, subscriptions, service servers and clients. A profile groups settings such as history, reliability and durability so a team can choose how data moves through a system.</p>
+<h3>What is the difference between reliable and best-effort delivery?</h3>
+<p>Reliable delivery retries to deliver samples according to the middleware, while best effort does not guarantee every sample arrives. A sensor stream may favor fresh readings over retransmission, while a command or status path may need stronger delivery guarantees.</p>
+<h3>How do history and depth affect messages?</h3>
+<p>History defines whether a publisher keeps a limited recent queue or attempts to keep all samples within resource limits. Depth sets the queue size when the keep-last policy is used; it is not a universal guarantee that every older sample is retained.</p>
+<p><strong>Further reading:</strong> <a href="https://github.com/ros2/ros2_documentation/blob/kilted/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst">Official ROS 2 documentation</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/ros-2-explained-robot-operating-system">ROS 2 Explained: What the Robot Operating System Is</a></li><li><a href="/articles/ros-2-actions-in-practice-goals-feedback-and-results">ROS 2 Actions in Practice</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

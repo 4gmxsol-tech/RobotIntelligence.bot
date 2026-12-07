@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Bag Recording and Playback: Reproduce Robot Tests</title>
+<meta name="description" content="rosbag2 records selected ROS data to storage and can replay it later, giving teams a repeatable way to inspect tests and share captured behavior. A bag helps reproduce software inputs, but replay does not recreate every physical condition or guarantee identical timing on hardware.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-bag-recording-and-playback-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="ROS 2 Bag Recording and Playback: Reproduce Robot Tests"><meta property="og:description" content="rosbag2 records selected ROS data to storage and can replay it later, giving teams a repeatable way to inspect tests and share captured behavior. A bag helps reproduce software inputs, but replay does not recreate every physical condition or guarantee identical timing on hardware."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-bag-recording-and-playback-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Bag Recording and Playback: Reproduce Robot Tests"><meta name="twitter:description" content="rosbag2 records selected ROS data to storage and can replay it later, giving teams a repeatable way to inspect tests and share captured behavior. A bag helps reproduce software inputs, but replay does not recreate every physical condition or guarantee identical timing on hardware."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 Bag Recording and Playback: Reproduce Robot Tests", "description": "rosbag2 records selected ROS data to storage and can replay it later, giving teams a repeatable way to inspect tests and share captured behavior. A bag helps reproduce software inputs, but replay does not recreate every physical condition or guarantee identical timing on hardware.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "mainEntityOfPage": "https://robotintelligence.bot/articles/ros-2-bag-recording-and-playback-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://github.com/ros2/ros2_documentation/blob/kilted/source/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.rst"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Bag Recording and Playback: Reproduce Robot Tests</h1><div class="meta">Published 2026-12-07 · RobotIntelligence.bot</div>
+<p class="lead">rosbag2 records selected ROS data to storage and can replay it later, giving teams a repeatable way to inspect tests and share captured behavior. A bag helps reproduce software inputs, but replay does not recreate every physical condition or guarantee identical timing on hardware.</p>
+<h2>What is a ROS 2 bag?</h2>
+<p>A bag is a recorded dataset produced by rosbag2. The ROS 2 CLI can record and replay messages from selected topics, and current tooling also supports recording services and actions.</p>
+<h2>How do I record a topic?</h2>
+<p>Use the ros2 bag record command with the topic or topics needed for the test. Check the CLI help for the installed ROS distribution, and keep the selection focused.</p>
+<h2>How do I play recorded data back?</h2>
+<p>Use ros2 bag play with the bag directory created by recording. Replay publishes recorded data into a ROS graph, where compatible nodes can consume it as test input.</p>
+<h2>What can a bag help debug?</h2>
+<p>It can preserve sensor messages, commands and other selected data for later inspection. Replaying the same inputs helps compare software changes, though external timing, hardware behavior and unrecorded signals may differ.</p>
+<h2>What should I plan before recording?</h2>
+<p>Choose the topics and duration that answer the debugging question, check available storage, and note the software and robot context. Treat recordings as potentially sensitive if they contain images, location or user data.</p>
+<h2>What is the quick reference?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Concept</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Use</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Check</th></tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Select signals</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Choose only the topics and interfaces needed for the test.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Avoid unrelated or sensitive streams.</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Record context</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Note software version, configuration and scenario.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">A bag alone may not explain how it was produced.</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Replay deliberately</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Feed recorded data to nodes under test.</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Replay is not a physical simulation.</td></tr>
+</tbody></table>
+<h2>What should I verify in practice?</h2><ul><li>Check the official documentation for the ROS distribution installed on the target system.</li><li>Test behavior with the actual publishers, subscribers and configuration used by the robot.</li><li>Record enough context for another engineer to reproduce the inspection.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>What is a ROS 2 bag?</h3>
+<p>A bag is a recorded dataset produced by rosbag2. The ROS 2 CLI can record and replay messages from selected topics, and current tooling also supports recording services and actions.</p>
+<h3>How do I record a topic?</h3>
+<p>Use the ros2 bag record command with the topic or topics needed for the test. Check the CLI help for the installed ROS distribution, and keep the selection focused.</p>
+<h3>How do I play recorded data back?</h3>
+<p>Use ros2 bag play with the bag directory created by recording. Replay publishes recorded data into a ROS graph, where compatible nodes can consume it as test input.</p>
+<p><strong>Further reading:</strong> <a href="https://github.com/ros2/ros2_documentation/blob/kilted/source/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.rst">Official ROS 2 documentation</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/ros-2-explained-robot-operating-system">ROS 2 Explained: What the Robot Operating System Is</a></li><li><a href="/articles/ros-2-actions-in-practice-goals-feedback-and-results">ROS 2 Actions in Practice</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
