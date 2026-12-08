@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiDAR Types for Robots Explained: Spinning, MEMS and Flash</title>
+<meta name="description" content="All lidars measure distance with laser light, but they differ in how the beam is steered. Spinning units, MEMS scanners and flash lidars trade field of view, resolution, durability and price in different ways.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/lidar-types-explained-spinning-mems-and-flash-for-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="LiDAR Types for Robots Explained: Spinning, MEMS and Flash"><meta property="og:description" content="All lidars measure distance with laser light, but they differ in how the beam is steered. Spinning units, MEMS scanners and flash lidars trade field of view, resolution, durability and price in different ways."><meta property="og:url" content="https://robotintelligence.bot/articles/lidar-types-explained-spinning-mems-and-flash-for-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="LiDAR Types for Robots Explained: Spinning, MEMS and Flash"><meta name="twitter:description" content="All lidars measure distance with laser light, but they differ in how the beam is steered. Spinning units, MEMS scanners and flash lidars trade field of view, resolution, durability and price in different ways."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LiDAR Types for Robots Explained: Spinning, MEMS and Flash", "description": "All lidars measure distance with laser light, but they differ in how the beam is steered. Spinning units, MEMS scanners and flash lidars trade field of view, resolution, durability and price in different ways.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://robotintelligence.bot/articles/lidar-types-explained-spinning-mems-and-flash-for-robots", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://onlinelibrary.wiley.com/doi/full/10.1002/lpor.202100511"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+
+<div class="k">Hardware</div><h1>LiDAR Types for Robots Explained: Spinning, MEMS and Flash</h1><div class="meta">Published 2026-12-08 · RobotIntelligence.bot</div>
+
+<p class="lead">All lidars measure distance with pulses or modulated laser light, but they differ in how the beam is steered across the scene. The three main designs are spinning mechanical units, MEMS-mirror scanners and flash lidars with no beam steering at all, and each trades field of view, resolution, durability and price differently.</p>
+<h2>What does a lidar measure?</h2>
+<p>A lidar fires laser light and times its return to compute distance, building a point cloud of the surroundings. One laser rangefinder only measures its instantaneous field of view, so creating a full 3D scan requires delivering the beam in many directions. The steering method is what separates the main lidar families.</p>
+<h2>What is a spinning lidar?</h2>
+<p>A spinning, or mechanical, lidar rotates the emitter and detector assembly on a motor, sweeping up to a full 360 degrees horizontally. This gives wide coverage and mature, well-understood performance. The tradeoffs are size, power draw, visible moving parts and wear on the rotating mechanism over years of service.</p>
+<h2>What is a MEMS lidar?</h2>
+<p>A MEMS lidar keeps the emitter and detector still and steers the beam with microscopic moving mirrors etched in silicon. These hybrid solid-state units are smaller and lighter than spinning designs, with fewer and tinier moving parts. The mirrors still move, so they are not fully solid-state, and field of view is usually narrower than a full rotation.</p>
+<h2>What is a flash lidar?</h2>
+<p>A flash lidar has no scanning at all: it illuminates the whole scene at once and reads distance on a detector array, like a camera where every pixel reports range. With no moving parts it promises strong long-term reliability, but its resolution is limited by the physical size of the detector array, and range is constrained by spreading light over the whole scene.</p>
+<h2>How do the three designs compare?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Type</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">How the beam moves</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Strengths</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Tradeoffs</th>
+</tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Spinning</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Motor rotates emitter and detector</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Up to 360-degree coverage, mature</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Bulk, power, moving parts</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">MEMS</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Micro-mirrors steer the beam</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Compact, light, fewer moving parts</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Narrower field of view, mirrors still move</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Flash</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">No steering; whole scene lit at once</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">No moving parts, fast capture</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Resolution and range limited by detector array</td></tr>
+</tbody></table>
+<h2>How do I choose between them?</h2>
+<p>Match the sensor to the job. Warehouse and outdoor robots that need all-round awareness still favor spinning units. Compact delivery robots and vehicles often pick MEMS units for size. Flash units suit short-range, high-speed capture such as close obstacle detection. Optical phased arrays, an emerging fully solid-state approach, aim to combine wide steering with no moving parts but are not yet mainstream.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is solid-state lidar always better?</h3>
+<p>Not automatically. Solid-state designs remove large moving assemblies, which helps durability and size, but spinning lidars still offer the widest coverage per sensor and a long track record. The right choice depends on field of view, range and budget.</p>
+<h3>What is a hybrid solid-state lidar?</h3>
+<p>A design where the emitter and detector stay fixed but small optical parts, usually MEMS mirrors, steer the beam. It is more compact than a spinning unit yet not fully free of moving parts like a flash lidar.</p>
+<h3>Do robots use more than one type?</h3>
+<p>Yes, mixed setups are common: a spinning lidar for long-range mapping plus short-range flash or depth sensors near the base to cover blind spots close to the body.</p>
+<p><strong>Further reading:</strong> <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/lpor.202100511">Review of solid-state LiDAR technology</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/lidar-vs-camera-vs-radar-for-autonomous-robots">Lidar vs Camera vs Radar for Autonomous Robots</a></li><li><a href="/articles/depth-sensing-for-robots-stereo-structured-light-and-time-of-flight">Depth Sensing for Robots: Stereo, Structured Light and Time of Flight</a></li><li><a href="/articles/how-robots-navigate-indoors-without-gps">How Robots Navigate Indoors Without GPS</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AprilTags and Fiducial Markers for Robots, Explained</title>
+<meta name="description" content="A fiducial marker is a printed pattern a camera can find fast and identify exactly. AprilTag, developed at the University of Michigan, is the most widely used system in robotics research, and one tag in one image is enough to estimate position and orientation.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/apriltags-and-fiducial-markers-for-robots-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="AprilTags and Fiducial Markers for Robots, Explained"><meta property="og:description" content="A fiducial marker is a printed pattern a camera can find fast and identify exactly. AprilTag, developed at the University of Michigan, is the most widely used system in robotics research, and one tag in one image is enough to estimate position and orientation."><meta property="og:url" content="https://robotintelligence.bot/articles/apriltags-and-fiducial-markers-for-robots-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AprilTags and Fiducial Markers for Robots, Explained"><meta name="twitter:description" content="A fiducial marker is a printed pattern a camera can find fast and identify exactly. AprilTag, developed at the University of Michigan, is the most widely used system in robotics research, and one tag in one image is enough to estimate position and orientation."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AprilTags and Fiducial Markers for Robots, Explained", "description": "A fiducial marker is a printed pattern a camera can find fast and identify exactly. AprilTag, developed at the University of Michigan, is the most widely used system in robotics research, and one tag in one image is enough to estimate position and orientation.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://robotintelligence.bot/articles/apriltags-and-fiducial-markers-for-robots-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://github.com/AprilRobotics/apriltag"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+
+<div class="k">Perception</div><h1>AprilTags and Fiducial Markers for Robots, Explained</h1><div class="meta">Published 2026-12-08 · RobotIntelligence.bot</div>
+
+<p class="lead">A fiducial marker is a printed pattern a camera can find fast and identify exactly. AprilTag, developed at the University of Michigan, is the most widely used system in robotics research, and a single tag in a single image is enough to estimate the marker's position and orientation relative to the camera.</p>
+<h2>What is a fiducial marker?</h2>
+<p>A fiducial marker is a high-contrast pattern, usually a square of black and white cells, that encodes a numeric ID. Detection software finds the pattern in an image, decodes the ID, and locates the four corners precisely. Because the printed size is known, those corners are enough to compute where the tag sits in 3D relative to the camera.</p>
+<h2>What is AprilTag?</h2>
+<p>AprilTag is an open-source fiducial system created at the University of Michigan. The current version, AprilTag 3, ships a detector that is more than twice as fast as the previous generation, finds smaller tags more reliably, supports flexible tag layouts, and estimates pose. It is a small C library with minimal dependencies, and it is wrapped by OpenCV and by ROS packages.</p>
+<h2>How does a robot use a tag's pose?</h2>
+<p>From the four detected corners, the known tag size and the camera's calibration, software solves for the tag's full 6-DOF pose. Robots use that pose to dock at charging stations, align a gripper with a part, or correct drift in a map. Accurate camera calibration is a precondition: with wrong intrinsics, every pose estimate is skewed.</p>
+<h2>Which tag family should I pick?</h2>
+<p>AprilTag tags come in families such as 16h5, 25h9 and 36h11. Families with more cells encode more distinct IDs but need more pixels on screen to read. The 36h11 family is the common default because it offers hundreds of unique IDs with strong error detection. Pick the smallest family that covers the number of IDs you need, sized so tags stay readable at your working distance.</p>
+<h2>What limits detection in practice?</h2>
+<p>Lighting, motion blur, print quality and viewing angle all matter. A tag seen at a steep angle or at few pixels across will fail or return a noisy pose. Teams usually mount tags flat and rigid, verify the printed scale, and filter the reported pose over several frames before acting on it.</p>
+<h2>How do the marker systems compare?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">System</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Where it comes from</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Typical use</th>
+</tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">AprilTag</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">University of Michigan, open-source C library</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Robot pose reference, docking, calibration targets</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">ArUco</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">OpenCV library dictionaries</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Quick prototypes inside OpenCV pipelines</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">QR code</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">General-purpose barcode standard</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">IDs and links, not metric pose</td></tr>
+</tbody></table>
+<h2>Frequently asked questions</h2>
+<h3>Is AprilTag free to use?</h3>
+<p>Yes. AprilTag is open source, and the detector is a small C library with minimal dependencies. OpenCV includes AprilTag dictionaries in its ArUco module, and ROS wrappers exist for publishing tag detections.</p>
+<h3>Can one tag give a full 3D pose?</h3>
+<p>Yes. Given the printed tag size and a calibrated camera, the four corners of one tag are enough to solve for its position and orientation. Accuracy improves with larger tags, square-on views and good lighting.</p>
+<h3>AprilTag or ArUco?</h3>
+<p>Both work well and both are available through OpenCV. AprilTag is the common choice in robotics research because of its detector speed and error robustness, while ArUco is convenient when a pipeline already uses OpenCV dictionaries.</p>
+<p><strong>Further reading:</strong> <a href="https://github.com/AprilRobotics/apriltag">AprilTag project repository</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/camera-calibration-for-robots-intrinsics-extrinsics-and-distortion">Camera Calibration for Robots: Intrinsics, Extrinsics and Lens Distortion</a></li><li><a href="/articles/hand-eye-calibration-for-robot-cameras-explained">Hand-Eye Calibration for Robot Cameras, Explained</a></li><li><a href="/articles/depth-sensing-for-robots-stereo-structured-light-and-time-of-flight">Depth Sensing for Robots: Stereo, Structured Light and Time of Flight</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

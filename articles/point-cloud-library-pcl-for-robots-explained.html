@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Point Clouds and PCL for Robots, Explained</title>
+<meta name="description" content="A point cloud is a set of 3D points measured by a lidar or depth camera. The Point Cloud Library (PCL) is the standard open-source C++ toolkit for filtering, registering and segmenting that raw data into geometry a robot can use.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/point-cloud-library-pcl-for-robots-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="Point Clouds and PCL for Robots, Explained"><meta property="og:description" content="A point cloud is a set of 3D points measured by a lidar or depth camera. The Point Cloud Library (PCL) is the standard open-source C++ toolkit for filtering, registering and segmenting that raw data into geometry a robot can use."><meta property="og:url" content="https://robotintelligence.bot/articles/point-cloud-library-pcl-for-robots-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Point Clouds and PCL for Robots, Explained"><meta name="twitter:description" content="A point cloud is a set of 3D points measured by a lidar or depth camera. The Point Cloud Library (PCL) is the standard open-source C++ toolkit for filtering, registering and segmenting that raw data into geometry a robot can use."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Point Clouds and PCL for Robots, Explained", "description": "A point cloud is a set of 3D points measured by a lidar or depth camera. The Point Cloud Library (PCL) is the standard open-source C++ toolkit for filtering, registering and segmenting that raw data into geometry a robot can use.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://robotintelligence.bot/articles/point-cloud-library-pcl-for-robots-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://pointclouds.org/documentation/"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+
+<div class="k">Software</div><h1>Point Clouds and PCL for Robots, Explained</h1><div class="meta">Published 2026-12-08 · RobotIntelligence.bot</div>
+
+<p class="lead">A point cloud is a set of 3D points measured from the world, usually by a lidar or a depth camera. The Point Cloud Library (PCL) is the standard open-source C++ toolkit for turning that raw set into filtered, registered and segmented geometry a robot can plan around.</p>
+<h2>What is a point cloud?</h2>
+<p>A point cloud is a list of measured points, each with x, y and z coordinates, sometimes with extra fields such as intensity or color. A spinning lidar or a depth camera can produce hundreds of thousands of points per frame. Raw clouds are noisy and dense, so they are almost always processed before a planner or mapper uses them.</p>
+<h2>What is the Point Cloud Library?</h2>
+<p>PCL is a large, free and open-source project for 2D and 3D point cloud processing. It collects state-of-the-art algorithms for filtering, feature estimation, surface reconstruction, registration, model fitting and segmentation into modular C++ libraries, and it remains actively maintained with a current release line in the 1.15 series.</p>
+<h2>What processing steps are common?</h2>
+<p>A typical pipeline downsamples the cloud with a voxel grid, removes outliers, then estimates surface normals or features. Registration algorithms such as ICP align one cloud with another, and segmentation splits the scene into ground, obstacles and objects of interest. PCL provides each of these steps as a separate module.</p>
+<h2>What are the main PCL modules?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">PCL module</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">What it does</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Robot use</th>
+</tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Filters</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Downsample, crop and denoise raw clouds</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Cut compute load before later steps</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Registration</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Align overlapping clouds (for example ICP)</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Map building and scan matching</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Segmentation</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Split cloud into planes, clusters and models</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Find floors, tables and obstacles</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Features and keypoints</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Describe local shape around points</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Object recognition and place matching</td></tr>
+</tbody></table>
+<h2>How do robots use the result?</h2>
+<p>Processed clouds feed occupancy grids and costmaps for navigation, 3D maps for SLAM, and object clusters for grasping. ROS pipelines commonly exchange clouds as sensor messages and run PCL algorithms inside nodes, so the same code works from a bench test to a deployed robot.</p>
+<h2>What are the practical limits?</h2>
+<p>Dense clouds are expensive: memory, CPU time and network bandwidth all grow with point count. Reflective, transparent or dark surfaces produce missing or wrong points from most sensors. Downsampling and region-of-interest cropping are the standard first defenses.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is PCL free for commercial use?</h3>
+<p>PCL is free and open source under a permissive license, and it is widely used in commercial robotics products as well as research. Check the license file in the repository for the exact terms that apply to your use.</p>
+<h3>Does PCL work with ROS?</h3>
+<p>Yes. ROS represents clouds as sensor message types, and bridge packages convert them to and from PCL formats, so PCL algorithms slot directly into ROS and ROS 2 perception pipelines.</p>
+<h3>How big can a cloud get?</h3>
+<p>A single modern lidar can emit over a million points per second. Pipelines almost always downsample early, because registration and segmentation costs climb quickly with point count.</p>
+<p><strong>Further reading:</strong> <a href="https://pointclouds.org/documentation/">Point Cloud Library documentation</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/depth-sensing-for-robots-stereo-structured-light-and-time-of-flight">Depth Sensing for Robots: Stereo, Structured Light and Time of Flight</a></li><li><a href="/articles/lidar-vs-camera-vs-radar-for-autonomous-robots">Lidar vs Camera vs Radar for Autonomous Robots</a></li><li><a href="/articles/slam-explained-how-robots-map-and-locate-themselves">SLAM Explained: How Robots Map and Locate Themselves</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

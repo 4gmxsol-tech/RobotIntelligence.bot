@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Synchronization for Robots Explained: NTP, PTP and GPS</title>
+<meta name="description" content="Sensor fusion only works when every measurement carries a trustworthy timestamp. Robots align their computers and sensors with NTP for millisecond-level agreement, PTP (IEEE 1588) for sub-microsecond alignment, and GPS time outdoors.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/time-synchronization-for-robots-explained-ntp-ptp-and-gps">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="Time Synchronization for Robots Explained: NTP, PTP and GPS"><meta property="og:description" content="Sensor fusion only works when every measurement carries a trustworthy timestamp. Robots align their computers and sensors with NTP for millisecond-level agreement, PTP (IEEE 1588) for sub-microsecond alignment, and GPS time outdoors."><meta property="og:url" content="https://robotintelligence.bot/articles/time-synchronization-for-robots-explained-ntp-ptp-and-gps">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Time Synchronization for Robots Explained: NTP, PTP and GPS"><meta name="twitter:description" content="Sensor fusion only works when every measurement carries a trustworthy timestamp. Robots align their computers and sensors with NTP for millisecond-level agreement, PTP (IEEE 1588) for sub-microsecond alignment, and GPS time outdoors."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Time Synchronization for Robots Explained: NTP, PTP and GPS", "description": "Sensor fusion only works when every measurement carries a trustworthy timestamp. Robots align their computers and sensors with NTP for millisecond-level agreement, PTP (IEEE 1588) for sub-microsecond alignment, and GPS time outdoors.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://robotintelligence.bot/articles/time-synchronization-for-robots-explained-ntp-ptp-and-gps", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://robotsforroboticists.com/timing-synchronization/"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+
+<div class="k">Systems</div><h1>Time Synchronization for Robots Explained: NTP, PTP and GPS</h1><div class="meta">Published 2026-12-08 · RobotIntelligence.bot</div>
+
+<p class="lead">Sensor fusion only works when every measurement carries a trustworthy timestamp. Robots keep their computers and sensors aligned with NTP for millisecond-level agreement, PTP (IEEE 1588) for sub-microsecond alignment, and GPS time when they work outdoors.</p>
+<h2>Why do robots need synchronized clocks?</h2>
+<p>A robot fuses camera frames, lidar scans, IMU readings and wheel odometry that all arrive from different devices. If those devices disagree about the time, the fusion software matches the wrong measurements together and the pose estimate degrades. A few milliseconds of offset is enough to corrupt fusion on a moving robot.</p>
+<h2>What does NTP provide?</h2>
+<p>The Network Time Protocol is the default way to keep computers on a network aligned. On a local network it typically holds clocks within a few milliseconds of each other, which is adequate for logging, fleet coordination and slower sensors. It needs no special hardware, and every major operating system supports it.</p>
+<h2>What does PTP add?</h2>
+<p>The Precision Time Protocol, standardized as IEEE 1588, timestamps packets in the network hardware instead of the operating system. With network interfaces and switches that support hardware timestamping, PTP can align clocks to sub-microsecond agreement, which tight lidar-camera-IMU fusion often demands. Check that your interfaces and switches support it before relying on those numbers.</p>
+<h2>Where does GPS time fit?</h2>
+<p>Outdoors, a GPS receiver provides a precise global time reference, and many receivers output a pulse-per-second signal that disciplines a computer's clock to the atomic timescale. This is the common anchor for field robots, drones and survey equipment. Indoors, where GPS is unavailable, a local PTP grandmaster clock usually takes that role.</p>
+<h2>How do the methods compare?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Method</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Typical agreement</th>
+<th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">What it needs</th>
+</tr></thead><tbody>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">NTP</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Milliseconds on a local network</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Ordinary network, no special hardware</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">PTP (IEEE 1588)</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Sub-microsecond with hardware timestamping</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Capable network interfaces and switches</td></tr>
+<tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">GPS / PPS</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Precise global reference</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Sky view or a timing receiver</td></tr>
+</tbody></table>
+<h2>How does ROS handle time?</h2>
+<p>ROS stamps each message with the system clock, so synchronizing the computers is what keeps stamps comparable across machines. For simulation and replay, ROS 2 nodes can instead follow a published clock by enabling the use_sim_time parameter, so bag playback and simulators control the timeline. Hardware timestamps from sensors remain the gold standard, because arrival-time stamping adds unpredictable delay.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is NTP good enough for sensor fusion?</h3>
+<p>Sometimes. Millisecond-level agreement works for slow platforms and loose fusion, but high-speed lidar-camera-IMU fusion usually calls for PTP with hardware timestamping or direct hardware triggers between sensors.</p>
+<h3>Does PTP work over Wi-Fi?</h3>
+<p>Poorly. PTP's precision comes from hardware timestamping on wired interfaces and supporting switches, and Wi-Fi adds variable delays that erode accuracy. Robots that need tight sync usually wire their critical sensors or use hardware triggers.</p>
+<h3>What is use_sim_time in ROS 2?</h3>
+<p>A parameter that makes a node read time from a published clock topic instead of the system clock. Simulators and bag playback publish that clock, so the whole system replays data on the original timeline.</p>
+<p><strong>Further reading:</strong> <a href="https://robotsforroboticists.com/timing-synchronization/">Time and clock synchronization for robots</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/sensor-fusion-and-kalman-filters-for-robots">Sensor Fusion and Kalman Filters: How Robots Combine Noisy Measurements</a></li><li><a href="/articles/ros-2-bag-recording-and-playback-explained">ROS 2 Bag Recording and Playback: Reproduce Robot Tests</a></li><li><a href="/articles/odometry-and-dead-reckoning-how-robots-track-their-own-motion">Odometry and Dead Reckoning: How Robots Track Their Own Motion</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
