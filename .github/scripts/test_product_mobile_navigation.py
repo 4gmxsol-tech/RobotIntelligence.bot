@@ -4,11 +4,11 @@ import re
 pages = {
     "buyer-radar.html": (
         "Buyer Radar navigation",
-        ("index.html", "#opportunities", "#triggers", "#evidence", "#scoring-methodology", "agent.html"),
+        ("/", "#opportunities", "#triggers", "#evidence", "#scoring-methodology", "/agent"),
     ),
     "agent.html": (
         "Agent Console navigation",
-        ("index.html", "buyer-radar.html", "agent.html"),
+        ("/", "/buyer-radar", "/agent"),
     ),
 }
 

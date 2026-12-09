@@ -52,7 +52,7 @@ for phrase in (
 section_start = HTML.index('id="buyer-radar-overview"')
 dynamic_start = HTML.index('id="asset-intelligence"')
 assert section_start < dynamic_start, "Static product overview must appear before dynamically populated panels"
-assert 'href="agent.html"' in HTML[section_start:dynamic_start], "Overview must link to the Agent Console"
+assert 'href="/agent"' in HTML[section_start:dynamic_start], "Overview must link to the Agent Console"
 assert 'href="#scoring-methodology"' in HTML[section_start:dynamic_start], "Overview must link to scoring methodology"
 
 json_blocks = re.findall(
@@ -65,13 +65,13 @@ apps = [item for item in payloads if item.get("@type") == "WebApplication"]
 assert len(apps) == 1, "Expected exactly one WebApplication JSON-LD entity"
 app = apps[0]
 assert app.get("name") == "RobotIntelligence.bot Buyer Radar"
-assert app.get("url") == "https://robotintelligence.bot/buyer-radar.html"
+assert app.get("url") == "https://robotintelligence.bot/buyer-radar"
 assert "heuristic" in app.get("description", "").lower()
 features = " ".join(app.get("featureList", []))
 for feature in ("public GitHub", "Hacker News", "source-linked", "human-reviewed"):
     assert feature.lower() in features.lower(), f"Missing WebApplication feature: {feature}"
 
-assert re.search(r'<a\b[^>]*href=["\']buyer-radar\.html["\']', AGENT, re.I), "Agent Console must link to Buyer Radar"
+assert re.search(r'<a\b[^>]*href=["\']/buyer-radar["\']', AGENT, re.I), "Agent Console must link to Buyer Radar"
 assert "test_buyer_radar_static_content.py" in WORKFLOW, "Static overview regression test must run in CI"
 assert re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*index', HTML, re.I), "Buyer Radar must remain indexable"
 

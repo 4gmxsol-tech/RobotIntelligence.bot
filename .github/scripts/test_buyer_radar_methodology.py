@@ -13,7 +13,7 @@ CSS = (ROOT / "buyer-radar.css").read_text(encoding="utf-8")
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 SITEMAP_XML = (ROOT / "sitemap.xml").read_bytes()
 SITEMAP_ALIAS = (ROOT / "sitemap").read_bytes()
-PAGE_URL = "https://robotintelligence.bot/buyer-radar.html"
+PAGE_URL = "https://robotintelligence.bot/buyer-radar"
 EXPECTED_LASTMOD = "2026-11-14"
 
 class H1Counter(HTMLParser):
@@ -91,7 +91,7 @@ expected_breadcrumbs = [
 assert breadcrumb_blocks[0].get("itemListElement") == expected_breadcrumbs, "BreadcrumbList hierarchy or canonical URLs changed"
 visible_breadcrumb = re.search(r'<nav\s+class=["\']breadcrumbs["\']\s+aria-label=["\']Breadcrumb["\']>(.*?)</nav>', HTML, re.I | re.S)
 assert visible_breadcrumb, "Missing visible accessible breadcrumb navigation"
-assert re.search(r'<a\s+href=["\']index\.html["\']>Home</a>', visible_breadcrumb.group(1), re.I)
+assert re.search(r'<a\s+href=["\']/["\']>Home</a>', visible_breadcrumb.group(1), re.I)
 assert re.search(r'<span\s+aria-current=["\']page["\']>Buyer Radar</span>', visible_breadcrumb.group(1), re.I)
 assert re.search(r'\.breadcrumbs\s*\{[^}]*display\s*:\s*flex', CSS, re.I), "Breadcrumb must remain visible at narrow viewports"
 
@@ -129,7 +129,7 @@ entry = next((node for node in root.findall("sm:url", ns)
 assert entry is not None, "Buyer Radar is missing from sitemap.xml"
 assert entry.findtext("sm:lastmod", namespaces=ns) == EXPECTED_LASTMOD
 
-assert len(re.findall(r'<a\b[^>]*href=["\']buyer-radar\.html["\']', HOME, re.I)) >= 2
+assert len(re.findall(r'<a\b[^>]*href=["\']/buyer-radar["\']', HOME, re.I)) >= 2
 # The static agent console must expose the server-persisted CI run ledger without
 # replacing or blocking the browser-local research session.
 AGENT_HTML = (ROOT / "agent.html").read_text(encoding="utf-8")

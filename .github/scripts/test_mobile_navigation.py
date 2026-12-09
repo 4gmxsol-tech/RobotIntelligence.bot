@@ -14,7 +14,7 @@ assert 'class="menu-label">Menu</span>' in button.group(2), "Visible menu label 
 nav = re.search(r'<nav\b(?=[^>]*id="primary-nav")([^>]*)>(.*?)</nav>', html, re.I | re.S)
 assert nav, "Primary navigation landmark is missing"
 assert 'aria-label="Primary navigation"' in nav.group(1), "Primary nav needs an accessible label"
-for href in ("#positioning", "buyer-radar.html", "#uses", "#why", "#portfolio", "#contact"):
+for href in ("#positioning", "/buyer-radar", "#uses", "#why", "#portfolio", "#contact"):
     assert re.search(r'href="' + re.escape(href) + r'"', nav.group(2)), f"Primary nav link missing: {href}"
 
 assert "@media(max-width:850px)" in html, "Mobile breakpoint is missing"
