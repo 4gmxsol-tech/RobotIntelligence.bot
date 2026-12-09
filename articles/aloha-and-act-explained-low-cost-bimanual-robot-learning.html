@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALOHA and ACT Explained: Low-Cost Bimanual Robot Learning</title>
+<meta name="description" content="ALOHA is a low-cost two-arm teleoperation system, and ACT (Action Chunking with Transformers) is the learning method trained on its demonstrations. Together they showed that cheap, imprecise hardware can learn fine tasks like slotting a battery with 80-90% success from about 10 minutes of demonstrations.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/aloha-and-act-explained-low-cost-bimanual-robot-learning">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot"><meta property="og:title" content="ALOHA and ACT Explained: Low-Cost Bimanual Robot Learning"><meta property="og:description" content="ALOHA is a low-cost two-arm teleoperation system, and ACT (Action Chunking with Transformers) is the learning method trained on its demonstrations. Together they showed that cheap, imprecise hardware can learn fine tasks like slotting a battery with 80-90% success from about 10 minutes of demonstrations."><meta property="og:url" content="https://robotintelligence.bot/articles/aloha-and-act-explained-low-cost-bimanual-robot-learning">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ALOHA and ACT Explained: Low-Cost Bimanual Robot Learning"><meta name="twitter:description" content="ALOHA is a low-cost two-arm teleoperation system, and ACT (Action Chunking with Transformers) is the learning method trained on its demonstrations. Together they showed that cheap, imprecise hardware can learn fine tasks like slotting a battery with 80-90% success from about 10 minutes of demonstrations."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALOHA and ACT Explained: Low-Cost Bimanual Robot Learning", "description": "ALOHA is a low-cost two-arm teleoperation system, and ACT (Action Chunking with Transformers) is the learning method trained on its demonstrations. Together they showed that cheap, imprecise hardware can learn fine tasks like slotting a battery with 80-90% success from about 10 minutes of demonstrations.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": "https://robotintelligence.bot/articles/aloha-and-act-explained-low-cost-bimanual-robot-learning", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}, "citation": "https://arxiv.org/abs/2304.13705"}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+
+<div class="k">Learning</div><h1>ALOHA and ACT Explained: Low-Cost Bimanual Robot Learning</h1><div class="meta">Published 2026-12-09 · RobotIntelligence.bot</div>
+
+<p class="lead">ALOHA is a low-cost two-arm teleoperation system, and ACT (Action Chunking with Transformers) is the learning method trained on its demonstrations. Together they showed that cheap, imprecise hardware can learn fine tasks like slotting a battery with 80-90% success from about 10 minutes of demonstrations.</p>
+<h2>What are ALOHA and ACT?</h2>
+<p>ALOHA is the hardware: two follower arms operated by a person moving two smaller leader arms. ACT is the algorithm: a transformer that learns a generative model over sequences of actions. The work comes from Tony Zhao, Vikash Kumar, Sergey Levine and Chelsea Finn, in the 2023 paper on fine-grained bimanual manipulation with low-cost hardware.</p>
+<h2>How does the teleoperation setup work?</h2>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><thead><tr><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Role</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Robot</th><th style="border:1px solid #2a3340;padding:6px 8px;text-align:left">Detail from the paper</th></tr></thead><tbody><tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Follower (does the task)</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">ViperX 6-DoF arm</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Two arms with 3D printed see-through fingers and gripping tape</td></tr><tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Leader (moved by the human)</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">WidowX arm</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Joints are synchronized with the follower; the paper lists the WidowX at $3,300</td></tr><tr><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Whole system</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Off-the-shelf parts and a few 3D printed parts</td><td style="border:1px solid #2a3340;padding:6px 8px;vertical-align:top">Within a $20k budget; the paper says non-experts can assemble it in under 2 hours</td></tr></tbody></table>
+<h2>What does action chunking mean?</h2>
+<p>Instead of predicting one action at a time, ACT predicts a short sequence of future actions in one step. The authors built it because errors in a step-by-step policy compound over time, and human demonstrations are not perfectly consistent.</p>
+<h2>What tasks and results did the paper report?</h2>
+<p>The system learned 6 difficult real-world tasks, including opening a translucent condiment cup and slotting a battery. The reported success was 80-90% on those tasks, using only about 10 minutes of demonstrations for each.</p><p>The policy maps images from commodity web cameras directly to actions, so it needs no hand-built model of contact physics.</p>
+<h2>When is this approach a good fit?</h2>
+<ul><li>Fine contact tasks that are hard to model, such as prying or pinching.</li><li>Labs that cannot afford high-end arms and precise calibration.</li><li>Not a fit for tasks that need very high payload or sub-millimeter accuracy from the hardware.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>What does ALOHA stand for?</h3>
+<p>A Low-cost Open-source Hardware System for Bimanual Teleoperation, as named by the authors on their project site.</p>
+<h3>Is ACT reinforcement learning?</h3>
+<p>No. It is imitation learning from human demonstrations.</p>
+<h3>Does the policy use depth sensors?</h3>
+<p>The paper describes RGB images from commodity web cameras as the input.</p>
+<p><strong>Further reading:</strong> <a href="https://arxiv.org/abs/2304.13705">arxiv.org</a>.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-learning-from-demonstration-and-teleoperation-data">Robot Learning From Demonstration: How Teleoperation Data Teaches Robots New Skills</a></li><li><a href="/articles/reinforcement-learning-vs-imitation-learning-for-robots">Reinforcement Learning vs Imitation Learning for Robots: Which Approach Fits Which Task?</a></li><li><a href="/articles/robot-teleoperation-and-remote-control-explained">Robot Teleoperation Explained: How People Control Robots from a Distance</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

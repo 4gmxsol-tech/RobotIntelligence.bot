@@ -150,4 +150,9 @@
   <url><loc>https://robotintelligence.bot/articles/pneumatic-artificial-muscles-explained-how-mckibben-air-muscles-work</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/redundant-robot-arms-explained-seven-joints-and-null-space-motion</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/iso-13482-explained-safety-standard-for-personal-care-robots</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/open-x-embodiment-explained-pooling-robot-data-across-22-robots</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/aloha-and-act-explained-low-cost-bimanual-robot-learning</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/rmw-zenoh-explained-using-zenoh-as-the-ros-2-middleware</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/opc-ua-for-robotics-explained-connecting-robots-to-factory-systems</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/moravecs-paradox-explained-why-easy-things-are-hard-for-robots</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
