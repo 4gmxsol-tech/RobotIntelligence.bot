@@ -45,11 +45,12 @@
       "file": "assets/img/cnc-machine-tending.jpg",
       "article": "cnc-machine-tending-robots-explained-how-robots-load-machine-tools",
       "source": "Pexels",
-      "photo_page": "https://www.pexels.com/photo/8865187/",
+      "photo_page": "https://www.pexels.com/photo/8956445/",
       "photographer": "Daniel Smyth",
       "license": "Pexels License - free to use, attribution not required",
       "license_url": "https://www.pexels.com/license/",
-      "used_on": "2026-12-09"
+      "used_on": "2026-12-09",
+      "alt": "Close-up of a CNC milling machine cutting metal, with coolant splashing around the cutting tool"
     }
   ]
 }
