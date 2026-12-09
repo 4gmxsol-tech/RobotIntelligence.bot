@@ -51,9 +51,9 @@ jobs:
           )
 
           home_html = (root / "index.html").read_text(encoding="utf-8")
-          radar_url = "https://robotintelligence.bot/buyer-radar.html"
+          radar_url = "https://robotintelligence.bot/buyer-radar"
           assert radar_url in urls, "Buyer Radar must remain in the sitemap"
-          radar_links = re.findall(r'<a\b[^>]*href=["\']buyer-radar\.html["\']', home_html, re.I)
+          radar_links = re.findall(r'<a\b[^>]*href=["\']/buyer-radar["\']', home_html, re.I)
           assert len(radar_links) >= 2, "Homepage must expose Buyer Radar in navigation and the hero CTA"
 
           radar_html = (root / "buyer-radar.html").read_text(encoding="utf-8")
