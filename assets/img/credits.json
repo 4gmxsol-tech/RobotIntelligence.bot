@@ -1,0 +1,55 @@
+{
+  "note": "Hero photographs already used on robotintelligence.bot. Do not reuse.",
+  "photos": [
+    {
+      "file": "assets/img/autonomous-haul-trucks-mining.jpg",
+      "article": "autonomous-haul-trucks-in-mining-explained-how-driverless-fleets-work",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/33074372/",
+      "photographer": "Miguel Cuenca",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-09"
+    },
+    {
+      "file": "assets/img/automated-container-terminal.jpg",
+      "article": "automated-container-terminals-explained-how-ports-move-boxes-without-drivers",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/33512156/",
+      "photographer": "Wolfgang Weiser",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-09"
+    },
+    {
+      "file": "assets/img/autonomous-trucking-highway.jpg",
+      "article": "autonomous-trucking-explained-sae-levels-and-driverless-freight",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/6563903/",
+      "photographer": "Quintin Gellar",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-09"
+    },
+    {
+      "file": "assets/img/driverless-metro-platform.jpg",
+      "article": "driverless-metros-explained-grades-of-automation-goa-0-to-4",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/40337828/",
+      "photographer": "Nico Kusuma Jaya",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-09"
+    },
+    {
+      "file": "assets/img/cnc-machine-tending.jpg",
+      "article": "cnc-machine-tending-robots-explained-how-robots-load-machine-tools",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/8865187/",
+      "photographer": "Daniel Smyth",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-09"
+    }
+  ]
+}
