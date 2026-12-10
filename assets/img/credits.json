@@ -53,11 +53,11 @@
       "alt": "Close-up of a CNC milling machine cutting metal, with coolant splashing around the cutting tool"
     },
     {
-      "file": "assets/img/autonomous-container-ship-sea.jpg",
+      "file": "assets/img/cargo-ships-anchored-port.jpg",
       "article": "autonomous-ships-explained-mass-code-and-crewless-vessels",
       "source": "Pexels",
-      "photo_page": "https://www.pexels.com/photo/27402391/",
-      "photographer": "Efrem Efre",
+      "photo_page": "https://www.pexels.com/photo/33284879/",
+      "photographer": "Zifeng Xiong",
       "license": "Pexels License - free to use, attribution not required",
       "license_url": "https://www.pexels.com/license/",
       "used_on": "2026-12-10"
@@ -90,7 +90,8 @@
       "photographer": "Teresa Jang",
       "license": "Pexels License - free to use, attribution not required",
       "license_url": "https://www.pexels.com/license/",
-      "used_on": "2026-12-10"
+      "used_on": "2026-12-10",
+      "note": "Cropped from the original portrait frame to a landscape hero; no other edits"
     },
     {
       "file": "assets/img/bottling-line-water-bottles-conveyor.jpg",
