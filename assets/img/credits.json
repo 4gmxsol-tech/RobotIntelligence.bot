@@ -102,6 +102,61 @@
       "license": "Pexels License - free to use, attribution not required",
       "license_url": "https://www.pexels.com/license/",
       "used_on": "2026-12-10"
+    },
+    {
+      "file": "assets/img/iso3691-driverless-trucks.jpg",
+      "article": "iso-3691-4-driverless-industrial-trucks-safety-explained",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/32778343/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10",
+      "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
+    },
+    {
+      "file": "assets/img/r1508-industrial-mobile-robots.jpg",
+      "article": "ansi-a3-r15-08-industrial-mobile-robot-safety-explained",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/8982657/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10",
+      "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
+    },
+    {
+      "file": "assets/img/eu-machinery-regulation-2023-1230.jpg",
+      "article": "eu-machinery-regulation-2023-1230-what-changes-for-robots",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/34207359/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10",
+      "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
+    },
+    {
+      "file": "assets/img/open-rmf-fleet-management.jpg",
+      "article": "open-rmf-explained-multi-fleet-robot-coordination",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/8566537/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10",
+      "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
+    },
+    {
+      "file": "assets/img/sros2-dds-security.jpg",
+      "article": "sros2-and-dds-security-for-ros-2-explained",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/5480781/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10",
+      "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
     }
   ]
 }
