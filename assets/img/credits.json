@@ -51,6 +51,56 @@
       "license_url": "https://www.pexels.com/license/",
       "used_on": "2026-12-09",
       "alt": "Close-up of a CNC milling machine cutting metal, with coolant splashing around the cutting tool"
+    },
+    {
+      "file": "assets/img/autonomous-container-ship-sea.jpg",
+      "article": "autonomous-ships-explained-mass-code-and-crewless-vessels",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/27402391/",
+      "photographer": "Efrem Efre",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10"
+    },
+    {
+      "file": "assets/img/asrs-stacker-crane-high-bay.jpg",
+      "article": "automated-storage-and-retrieval-systems-explained-stacker-cranes-and-shuttles",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/36522028/",
+      "photographer": "Peter Xie",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10"
+    },
+    {
+      "file": "assets/img/agricultural-spray-drone-over-field.jpg",
+      "article": "agricultural-spray-drones-explained-how-crop-spraying-uavs-work",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/34182315/",
+      "photographer": "Magda Ehlers",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10"
+    },
+    {
+      "file": "assets/img/airport-baggage-loading-aircraft.jpg",
+      "article": "airport-baggage-handling-automation-explained-from-check-in-to-the-hold",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/27490332/",
+      "photographer": "Teresa Jang",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10"
+    },
+    {
+      "file": "assets/img/bottling-line-water-bottles-conveyor.jpg",
+      "article": "bottling-line-automation-explained-filling-capping-and-packing-at-speed",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/18631424/",
+      "photographer": "Vladimir Srajber",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-10"
     }
   ]
 }
