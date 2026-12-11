@@ -157,6 +157,56 @@
       "license_url": "https://www.pexels.com/license/",
       "used_on": "2026-12-10",
       "note": "Photographer name not shown on the public photo page when checked; attribution not required by the licence"
+    },
+    {
+      "file": "assets/img/iso-13849-1-performance-levels.jpg",
+      "article": "iso-13849-1-performance-levels-explained",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/34207359/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/ros2-lts-distribution.jpg",
+      "article": "ros-2-lts-vs-non-lts-which-distribution-to-use",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/37880001/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iec-62443-robot-cells.jpg",
+      "article": "iec-62443-zones-and-conduits-for-robot-cells",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/5480781/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iso-9283-accuracy-repeatability.jpg",
+      "article": "iso-9283-accuracy-and-repeatability-testing-explained",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/35280311/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/un383-battery-shipping.jpg",
+      "article": "un-38-3-lithium-battery-shipping-for-robots",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/34221998/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
     }
   ]
 }
