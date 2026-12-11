@@ -207,6 +207,56 @@
       "license": "Pexels License - free to use, attribution not required",
       "license_url": "https://www.pexels.com/license/",
       "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iso-13850-emergency-stop.jpg",
+      "article": "iso-13850-emergency-stop-function-for-robots",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/30780460/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iso-14119-interlock.jpg",
+      "article": "iso-14119-2024-interlocking-devices-for-robot-guards",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/36325444/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iec-61000-6-2-emc.jpg",
+      "article": "iec-61000-6-2-and-6-4-emc-for-robot-cells",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/33813263/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/iec-60204-1-electrical.jpg",
+      "article": "iec-60204-1-electrical-equipment-for-robot-cells",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/28942196/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
+    },
+    {
+      "file": "assets/img/uwb-indoor-positioning.jpg",
+      "article": "uwb-indoor-positioning-for-robots",
+      "source": "Pexels",
+      "photo_page": "https://www.pexels.com/photo/36522028/",
+      "photographer": "Pexels contributor",
+      "license": "Pexels License - free to use, attribution not required",
+      "license_url": "https://www.pexels.com/license/",
+      "used_on": "2026-12-11"
     }
   ]
 }
