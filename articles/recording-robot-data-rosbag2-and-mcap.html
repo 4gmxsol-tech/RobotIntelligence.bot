@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording Robot Data with rosbag2 and MCAP: What You Get and What You Miss</title>
+<meta name="description" content="rosbag2 records ROS 2 topics and services to a bag file, and MCAP has been the default storage format since Iron Irwini. How to record, convert and compress a bag, and what a recording will not capture.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/recording-robot-data-rosbag2-and-mcap">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Recording Robot Data with rosbag2 and MCAP: What You Get and What You Miss"><meta property="og:description" content="rosbag2 records ROS 2 topics and services to a bag file, and MCAP has been the default storage format since Iron Irwini. How to record, convert and compress a bag, and what a recording will not capture."><meta property="og:url" content="https://robotintelligence.bot/articles/recording-robot-data-rosbag2-and-mcap">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Recording Robot Data with rosbag2 and MCAP: What You Get and What You Miss"><meta name="twitter:description" content="rosbag2 records ROS 2 topics and services to a bag file, and MCAP has been the default storage format since Iron Irwini. How to record, convert and compress a bag, and what a recording will not capture."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Recording Robot Data with rosbag2 and MCAP: What You Get and What You Miss", "description": "rosbag2 records ROS 2 topics and services to a bag file, and MCAP has been the default storage format since Iron Irwini. How to record, convert and compress a bag, and what a recording will not capture.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/recording-robot-data-rosbag2-and-mcap", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>Recording Robot Data with rosbag2 and MCAP: What You Get and What You Miss</h1><div class="meta">Published 2026-12-14 &middot; RobotIntelligence.bot</div><p class="lead">rosbag2 is the ROS 2 tool that records published topics and called services to a file so you can replay them later. Since the Iron Irwini release the default storage format is MCAP, with the older SQLite3 format still fully supported. A bag is a database of messages, not a video, so what you get out depends on the QoS settings and the rates of the topics you recorded.</p>
+<h2>What does ros2 bag actually do?</h2>
+<p>The ROS 2 documentation describes it as a command line tool that records data published on topics and services in a ROS 2 system. It accumulates what passes on any number of topics and services and saves it in a database, so you can replay it to reproduce the results of a test or an experiment. Recording is also the usual way to hand a failure to someone else, because they can replay exactly the same data.</p>
+<h2>Why is MCAP the default now?</h2>
+<p>Foxglove's announcement records the change: rosbag2 now sets the rosbag2_storage_mcap plugin as the default storage format, and from the Iron Irwini release in May 2023 ROS 2 records to MCAP files by default, with the SQLite3 format still fully supported. The practical difference is that MCAP is a general container with indexed message streams, so tools outside the ROS ecosystem can read it without a ROS installation.</p>
+<h2>How do you record to MCAP?</h2>
+<p>Install the storage plugin and pass the storage id on the command line. From the MCAP ROS 2 guide:</p>
+<ul><li><code>ros2 bag record -s mcap --all</code> records every topic into an MCAP file.</li><li>A storage configuration file sets writer options such as compression and chunk size.</li><li>The same configuration can be passed with <code>--storage-config-file</code> when recording.</li></ul>
+<h2>How do you convert an existing bag?</h2>
+<p><code>ros2 bag convert -i ros2_input.db3 -o convert.yaml</code> rewrites an existing SQLite3 bag. The convert file lists the output bags, each with a URI, a storage id and an optional storage configuration URI. The MCAP guide carries one warning worth repeating: setting the compression fields directly in the convert file instead of in a storage configuration file produces a bag that will not play back.</p>
+<h2>Which compression should you use?</h2>
+<p>The MCAP writer accepts Lz4 and Zstd, with a compression level. Both are lossless: the messages that come out are the messages that went in, which is what makes a compressed bag usable as a test fixture. Lz4 is the cheaper option to write; Zstd compresses harder for archival. Whichever you choose, record one short bag and play it back before you rely on the setting.</p>
+<h2>What will a bag not tell you?</h2>
+<ul><li><strong>What was dropped.</strong> A best-effort topic that lost messages on the network records what arrived, not what was published. Check the QoS settings of the topics you care about before you treat a bag as ground truth.</li><li><strong>What happened outside ROS.</strong> Joint temperatures from a drive's own tool, PLC states, and camera frames dropped inside the driver do not appear unless something publishes them.</li><li><strong>Whether the clock was real.</strong> A bag recorded with simulated time needs the same clock setting to replay coherently.</li><li><strong>The physical state.</strong> Where the robot actually was, as opposed to where it thought it was, needs an independent measurement.</li></ul>
+<h2>How should a robot team use bags?</h2>
+<p>Three uses pay for the habit. A regression bag recorded on a known-good build turns a software change into a replay comparison. An incident bag answers "what did the controller see" without an argument. And a dataset bag collected for learning needs the same discipline as a test bag: fixed topic list, fixed rates, recorded metadata.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is MCAP the default format?</h3><p>Yes, from the Iron Irwini release onward. Foxglove's announcement and the MCAP ROS 2 guide both describe the plugin as the default storage format.</p>
+<h3>Can I still record .db3 files?</h3><p>Yes. SQLite3 remains fully supported, and you can select it explicitly with the storage id.</p>
+<h3>Does a bag record service calls?</h3><p>The ROS 2 tutorial states that rosbag2 records data published on topics and services, so a service interaction can be captured, not only topic traffic.</p>
+<h3>Why does a converted bag fail to play?</h3><p>Usually because the compression fields were set in the convert file rather than in a storage configuration file. The MCAP guide documents that as producing an unplayable rosbag2.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/ros-2-qos-explained-reliability-durability-and-history">ROS 2 QoS: reliability, durability and history</a></li><li><a href="/articles/ros-2-topics-services-actions-interfaces-explained">ROS 2 topics, services and actions</a></li><li><a href="/articles/ros-2-executors-and-callback-groups-explained">ROS 2 executors and callback groups</a></li><li><a href="/articles/ros-2-composition-and-components-explained">ROS 2 composition and components</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

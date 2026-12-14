@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLCopen Motion Control: The Function Blocks Behind Machine Axes</title>
+<meta name="description" content="PLCopen Motion Control gives IEC 61131-3 programs one eight-state axis model and a fixed set of function blocks such as MC_Power and MC_MoveAbsolute. What the specification parts cover and why a robot cell uses it.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/plcopen-motion-control-function-blocks-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="PLCopen Motion Control: The Function Blocks Behind Machine Axes"><meta property="og:description" content="PLCopen Motion Control gives IEC 61131-3 programs one eight-state axis model and a fixed set of function blocks such as MC_Power and MC_MoveAbsolute. What the specification parts cover and why a robot cell uses it."><meta property="og:url" content="https://robotintelligence.bot/articles/plcopen-motion-control-function-blocks-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PLCopen Motion Control: The Function Blocks Behind Machine Axes"><meta name="twitter:description" content="PLCopen Motion Control gives IEC 61131-3 programs one eight-state axis model and a fixed set of function blocks such as MC_Power and MC_MoveAbsolute. What the specification parts cover and why a robot cell uses it."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PLCopen Motion Control: The Function Blocks Behind Machine Axes", "description": "PLCopen Motion Control gives IEC 61131-3 programs one eight-state axis model and a fixed set of function blocks such as MC_Power and MC_MoveAbsolute. What the specification parts cover and why a robot cell uses it.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/plcopen-motion-control-function-blocks-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div><h1>PLCopen Motion Control: The Function Blocks Behind Machine Axes</h1><div class="meta">Published 2026-12-14 &middot; RobotIntelligence.bot</div><p class="lead">PLCopen Motion Control is the specification that gives IEC 61131-3 programs a standard way to command an axis: one eight-state model and a fixed set of function blocks such as MC_Power and MC_MoveAbsolute. It exists so the same motion program can run on drives and controllers from different vendors. In a robot cell it is what lets a conveyor, a press and a robot axis be programmed with the same blocks.</p>
+<h2>What is PLCopen Motion Control?</h2>
+<p>It is a suite of specifications, not a single document. The PLCopen overview lists Part 1 and 2 as basics and extensions in one document, Part 3 as user guidelines and examples, Part 4 as coordinated motion, Part 5 as homing procedures, and Part 6 as extensions for fluid power. Every part contains the same three sections: the definition of the state machine, the definition of a basic set of function blocks for single and multi-axis motion control, and the compliance rules and statement procedure.</p>
+<p>The motivation is stated in the overview: engineers work with a wide range of motion control hardware, and without a standard they had to write unique software for each application even when the functions were the same.</p>
+<h2>What are the eight axis states?</h2>
+<table><thead><tr><th>State</th><th>How the axis gets there</th></tr></thead><tbody>
+<tr><td>Disabled</td><td>The starting state; power is off for that axis</td></tr>
+<tr><td>Standstill</td><td>Power switched on with MC_Power, or a motion completed or stopped</td></tr>
+<tr><td>Homing</td><td>The Home command is issued from Standstill</td></tr>
+<tr><td>Discrete Motion</td><td>A move to a target position, which ends in Standstill</td></tr>
+<tr><td>Continuous Motion</td><td>Motion that keeps going without a target, such as a velocity move</td></tr>
+<tr><td>Synchronized Motion</td><td>A coupling to a master axis, for example through MC_GearIn</td></tr>
+<tr><td>Stopping</td><td>A stop command, which returns the axis to Standstill</td></tr>
+<tr><td>ErrorStop</td><td>An error; a manual Reset returns the axis to Standstill</td></tr>
+</tbody></table>
+<p>The state diagram is normative, which is the part that makes it useful: it defines the behaviour of the axis at a high level, so a program can treat exceptions and build more complicated profiles on top of a defined base. Implementations may add lower-level states of their own.</p>
+<h2>Which function blocks do you actually use?</h2>
+<p>MC_Power is the one that moves an axis out of Disabled. MC_MoveAbsolute commands a controlled motion to a specified absolute position, and the overview prints its interface: inputs Position, Velocity, Acceleration, Deceleration, Jerk, Direction and BufferMode, and outputs Done, Busy, Active, CommandAborted, Error and ErrorID.</p>
+<ul><li>Motion blocks: MC_MoveAbsolute, the profile blocks MC_PositionProfile, MC_VelocityProfile and MC_AccelerationProfile.</li><li>Coupling blocks: MC_GearIn, which couples a slave axis to a master and leaves it in Synchronized Motion.</li><li>Feedback blocks: MC_ReadActualVelocity and MC_ReadActualTorque, which return the actual values while enabled.</li><li>I/O blocks: MC_ReadDigitalOutput and MC_WriteDigitalOutput, referenced through OUTPUT_REF.</li></ul>
+<h2>What is AXIS_REF for?</h2>
+<p>Every function block points at an axis through AXIS_REF, a derived data type that each manufacturer supplies. It hides the interface to the motor and drive behind a structure, so a centralized controller and a networked drive look the same to the program. It is used as a variable that is both input and output, so one block can update values that the next block in the chain reads, without copying the structure.</p>
+<p>AXIS_REF can also describe a virtual axis: a data structure with no physical drive behind it, which is how a program is tested before the machine exists.</p>
+<h2>Why does a robot cell care?</h2>
+<p>Because a cell is rarely one vendor. A line with a robot, a conveyor, a rotary table and a press usually has at least two motion vendors, and PLCopen is the reason the integrator can keep one motion library instead of three. The overview makes the case in commercial terms: reusable libraries across hardware platforms lower development, maintenance and support costs, and the same application becomes scalable across centralized, distributed, integrated and networked control architectures.</p>
+<h2>What does PLCopen not define?</h2>
+<p>It does not define how a specific controller blends a corner. Zone data, CNT and $APO.CDIS remain vendor semantics on top of the standard blocks, which is why the same program can produce a different path on a different controller. It is also not a safety standard: safety functions belong to the drive's safety layer and to a safety communication profile such as PROFIsafe or CIP Safety.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is PLCopen a standard?</h3><p>It is a specification suite built on IEC 61131-3, with compliance rules and a statement procedure in each part. Conformance is certified per part, not for the vendor as a whole.</p>
+<h3>Does it work with any drive?</h3><p>It works with any drive and controller that implements the profile, which is the point of the AXIS_REF abstraction.</p>
+<h3>Is PLCopen the same as CiA 402?</h3><p>No. CiA 402 standardises the drive's device profile and state machine on the bus, while PLCopen standardises the programming interface on the controller side. A drive can implement both.</p>
+<h3>Can two vendors' axes run in one program?</h3><p>Yes, if both implement the same PLCopen part. The function blocks stay the same; only the AXIS_REF behind them comes from a different supplier.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/cia-402-canopen-drive-profile-for-robot-joints">CiA 402: the CANopen drive profile</a></li><li><a href="/articles/robot-motion-blending-cnt-zone-corner-rounding">Robot motion blending</a></li><li><a href="/articles/robot-communication-protocols-can-ethercat-and-dds-explained">Robot communication protocols</a></li><li><a href="/articles/profisafe-vs-cip-safety-safety-over-the-fieldbus">PROFIsafe vs CIP Safety</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

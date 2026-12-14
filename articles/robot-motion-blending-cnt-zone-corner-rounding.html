@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Motion Blending: Why the Arm Does Not Stop at Every Point</title>
+<meta name="description" content="Blending lets a robot round a taught point instead of stopping dead at it. How FANUC CNT, ABB zone data and KUKA C_DIS behave, what the zone size costs in accuracy, and why a wait or an input read cancels the blend.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-motion-blending-cnt-zone-corner-rounding">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Motion Blending: Why the Arm Does Not Stop at Every Point"><meta property="og:description" content="Blending lets a robot round a taught point instead of stopping dead at it. How FANUC CNT, ABB zone data and KUKA C_DIS behave, what the zone size costs in accuracy, and why a wait or an input read cancels the blend."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-motion-blending-cnt-zone-corner-rounding">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Motion Blending: Why the Arm Does Not Stop at Every Point"><meta name="twitter:description" content="Blending lets a robot round a taught point instead of stopping dead at it. How FANUC CNT, ABB zone data and KUKA C_DIS behave, what the zone size costs in accuracy, and why a wait or an input read cancels the blend."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Motion Blending: Why the Arm Does Not Stop at Every Point", "description": "Blending lets a robot round a taught point instead of stopping dead at it. How FANUC CNT, ABB zone data and KUKA C_DIS behave, what the zone size costs in accuracy, and why a wait or an input read cancels the blend.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-motion-blending-cnt-zone-corner-rounding", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Programming</div><h1>Robot Motion Blending: Why the Arm Does Not Stop at Every Point</h1><div class="meta">Published 2026-12-14 &middot; RobotIntelligence.bot</div><p class="lead">Blending, also called corner rounding, zone data or CNT, lets the controller cut a corner instead of stopping at a taught point, so the arm keeps speed into the next move. Every major controller exposes the same idea under a different name, and the size of the zone is exactly the path accuracy you trade for cycle time. Without it, the robot reaches zero speed at the end of every movement unless the next movement is tangent to the previous one.</p>
+<h2>What happens if you do not blend?</h2>
+<p>The arm decelerates to a stop at the point, then accelerates again. RoboDK's documentation describes the default plainly: without a rounding instruction the robot reaches the speed of 0 at the end of each movement, which produces high accelerations and quick speed changes to keep accuracy at every point.</p>
+<p>On a long seam with a hundred taught points, that is a hundred stops. The joints take the load, the cycle time grows, and the motion looks nothing like what the programmer drew.</p>
+<h2>What is the setting called on each controller?</h2>
+<table><thead><tr><th>Controller</th><th>Name of the setting</th></tr></thead><tbody>
+<tr><td>FANUC</td><td>FINE to stop exactly, CNT0 to CNT100 to round the corner</td></tr>
+<tr><td>ABB</td><td>Zone data: fine, z0, z1, z5, z10 and so on</td></tr>
+<tr><td>KUKA</td><td>$APO.CDIS and $APO.CPTP, with Advance run control</td></tr>
+<tr><td>Universal Robots</td><td>Blend radius</td></tr>
+<tr><td>Mecademic</td><td>Cornering</td></tr>
+</tbody></table>
+<p>RoboDK lists these as the same parameter under different names, which is the useful way to read the documentation: the vendor vocabulary differs, the concept does not.</p>
+<h2>What does the zone number actually control?</h2>
+<p>The zone is a distance from the taught point. A larger zone keeps the tool further from the point and slows down less, which is how ENCY's reference describes it. In FANUC's TP language the instruction reads <code>L P[2] 200mm/sec CNT50</code>, and the same reference states the consequence: with CNT the robot does not stop at the point and does not pass through it exactly.</p>
+<p>Two practical limits show up in the same reference. A zone larger than half the distance to the next point is cut down by most controllers, and Universal Robots can skip the whole move when two blends overlap, with a warning rather than an error.</p>
+<h2>Why does a wait cancel the blend?</h2>
+<p>Because blending depends on look-ahead. The controller has to know the next move before it can round into it, and anything that interrupts that look-ahead forces a stop at the point. ENCY's reference names two cases: waiting between two moves stops the look-ahead and the robot stops at the point despite the blend, and reading an input does the same on KUKA. On ABB and others the input is read early, before the robot is at the point, which is why the same program behaves differently after a controller swap.</p>
+<h2>Where should you blend, and where must you stop?</h2>
+<p>The rule of thumb in the same reference is to blend the points that only lead the tool around obstacles, and to stop exactly where something happens: gripping, releasing, or the start of a seam. FANUC's own technical note frames termination type as a trade between path accuracy and cycle time, which is the same statement from the vendor side.</p>
+<ul><li>Stop at the point where the tool has to be at a known pose: a pick, a place, a measurement, the first millimetre of a weld.</li><li>Blend the approach and the retreat, where only clearance matters.</li><li>Keep the zone well below the clearance to the nearest obstacle, because the corner you cut is a real deviation from the taught path.</li></ul>
+<h2>What does blending do to the accuracy figures?</h2>
+<p>Nothing, if you read them correctly. ISO 9283 accuracy and repeatability figures describe where the robot arrives when it stops at a commanded pose. A blended path never stops there, so a blended move is outside what those numbers measure. If a process needs the datasheet accuracy, it needs FINE at that point.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does CNT100 pass through the point?</h3><p>No. A higher CNT value rounds the corner more aggressively, so the tool passes further from the taught point, not closer to it.</p>
+<h3>Can blending cause a collision?</h3><p>Yes. The tool deviates from the taught path by up to the zone size, so a zone larger than the clearance to a fixture or a guard is a collision waiting to happen.</p>
+<h3>Why did the same program stop at a point on another controller?</h3><p>Look-ahead behaviour differs. A wait or an input read that stops the look-ahead forces a stop, and controllers read inputs at different moments relative to the point.</p>
+<h3>Is blending the same as continuous motion?</h3><p>Related but not identical. Blending is the geometric rounding of a point; continuous motion is the axis state the controller is in while it moves without stopping. A blended move is one way to stay in continuous motion.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-cycle-time-and-takt-time-explained">Robot cycle time and takt time</a></li><li><a href="/articles/how-to-program-an-industrial-robot-teach-pendant-lead-through-and-offline">Programming an industrial robot</a></li><li><a href="/articles/iso-9283-accuracy-and-repeatability-testing-explained">ISO 9283 accuracy and repeatability</a></li><li><a href="/articles/plcopen-motion-control-function-blocks-explained">PLCopen motion control function blocks</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

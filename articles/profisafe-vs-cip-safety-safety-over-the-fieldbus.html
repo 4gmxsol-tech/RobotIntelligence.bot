@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIsafe vs CIP Safety: How Safety Signals Travel on the Same Cable</title>
+<meta name="description" content="PROFIsafe and CIP Safety both carry safety data over a standard fieldbus by treating the network as a black channel. What each profile adds, which networks they run on, and what a robot cell needs either way.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/profisafe-vs-cip-safety-safety-over-the-fieldbus">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="PROFIsafe vs CIP Safety: How Safety Signals Travel on the Same Cable"><meta property="og:description" content="PROFIsafe and CIP Safety both carry safety data over a standard fieldbus by treating the network as a black channel. What each profile adds, which networks they run on, and what a robot cell needs either way."><meta property="og:url" content="https://robotintelligence.bot/articles/profisafe-vs-cip-safety-safety-over-the-fieldbus">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="PROFIsafe vs CIP Safety: How Safety Signals Travel on the Same Cable"><meta name="twitter:description" content="PROFIsafe and CIP Safety both carry safety data over a standard fieldbus by treating the network as a black channel. What each profile adds, which networks they run on, and what a robot cell needs either way."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PROFIsafe vs CIP Safety: How Safety Signals Travel on the Same Cable", "description": "PROFIsafe and CIP Safety both carry safety data over a standard fieldbus by treating the network as a black channel. What each profile adds, which networks they run on, and what a robot cell needs either way.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/profisafe-vs-cip-safety-safety-over-the-fieldbus", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Safety</div><h1>PROFIsafe vs CIP Safety: How Safety Signals Travel on the Same Cable</h1><div class="meta">Published 2026-12-14 &middot; RobotIntelligence.bot</div><p class="lead">PROFIsafe and CIP Safety both put safety signals on the same cable as standard control traffic by treating the network as a black channel: the safety layer assumes the bus can corrupt, delay, reorder or lose messages and adds its own checks. PROFIsafe runs over PROFIBUS and PROFINET and is specified as IEC 61784-3-3. CIP Safety runs over EtherNet/IP, DeviceNet and Sercos and is certified to SIL 3.</p>
+<h2>What does black channel mean?</h2>
+<p>A black channel is a transmission path that the safety function does not trust. The safety measures live in the devices at each end, in a safety layer that wraps the payload, and the network in between is allowed to be as unreliable as it likes. IEC 61784-3 is the standard family for functional safety fieldbuses built this way, and both profiles here follow it.</p>
+<p>That is why a standard Ethernet switch can carry safety data. The switch does not have to be certified, because nothing in the safety case depends on it behaving.</p>
+<h2>What does the safety layer actually add?</h2>
+<p>The measures are the ones that catch the failure modes a network can produce: a checksum that detects corruption, a sequence counter that detects lost, repeated or reordered frames, a timeout that detects a silent connection, and a unique address that detects a frame arriving at the wrong device. ODVA describes CIP Safety as using safety CRCs plus data and CRC redundancy, and it states that the protocol is certified by TÜV Rheinland as a black channel protocol, so safety integrity does not depend on the physical media.</p>
+<h2>What is PROFIsafe?</h2>
+<p>PROFIsafe is the safety communication profile of PROFIBUS and PROFINET International. The PI system description records the first release of the specification in 1999, approval by TÜV and IFA, and its status as International Standard IEC 61784-3-3 since 2007. It runs on both PI networks, so a cell that already uses PROFINET for its standard I/O can carry the safety function on the same cable with the same engineering tool.</p>
+<h2>What is CIP Safety?</h2>
+<p>CIP Safety is ODVA's safety extension of the Common Industrial Protocol. ODVA states that it lets standard and safety devices operate on the same industrial network, that it is certified by TÜV Rheinland, that it supports applications requiring up to SIL 3 according to IEC 61508, and that it runs over EtherNet/IP and DeviceNet and has been adopted by Sercos International.</p>
+<h2>How do the two compare?</h2>
+<table><thead><tr><th></th><th>PROFIsafe</th><th>CIP Safety</th></tr></thead><tbody>
+<tr><td>Owner</td><td>PROFIBUS and PROFINET International</td><td>ODVA</td></tr>
+<tr><td>Networks</td><td>PROFIBUS, PROFINET</td><td>EtherNet/IP, DeviceNet, Sercos</td></tr>
+<tr><td>Standard</td><td>IEC 61784-3-3 since 2007</td><td>CIP Safety, certified by TÜV Rheinland</td></tr>
+<tr><td>Claimed level</td><td>Approved by TÜV and IFA; profile of IEC 61784-3</td><td>Up to SIL 3 according to IEC 61508</td></tr>
+<tr><td>Where you meet it</td><td>Cells built around PROFINET or PROFIBUS</td><td>Cells built around EtherNet/IP</td></tr>
+</tbody></table>
+<p>The choice is rarely a design decision. A plant standardises on one network, and the safety profile follows. Mixing the two means a gateway, and every gateway in a safety path is another device in the safety case.</p>
+<h2>What does a robot cell need either way?</h2>
+<ul><li>Safety-capable devices at both ends: an F-host such as a safety PLC or a safety controller, and F-devices such as a safety I/O block, a drive with Safe Torque Off, or a safety laser scanner.</li><li>A unique safety address per device, set in the engineering tool and checked at commissioning.</li><li>A configured and documented safety function, with the reaction time budget written down.</li><li>Validation of the function to the chosen standard, usually ISO 13849 or IEC 62061, before the cell runs in production.</li></ul>
+<h2>Where do people get this wrong?</h2>
+<p>Two mistakes recur. The first is assuming that a certified protocol makes a certified cell: the protocol is one link in a chain that includes the sensor, the logic, the actuator and the reaction time. The second is treating the safety address as a detail; a duplicated address is a silent failure that the protocol cannot detect, because both devices believe they are the intended recipient.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can safety and standard traffic really share one cable?</h3><p>Yes. That is the purpose of both profiles: the safety layer rides inside standard telegrams, and the black channel principle means the network hardware needs no safety certification.</p>
+<h3>Does a black channel mean the network can be unsafe?</h3><p>No. It means safety integrity is proven independently of the network, by measures in the end devices, instead of being assumed from the cable.</p>
+<h3>Is CIP Safety limited to SIL 3?</h3><p>ODVA states support for applications requiring up to SIL 3 according to IEC 61508. Higher levels need a different architecture, not a different setting.</p>
+<h3>Do I still need a hardwired emergency stop?</h3><p>Network-based emergency stop functions exist and are used. Whether yours may be network-based depends on the risk assessment, the required performance level and the validation of that function, which is a decision for the machine builder and the safety assessor.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/safe-torque-off-and-emergency-stops-for-robots-explained">Safe torque off and emergency stops</a></li><li><a href="/articles/iec-62061-vs-iso-13849-sil-or-pl-for-robot-safety">IEC 62061 vs ISO 13849: SIL or PL</a></li><li><a href="/articles/iso-13850-emergency-stop-function-for-robots">ISO 13850: the emergency stop function</a></li><li><a href="/articles/time-sensitive-networking-tsn-for-robot-cells">Time-sensitive networking for robot cells</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>
