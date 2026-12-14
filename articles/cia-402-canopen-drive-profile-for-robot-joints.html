@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CiA 402 Explained: The CANopen Drive Profile Behind Robot Joints</title>
+<meta name="description" content="CiA 402 standardises how a servo drive behaves on CANopen and EtherCAT: a finite state machine, standard operating modes and mapped process data. What the controlword does, how it maps to IEC 61800-7, and why conformity claims vary.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/cia-402-canopen-drive-profile-for-robot-joints">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="CiA 402 Explained: The CANopen Drive Profile Behind Robot Joints"><meta property="og:description" content="CiA 402 standardises how a servo drive behaves on CANopen and EtherCAT: a finite state machine, standard operating modes and mapped process data. What the controlword does, how it maps to IEC 61800-7, and why conformity claims vary."><meta property="og:url" content="https://robotintelligence.bot/articles/cia-402-canopen-drive-profile-for-robot-joints">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CiA 402 Explained: The CANopen Drive Profile Behind Robot Joints"><meta name="twitter:description" content="CiA 402 standardises how a servo drive behaves on CANopen and EtherCAT: a finite state machine, standard operating modes and mapped process data. What the controlword does, how it maps to IEC 61800-7, and why conformity claims vary."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CiA 402 Explained: The CANopen Drive Profile Behind Robot Joints", "description": "CiA 402 standardises how a servo drive behaves on CANopen and EtherCAT: a finite state machine, standard operating modes and mapped process data. What the controlword does, how it maps to IEC 61800-7, and why conformity claims vary.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/cia-402-canopen-drive-profile-for-robot-joints", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Hardware</div><h1>CiA 402 Explained: The CANopen Drive Profile Behind Robot Joints</h1><div class="meta">Published 2026-12-14 · RobotIntelligence.bot</div><p class="lead">CiA 402 is the device profile that tells a servo drive how to behave on the network: a fixed state machine, a set of standard operating modes, and a defined mapping of commands and feedback into process data. It is what lets one master run drives from different manufacturers with the same code. It is also, by the profile's own account, one of the best-specified motion profiles and one of the least interchangeable, because vendors implement subsets and still claim conformity.</p>
+<h2>What is CiA 402?</h2>
+<p>The CAN in Automation description of the CiA 402 series says it standardises the functional behaviour of controllers for servo drives, frequency inverters and stepper motors, and introduces several operation modes with their configuration parameters. The profile was partly standardised as the IEC 61800-7 series, and it is used on CANopen, on EtherCAT with CoE and on POWERLINK, so a robot joint's drive may be running CiA 402 without a CAN bus anywhere in the cell.</p>
+<h2>How does the state machine work?</h2>
+<p>The core of the profile is a finite state automaton that defines internal and external device behaviour for each state. The state determines which commands the drive accepts and whether power is applied to the motor. States change when the master sends a controlword, or because of internal events, and the drive reports its current state in a statusword.</p>
+<p>The machine has eight states and sixteen transitions, and the motor can only move in Operation Enabled. The states that matter day to day:</p>
+<ul><li><strong>Switch On Disabled:</strong> initialised, power stage off.</li><li><strong>Ready To Switch On</strong> and <strong>Switched On:</strong> the power stage is prepared, then energised, but motion is still disabled.</li><li><strong>Operation Enabled:</strong> full control, the drive follows setpoints.</li><li><strong>Quick Stop Active:</strong> controlled rapid braking.</li><li><strong>Fault:</strong> the drive is locked and needs a fault reset.</li></ul>
+<p>The controlword is object 0x6040 and the statusword is 0x6041. A typical enable sequence is shutdown (0x0006), switch on (0x0007), enable operation (0x000F), and it is worth knowing that sequence by heart, because a joint that hums but never moves is usually sitting in Switched On.</p>
+<h2>Which operating modes are standard?</h2>
+<table><thead><tr><th>Mode</th><th>Code (0x6060)</th><th>Who generates the trajectory</th></tr></thead><tbody>
+<tr><td>Profile Position</td><td>1</td><td>The drive, from a target and profile parameters</td></tr>
+<tr><td>Profile Velocity</td><td>3</td><td>The drive</td></tr>
+<tr><td>Profile Torque</td><td>4</td><td>The drive</td></tr>
+<tr><td>Homing</td><td>6</td><td>The drive, as a reference run to find absolute position</td></tr>
+<tr><td>Cyclic Synchronous Position</td><td>8</td><td>The master, every cycle</td></tr>
+<tr><td>Cyclic Synchronous Velocity</td><td>9</td><td>The master, every cycle</td></tr>
+<tr><td>Cyclic Synchronous Torque</td><td>10</td><td>The master, every cycle</td></tr>
+</tbody></table>
+<p>Robot joints normally use the cyclic synchronous modes, because the controller wants to send a setpoint every cycle rather than hand trajectory generation to the drive. The profile modes are for point-to-point moves where the drive can be left to interpolate.</p>
+<h2>How does the data get across?</h2>
+<p>The controlword and the command values are mapped into default receive process data objects, and the statusword with the actual values into transmit process data objects. CiA 402-3 defines the PDO mapping: a set of generic defaults every drive supports, plus defaults for a class of drive such as a servo or a stepper. CiA 402-5 adds a superset optimised for system integration, and CiA 402-6 defines the 64-byte PDO usage for CANopen FD networks.</p>
+<p>The profile is still moving. In February 2024 CiA published revised CiA 402-2 and CiA 402-3 that introduce 64-bit position values and additional operation modes, with the intention of updating the IEC standards to match. A drive bought in 2026 may implement either generation, which matters when a 32-bit position count no longer covers the travel of a long axis.</p>
+<h2>How does safety fit in?</h2>
+<p>CiA 402-4 specifies the safety parameters and the safety-related data objects, using SRDOs as defined in EN 50325-5, CANopen Safety. It is based on the EtherCAT Technology Group's Generic Safety Drive Profile, ETG.6100.2, and maps it onto CANopen, keeping parameter names and indices as close to the EtherCAT documents as possible. The practical consequence is that safety functions such as safe torque off can be carried in the same profile rather than bolted on as a separate hardwired circuit, provided the whole chain is rated for the performance level the risk assessment asks for.</p>
+<h2>Why do two compliant drives behave differently?</h2>
+<p>The CiA description puts it bluntly: the multitude of optional functions and parameters limits the exchangeability of devices compliant with CiA 402, and some vendors implement only a subset of the mandatory functions and parameters while still claiming conformity. Before designing around a profile feature, read the drive's object dictionary rather than the marketing line: check which operating modes are implemented, whether the PDO layout can be changed, what the position feedback width is, and how the drive reports a following error.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is CiA 402 only for CANopen?</h3><p>No. The profile is used over CANopen, EtherCAT with CoE and POWERLINK. The object dictionary and state machine stay the same; the transport changes.</p>
+<h3>What is the difference between RPDO and TPDO?</h3><p>RPDOs carry data the drive receives, such as the controlword and setpoints. TPDOs carry data the drive transmits, such as the statusword and actual position.</p>
+<h3>Why does my drive refuse to enable?</h3><p>Check the state first, then the fault register. A drive in Switch On Disabled is waiting for shutdown, and one in Fault needs a reset before any enable sequence will work.</p>
+<h3>Does CiA 402 define the safety functions themselves?</h3><p>It defines how safety data is carried, in CiA 402-4. Which safety functions you need, and at what integrity, comes from the risk assessment and the machinery safety standards.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-communication-protocols-can-ethercat-and-dds-explained">Robot Communication Protocols: CAN, EtherCAT and DDS Explained</a></li><li><a href="/articles/robot-actuators-motors-servos-and-hydraulics-explained">Robot Actuators, Motors, Servos and Hydraulics Explained</a></li><li><a href="/articles/robot-encoders-explained-incremental-vs-absolute-position-feedback">Robot Encoders Explained</a></li><li><a href="/articles/safe-torque-off-and-emergency-stops-for-robots-explained">Safe Torque Off and Emergency Stops for Robots</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

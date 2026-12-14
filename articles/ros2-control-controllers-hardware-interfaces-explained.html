@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ros2_control Explained: Controllers, Hardware Interfaces and the Update Loop</title>
+<meta name="description" content="ros2_control splits a robot into hardware components, controllers and a manager that runs one update loop. How the URDF describes command and state interfaces, what the manager does each cycle, and which parameters set the timing.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros2-control-controllers-hardware-interfaces-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ros2_control Explained: Controllers, Hardware Interfaces and the Update Loop"><meta property="og:description" content="ros2_control splits a robot into hardware components, controllers and a manager that runs one update loop. How the URDF describes command and state interfaces, what the manager does each cycle, and which parameters set the timing."><meta property="og:url" content="https://robotintelligence.bot/articles/ros2-control-controllers-hardware-interfaces-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ros2_control Explained: Controllers, Hardware Interfaces and the Update Loop"><meta name="twitter:description" content="ros2_control splits a robot into hardware components, controllers and a manager that runs one update loop. How the URDF describes command and state interfaces, what the manager does each cycle, and which parameters set the timing."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ros2_control Explained: Controllers, Hardware Interfaces and the Update Loop", "description": "ros2_control splits a robot into hardware components, controllers and a manager that runs one update loop. How the URDF describes command and state interfaces, what the manager does each cycle, and which parameters set the timing.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/ros2-control-controllers-hardware-interfaces-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ros2_control Explained: Controllers, Hardware Interfaces and the Update Loop</h1><div class="meta">Published 2026-12-14 · RobotIntelligence.bot</div><p class="lead">ros2_control separates a robot into hardware components that read and write the machine, controllers that compute commands, and a controller manager that runs one update loop across all of them. The hardware description lives in the robot's URDF, and controllers are plugins loaded at runtime. That split is why the same controller can drive a simulated arm and a real one.</p>
+<h2>What does the controller manager do?</h2>
+<p>The ros2_control documentation calls the controller manager the main component of the framework. It manages the lifecycle of controllers, controls access to the hardware interfaces, and exposes services to the ROS world so controllers can be loaded, configured, activated and switched while the robot runs.</p>
+<p>Its core job is a single real-time loop at the <code>update_rate</code> parameter: read states from the hardware, update every active controller, write the commands back to the hardware. The parameter defaults to 100 and is read-only, so the rate is fixed when the manager starts rather than changed at runtime.</p>
+<h2>How is the hardware described?</h2>
+<p>Hardware is written in the URDF inside a <code>&lt;ros2_control&gt;</code> tag and parsed internally into a hardware description. Each entry names a plugin, a type (system, sensor or actuator) and the joints or sensors it exposes, with a command interface and a state interface per joint.</p>
+<ul><li>Each interface can carry <code>min</code>, <code>max</code> and <code>initial_value</code> parameters, and a data type that defaults to double.</li><li>The manager subscribes to <code>robot_description</code>, normally published by <code>robot_state_publisher</code>. Reloading the URDF is not supported, and every joint named in the <code>&lt;ros2_control&gt;</code> tag has to exist in the URDF.</li><li>Controllers are pluginlib plugins, selected by the <code>&lt;controller_name&gt;.type</code> parameter, with their own YAML file passed as <code>params_file</code>.</li></ul>
+<h2>What does the update loop guarantee?</h2>
+<p>Order, and a single place where limits can be enforced. Controllers do not touch hardware directly; they claim command interfaces and read state interfaces, so two controllers cannot write the same joint unless the manager allows it. The <code>enforce_command_limits</code> parameter makes the manager clamp outgoing commands to the limits declared in the robot description, which is the difference between a badly tuned controller and a broken gearbox.</p>
+<table><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody>
+<tr><td><code>update_rate</code></td><td>Frequency of the read-update-write loop; default 100 Hz; read-only</td></tr>
+<tr><td><code>&lt;controller&gt;.type</code></td><td>Which plugin class the manager instantiates</td></tr>
+<tr><td><code>&lt;controller&gt;.params_file</code></td><td>Absolute path to the controller's YAML parameters</td></tr>
+<tr><td><code>enforce_command_limits</code></td><td>Clamps commands to the limits in the robot description</td></tr>
+<tr><td><code>fallback_controllers</code></td><td>Controllers activated when an active one returns an error during the update cycle</td></tr>
+</tbody></table>
+<h2>What happens when a controller fails?</h2>
+<p>A controller that returns <code>return_type::ERROR</code> from its update can trigger the fallback list configured for it. The documentation is careful about the limits: activation depends on the state and command interfaces being available at that moment, and it recommends testing the fallback strategy in simulation before it is needed on hardware. A fallback that cannot claim its interfaces fails exactly when you want it.</p>
+<h2>How do you see what the manager is doing?</h2>
+<p>The manager publishes an activity topic that reports the lifecycle state of every controller and hardware component each time one changes. It uses transient-local quality of service, so a late subscriber still receives the last state rather than waiting for the next change. For debugging a controller that will not activate, that topic plus the service responses usually identify the missing interface.</p>
+<h2>Where does ros2_control stop?</h2>
+<p>It provides the plumbing, not the control law. It has no opinion about whether your arm uses computed torque, impedance or a learned policy; it gives that code a fixed-rate loop, a declared interface to the hardware and a way to swap implementations. Features such as controller chaining, asynchronous controllers and asynchronous hardware components are documented separately and change the timing assumptions, so read those pages before mixing a 100 Hz manager with a 1 kHz drive.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does ros2_control replace the robot driver?</h3><p>No. The driver is the hardware component: it implements the read and write calls for your specific machine. ros2_control defines the interfaces around it.</p>
+<h3>Can two controllers command the same joint?</h3><p>Only if the configuration allows it. Interface claiming is what stops two controllers from fighting over one joint, and a claim conflict is a common reason a controller refuses to activate.</p>
+<h3>Why does the manager refuse my URDF?</h3><p>Usually because a joint in the <code>&lt;ros2_control&gt;</code> tag is missing from the URDF, or the plugin name does not match an exported class.</p>
+<h3>Is the update rate the same as the drive's control rate?</h3><p>Not necessarily. The manager's loop and the drive's internal loop are separate, and a fast drive behind a slow manager still follows the manager's setpoints.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/ros-2-topics-services-actions-interfaces-explained">ROS 2 Topics, Services and Actions Explained</a></li><li><a href="/articles/urdf-explained-how-robots-are-described-in-ros">URDF Explained: How Robots Are Described in ROS</a></li><li><a href="/articles/real-time-control-for-robots-rtos-jitter-and-deadlines-explained">Real-Time Control for Robots: RTOS, Jitter and Deadlines</a></li><li><a href="/articles/ros-2-executors-and-callback-groups-explained">ROS 2 Executors and Callback Groups Explained</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

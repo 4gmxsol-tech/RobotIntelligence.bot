@@ -195,4 +195,9 @@
   <url><loc>https://robotintelligence.bot/articles/robotic-deburring-and-grinding-explained</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/peg-in-hole-robotic-assembly-force-search-explained</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/iec-62061-vs-iso-13849-sil-or-pl-for-robot-safety</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/ros-2-executors-and-callback-groups-explained</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/ros2-control-controllers-hardware-interfaces-explained</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-14120-guards-for-robot-cells</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/conveyor-tracking-for-robots-encoder-trigger-tracking-window</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/cia-402-canopen-drive-profile-for-robot-joints</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

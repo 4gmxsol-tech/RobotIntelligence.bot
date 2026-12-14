@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROS 2 Executors and Callback Groups Explained: Who Runs Your Callbacks</title>
+<meta name="description" content="A ROS 2 executor decides which thread runs each callback. How the single and multi-threaded executors work, what callback groups allow, and why the default scheduling is a poor fit for a control loop.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/ros-2-executors-and-callback-groups-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ROS 2 Executors and Callback Groups Explained: Who Runs Your Callbacks"><meta property="og:description" content="A ROS 2 executor decides which thread runs each callback. How the single and multi-threaded executors work, what callback groups allow, and why the default scheduling is a poor fit for a control loop."><meta property="og:url" content="https://robotintelligence.bot/articles/ros-2-executors-and-callback-groups-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ROS 2 Executors and Callback Groups Explained: Who Runs Your Callbacks"><meta name="twitter:description" content="A ROS 2 executor decides which thread runs each callback. How the single and multi-threaded executors work, what callback groups allow, and why the default scheduling is a poor fit for a control loop."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ROS 2 Executors and Callback Groups Explained: Who Runs Your Callbacks", "description": "A ROS 2 executor decides which thread runs each callback. How the single and multi-threaded executors work, what callback groups allow, and why the default scheduling is a poor fit for a control loop.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/ros-2-executors-and-callback-groups-explained", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Software</div><h1>ROS 2 Executors and Callback Groups Explained: Who Runs Your Callbacks</h1><div class="meta">Published 2026-12-14 · RobotIntelligence.bot</div><p class="lead">A ROS 2 executor is the component that decides which thread runs which callback. <code>spin(node)</code> gives you one thread for everything a node receives, a multi-threaded executor gives you a pool, and callback groups decide what is allowed to run at the same time. The defaults are right for most nodes and wrong for a control loop.</p>
+<h2>What does an executor actually do?</h2>
+<p>ROS 2's own documentation describes the executor as the piece that uses one or more operating-system threads to invoke the callbacks of subscriptions, timers, service servers and action servers when messages and events arrive. It is the layer between the middleware and your code, and it exists because the middleware delivers data, not function calls.</p>
+<p>Two details in that design matter more than they look. First, an incoming message is not copied into a queue at the client-library layer; it stays in the middleware until a callback takes it, which keeps the middleware's quality-of-service settings in charge of buffering. Second, the executor learns that work is ready through a wait set, which reports one binary flag per queue: something is waiting, or nothing is.</p>
+<h2>What is the difference between the executor types?</h2>
+<p><code>rclcpp</code> provides three executor types that share a parent class. <code>rclcpp::spin(node)</code> is shorthand for creating a single-threaded executor, adding the node and spinning, so the simplest program in ROS 2 is already running an executor.</p>
+<table><thead><tr><th>Executor</th><th>Threads</th><th>Where it fits</th></tr></thead><tbody>
+<tr><td>SingleThreadedExecutor</td><td>One, the calling thread</td><td>Simple nodes, and the container process that runs composed components</td></tr>
+<tr><td>MultiThreadedExecutor</td><td>A configurable pool</td><td>Nodes that block, such as ones calling a service or writing to disk, where serialised callbacks would stall everything else</td></tr>
+<tr><td>EventsCBGExecutor</td><td>One or more</td><td>From Lyrical Luth onward; a first-in-first-out event queue replaces polling, and it works as a drop-in replacement for the multi-threaded executor</td></tr>
+</tbody></table>
+<p>All three can serve several nodes at once: you call <code>add_node</code> for each one. On the multi-threaded executor the actual parallelism depends entirely on callback groups, which is the part people skip.</p>
+<h2>What do callback groups control?</h2>
+<p>Every subscription, timer and service created without a callback group joins the node's default callback group. A callback group is either mutually exclusive, where its callbacks must not run in parallel, or reentrant, where they may. Callbacks in different groups may always run in parallel.</p>
+<ul><li>Group objects have to be stored for the node's lifetime. If the group goes out of scope the executor can no longer trigger its callbacks, a bug that shows up as silence rather than an error.</li><li>The executor's <code>add_callback_group</code> method lets you move a group onto a different executor, so a control loop's subscriptions and timers can sit on their own thread and be prioritised over services with the operating system scheduler.</li><li>A reentrant group is not a licence to share state. Two callbacks of the same group can run at once, so anything they both touch needs its own protection.</li></ul>
+<h2>Why is the scheduling not simply first in, first out?</h2>
+<p>If callbacks finish faster than messages arrive, the executor does behave roughly in arrival order. When they do not, the backlog sits in the middleware, and the wait set tells the executor almost nothing about it: only that a queue is non-empty. The executor then works through ready entities in round robin, not in arrival order, so a busy subscription can be served again before a quiet one that has been waiting.</p>
+<p>Timer events used to jump the queue; the documentation notes that this prioritisation was removed in Eloquent. The behaviour is analysed in Casini and colleagues' 2019 ECRTS paper on response-time analysis of ROS 2 processing chains, which is the reference to cite if you need to argue about worst-case timing.</p>
+<h2>Where does this break a robot?</h2>
+<p>The documentation is candid about the limits for real-time work: mixed and complex scheduling semantics, priority inversion where a high-priority callback waits behind a low-priority one, no explicit control over execution order, and no built-in trigger conditions per topic, plus noticeable CPU and memory overhead. Three routes around it are listed there:</p>
+<ul><li><code>rclcpp::WaitSet</code>, which waits directly on entities instead of going through an executor and lets you define a deterministic sequence, including processing several subscriptions together.</li><li>The <code>rclc</code> executor from the C client library used by micro-ROS, which gives explicit ordering and custom triggers and implements ideas from Logical Execution Time.</li><li>The callback group events executor, which the documentation says uses 10 to 15 per cent less CPU than the classic executors. It has no bound on its event queue, so an overloaded process can grow the queue without limit.</li></ul>
+<h2>How should you choose one?</h2>
+<table><thead><tr><th>Situation</th><th>Reasonable default</th></tr></thead><tbody>
+<tr><td>One node, short callbacks</td><td>Single-threaded executor</td></tr>
+<tr><td>Several sensors plus services that can block</td><td>Multi-threaded executor, with mutually exclusive groups around shared state</td></tr>
+<tr><td>A control loop with a hard deadline</td><td>A dedicated executor or thread for that group, or a WaitSet with an explicit sequence</td></tr>
+<tr><td>A microcontroller</td><td>The <code>rclc</code> executor</td></tr>
+</tbody></table>
+<h2>Frequently asked questions</h2>
+<h3>Does <code>spin()</code> start a new thread?</h3><p>No. It spins on the calling thread, which is why a blocking callback inside <code>spin()</code> stops everything else on that node.</p>
+<h3>Can two callbacks of the same node run at the same time?</h3><p>Only on a multi-threaded executor, and only if they are in different callback groups or in a reentrant group. Two callbacks in the same mutually exclusive group never overlap.</p>
+<h3>Is a reentrant callback group safe by default?</h3><p>No. It removes the serialisation the executor would otherwise give you, so shared members need a mutex or must be confined to one callback.</p>
+<h3>Does a callback group set priority?</h3><p>Not by itself. It controls concurrency. Priority comes from putting a group on its own executor and letting the operating system scheduler order the threads.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/real-time-control-for-robots-rtos-jitter-and-deadlines-explained">Real-Time Control for Robots: RTOS, Jitter and Deadlines</a></li><li><a href="/articles/ros-2-topics-services-actions-interfaces-explained">ROS 2 Topics, Services and Actions Explained</a></li><li><a href="/articles/ros-2-composition-and-components-explained">ROS 2 Composition and Components Explained</a></li><li><a href="/articles/micro-ros-explained-ros-2-on-microcontrollers">micro-ROS Explained: ROS 2 on Microcontrollers</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

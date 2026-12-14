@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conveyor Tracking for Robots: Encoder, Trigger and Tracking Window</title>
+<meta name="description" content="Conveyor tracking locks a robot path to a moving belt using an encoder, a trigger sensor and a tracking window. How the encoder scale is set, the accuracy ABB publishes, and when stopping the belt is the better answer.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/conveyor-tracking-for-robots-encoder-trigger-tracking-window">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Conveyor Tracking for Robots: Encoder, Trigger and Tracking Window"><meta property="og:description" content="Conveyor tracking locks a robot path to a moving belt using an encoder, a trigger sensor and a tracking window. How the encoder scale is set, the accuracy ABB publishes, and when stopping the belt is the better answer."><meta property="og:url" content="https://robotintelligence.bot/articles/conveyor-tracking-for-robots-encoder-trigger-tracking-window">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Conveyor Tracking for Robots: Encoder, Trigger and Tracking Window"><meta name="twitter:description" content="Conveyor tracking locks a robot path to a moving belt using an encoder, a trigger sensor and a tracking window. How the encoder scale is set, the accuracy ABB publishes, and when stopping the belt is the better answer."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Conveyor Tracking for Robots: Encoder, Trigger and Tracking Window", "description": "Conveyor tracking locks a robot path to a moving belt using an encoder, a trigger sensor and a tracking window. How the encoder scale is set, the accuracy ABB publishes, and when stopping the belt is the better answer.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "mainEntityOfPage": "https://robotintelligence.bot/articles/conveyor-tracking-for-robots-encoder-trigger-tracking-window", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Manufacturing</div><h1>Conveyor Tracking for Robots: Encoder, Trigger and Tracking Window</h1><div class="meta">Published 2026-12-14 · RobotIntelligence.bot</div><p class="lead">Conveyor tracking lets a robot pick from a belt that never stops: an encoder measures how far the belt has travelled, a trigger sensor marks each object as it passes, and the controller offsets the taught path by that travel. ABB's conveyor tracking datasheet describes it as a coordinate system that follows the object on the conveyor line, and it publishes a tool-centre-point accuracy of plus or minus 2 mm at constant belt speeds up to 350 mm/s. The limits are set by the tracking window, not by the vision system.</p>
+<h2>How does conveyor tracking work?</h2>
+<p>Four parts do all the work, and only one of them is a sensor in the usual sense:</p>
+<ol><li><strong>The encoder.</strong> A two-phase encoder on the conveyor drive, or a measuring wheel, reports belt motion. ABB's datasheet specifies a 2-phase encoder installed on the conveyor drive unit.</li><li><strong>The scale.</strong> The controller converts encoder counts into distance. Without a correct scale, every path is offset by the wrong amount.</li><li><strong>The trigger.</strong> A photo-eye or similar sensor fires when an object passes, and the controller records the encoder count at that instant. ABB calls it the synchronisation switch and keeps a queue of up to 254 objects that have passed it.</li><li><strong>The window.</strong> The robot may only start tracking inside a defined start window and must stop at a maximum tracking distance, which keeps it inside its work envelope and the safety area.</li></ol>
+<h2>How accurate is it in practice?</h2>
+<p>ABB publishes the number that matters for quoting a cell: at constant conveyor speeds up to 350 mm/s, the tool centre point stays within plus or minus 2 mm of the path it would follow with the conveyor stationary, dependent on the calibration of robot and conveyor. The same datasheet gives plus or minus 0.7 mm for passive coordinated following, where the robot tracks the object without picking it. Those figures are for linear conveyors and assume the robot stays inside its dynamic limits with the added conveyor motion.</p>
+<p>Two caveats travel with any vendor number. It is a path accuracy at constant speed, so an accelerating or reversing belt is a different case, and it is calibration-dependent, which means the encoder scale and the frame are part of the specification rather than setup detail.</p>
+<h2>How is the encoder scale set?</h2>
+<p>The scale is counts per millimetre, and it is measured rather than calculated from the datasheet. An integrator's write-up of FANUC line tracking gives the procedure: stop the conveyor, record the encoder count, jog the belt exactly one foot, and read the count again. In their example the encoder moved 9144 counts over one foot, which is 30 counts per millimetre.</p>
+<p>The other route is geometric. Universal Robots' conveyor tracking guide, as summarised by Viroteq, derives ticks per metre from ticks per revolution divided by the circumference of the encoder disc: 2,000 ticks on a 32.428 mm radius disc gives 9,816 ticks per metre. The same summary states that UR controllers decode incremental encoder signals at up to 40 kHz. Either way, the scale is a measured constant in the cell, and a belt that slips against the encoder makes it wrong.</p>
+<h2>What is the tracking frame, and why does it matter?</h2>
+<p>The tracking frame is a coordinate frame that moves with the belt. In FANUC terms it is an ordinary user frame that advances along one axis as the encoder count changes, taught by recording an origin, jogging the conveyor, and touching the same point again downstream. Everything else in the program is expressed relative to that frame, including the boundaries that define where tracking may start and must end.</p>
+<p>That relativity is the usual source of confusing behaviour: a point taught during tracking reads differently depending on where the frame origin was at the instant of the trigger, and a target that drifts by exactly the distance the belt moved is usually a frame problem, not a robot problem.</p>
+<h2>What limits a tracking cell?</h2>
+<table><thead><tr><th>Limit</th><th>What it sets</th></tr></thead><tbody>
+<tr><td>Tracking window length</td><td>How long the robot has from trigger to pick; window divided by belt speed is the available cycle time</td></tr>
+<tr><td>Belt speed</td><td>Consumes the window faster, and pushes the robot towards its velocity limits</td></tr>
+<tr><td>Robot reach and dynamic limits</td><td>Whether the robot can start, follow and leave the path within the window</td></tr>
+<tr><td>Object spacing</td><td>How many picks overlap, and whether the queue of triggered objects grows faster than the robot clears it</td></tr>
+<tr><td>Calibration</td><td>Encoder scale and frame accuracy set the achievable path accuracy</td></tr>
+</tbody></table>
+<h2>When should you stop the belt instead?</h2>
+<p>If the cycle time needed to pick, place and return is longer than the window allows at production speed, tracking does not help: the robot will simply miss objects at the downstream boundary and the line will stop anyway. The honest alternatives are to slow the belt, to add a second robot, to pick into a shorter path, or to index the belt and stop it at a station. Tracking is worth its calibration effort when the product cannot be stopped, such as a continuous process or a line shared with upstream equipment.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does conveyor tracking need a camera?</h3><p>No. A camera can supply the object's position across the belt, but the along-belt position always comes from the encoder and the trigger. Tracking without vision is common when objects are singulated and repeatable.</p>
+<h3>What happens if an object is not picked in time?</h3><p>It leaves the tracking window and becomes a missed pick. The controller will not follow it beyond the maximum tracking distance, because doing so would take the robot outside its work or safety area.</p>
+<h3>Can one controller track two conveyors?</h3><p>ABB's standard option supports up to two conveyors, each with its own encoder interface unit. More than that is a controller and option question, not a robot question.</p>
+<h3>Why does accuracy fall when the belt accelerates?</h3><p>Because the published figure is a path accuracy at constant speed. Acceleration adds a lag between the measured belt position and the belt's true motion, and the calibration no longer matches.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robotic-palletizing-explained-how-robots-stack-and-unstack-boxes">Robotic Palletizing Explained</a></li><li><a href="/articles/bin-picking-explained-how-robots-pick-randomly-piled-parts">Bin Picking Explained</a></li><li><a href="/articles/robot-cycle-time-and-takt-time-explained">Robot Cycle Time and Takt Time Explained</a></li><li><a href="/articles/visual-servoing-how-robots-steer-by-sight">Visual Servoing: How Robots Steer by Sight</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>
