@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Linear Tracks: What a Seventh Axis Adds to a Cell</title>
+<meta name="description" content="A linear track adds a seventh axis so one robot arm can travel between machines. How a track is built, driven as an external axis, supplied with energy and guarded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/robot-linear-track-seventh-axis">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Robot Linear Tracks: What a Seventh Axis Adds to a Cell"><meta property="og:description" content="A linear track adds a seventh axis so one robot arm can travel between machines. How a track is built, driven as an external axis, supplied with energy and guarded."><meta property="og:url" content="https://robotintelligence.bot/articles/robot-linear-track-seventh-axis">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Robot Linear Tracks: What a Seventh Axis Adds to a Cell"><meta name="twitter:description" content="A linear track adds a seventh axis so one robot arm can travel between machines. How a track is built, driven as an external axis, supplied with energy and guarded."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robot Linear Tracks: What a Seventh Axis Adds to a Cell", "description": "A linear track adds a seventh axis so one robot arm can travel between machines. How a track is built, driven as an external axis, supplied with energy and guarded.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://robotintelligence.bot/articles/robot-linear-track-seventh-axis", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Integration</div><h1>Robot Linear Tracks: What a Seventh Axis Adds to a Cell</h1><div class="meta">Published 2026-12-15 · RobotIntelligence.bot</div><p class="lead">A linear track turns a fixed robot arm into one that can travel, so a single arm can serve several machines or a long work area. On KUKA's KL 1500-3, the track is a single-axis unit for horizontal installation that the robot controller drives as an external axis. Travel is built to order in 500 mm steps, and the energy supply chain that follows the carriage is the part that limits how long the track can be.</p>
+<h2>What does a seventh axis actually change?</h2>
+<p>A six-axis arm reaches a sphere around its base. Mount it on a track and that sphere becomes a swept volume along a line, which is why a track is usually described as the robot's seventh axis. The cell then has one arm that can load three machines in sequence instead of three arms that each wait for one machine.</p>
+<p>The trade is time. Travel between stations adds to the cycle, and the arm spends part of its cycle moving rather than working. A track is usually the cheaper answer when the stations are far apart and each one needs only a short visit; a second arm wins when two stations need work at the same time.</p>
+<h2>How is a track built and driven?</h2>
+<p>KUKA describes the KL 1500-3 as a single-axis unit for horizontal installation, used for linear traversing of the robot or other equipment, and controlled by the robot controller as an external axis. The carriage runs on a rack and pinion: the manual lists a servomotor, gear unit, intermediate plate and pinion as the drive assembly, with the gear unit lubricated for life and the rack and pinion greased.</p>
+<ul><li>The controller sees the track as another axis, so the same program that moves the arm can move the carriage.</li><li>Positioning accuracy of the tool depends on both the arm and the track, because the track error is added to the arm's own error.</li><li>The manual defines the direction of travel by the first carriage, and several carriages can share one beam, each following that same direction reference.</li></ul>
+<h2>How long can the travel be?</h2>
+<p>The rated travel is defined for each individual unit, in intervals of 500 mm, so a track is ordered to a length rather than cut on site. That matters for layout work: the useful stroke is a specification, not something you discover during commissioning.</p>
+<p>Length also changes the hardware. KUKA's manual shows one arrangement of the energy supply system for rated travels up to 7,500 mm and a different one above 8,000 mm, because the chain that carries the cables has to be supported differently once it gets long.</p>
+<h2>What has to move with the carriage?</h2>
+<p>Everything the arm needs. The energy supply chain in the KL 1500-3 carries the supply lines for the robot and for any connected tool, such as a spot welding gun, and it runs in a trough system fixed to the floor. The chain is fastened at one end to a connector plate on the floor and at the other to the carriage, so it folds and unfolds as the robot travels.</p>
+<ul><li>Cable and hose routing is a design task, not an accessory: a chain that is too short limits the stroke, and one that is poorly guided wears through.</li><li>Tooling that needs air, water or welding current adds lines to the chain and weight to the carriage.</li><li>Dress packs on the arm and the chain on the track fail in the same way, through repeated bending at a fixed point.</li></ul>
+<h2>Which safety options does a track need?</h2>
+<p>A track adds a hazard that a fixed robot does not have: a large mass moving along a line, often past places where people stand. KUKA's manual lists the protective equipment for the unit as mechanical end stops, an optional mechanical axis range limitation, optional axis range monitoring, an optional working range monitoring system and an optional release device.</p>
+<table><thead><tr><th>Device</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Mechanical end stops</td><td>Physically limit the carriage at each end of the beam</td></tr>
+<tr><td>Mechanical axis range limitation</td><td>Adds adjustable stops inside the stroke to restrict the working range</td></tr>
+<tr><td>Axis range monitoring</td><td>Watches the axis position against the permitted range</td></tr>
+<tr><td>Working range monitoring</td><td>Watches the carriage against a defined working range</td></tr>
+<tr><td>Release device</td><td>Lets a person move the carriage by hand when the drive is off</td></tr>
+</tbody></table>
+<p>None of these replaces the cell risk assessment. The track's stroke has to be fenced or scanned along its whole length, including the space behind the arm, because the arm can be carried into a zone that was safe when it was fixed to the floor.</p>
+<h2>What should you check before ordering one?</h2>
+<ul><li>The payload the track has to carry, which is the arm plus its tool plus the workpiece, and how that load is distributed along the beam.</li><li>The stroke you need at the tool, not just the stroke of the carriage.</li><li>Whether the floor can take the track's anchors and the overturning moment of a fast stop at full reach.</li><li>Whether the energy chain is rated for the number of cycles the cell will run in its life.</li><li>How the track is homed and calibrated after a power loss, and whether that needs the arm out of the way first.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Is a track cheaper than a second robot?</h3><p>Often, when the stations are spread out and each visit is short. It stops being cheaper when two stations need simultaneous work, because one arm on a track can only be in one place.</p>
+<h3>Does the track count as a machine under the Machinery Regulation?</h3><p>A track supplied as part of a robot assembly is covered by that assembly's declaration. A track added later to an existing cell is part of the cell, so the integrator has to assess and declare the combination.</p>
+<h3>Can a track be added to an installed robot?</h3><p>Yes, but the arm's mounting, the controller configuration for the external axis, the fence line and the risk assessment all change. Treat it as a new cell installation rather than an accessory.</p>
+<h3>What usually fails first on a track?</h3><p>The energy supply chain and the dress pack, because both bend at the same point thousands of times. The rack and pinion and the gear unit are lubricated for a long life by comparison.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-cable-management-and-dress-packs-explained-routing-bend-radius-and-fatigue">Robot Cable Management and Dress Packs Explained</a></li><li><a href="/articles/robot-payload-and-center-of-gravity-explained-why-reach-reduces-capacity">Robot Payload and Centre of Gravity Explained</a></li><li><a href="/articles/iso-14120-guards-for-robot-cells">ISO 14120 Guards for Robot Cells</a></li><li><a href="/articles/robot-arm-configurations-explained-cartesian-scara-articulated-and-delta">Robot Arm Configurations Explained</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collision Detection in Industrial Robots: How the Controller Feels a Crash</title>
+<meta name="description" content="A robot controller can notice a collision from the torque its axes need, stop and back off before the force builds. What ABB and FANUC monitor and what detection cannot do.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/collision-detection-in-industrial-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Collision Detection in Industrial Robots: How the Controller Feels a Crash"><meta property="og:description" content="A robot controller can notice a collision from the torque its axes need, stop and back off before the force builds. What ABB and FANUC monitor and what detection cannot do."><meta property="og:url" content="https://robotintelligence.bot/articles/collision-detection-in-industrial-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Collision Detection in Industrial Robots: How the Controller Feels a Crash"><meta name="twitter:description" content="A robot controller can notice a collision from the torque its axes need, stop and back off before the force builds. What ABB and FANUC monitor and what detection cannot do."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Collision Detection in Industrial Robots: How the Controller Feels a Crash", "description": "A robot controller can notice a collision from the torque its axes need, stop and back off before the force builds. What ABB and FANUC monitor and what detection cannot do.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": "https://robotintelligence.bot/articles/collision-detection-in-industrial-robots", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Control</div><h1>Collision Detection in Industrial Robots: How the Controller Feels a Crash</h1><div class="meta">Published 2026-12-15 · RobotIntelligence.bot</div><p class="lead">Collision detection lets a robot controller notice that the arm has hit something and stop before the force builds, by comparing the torque each axis needs with the torque the motion should require. ABB's Collision Detection stops the robot and backs it off to release the pressure; FANUC's system monitors disturbance torque and stops motion when it detects a collision. Neither replaces a fence or a light curtain, because both react to a crash rather than preventing one.</p>
+<h2>How does a controller know it has hit something?</h2>
+<p>Every industrial robot already measures what its motors are doing. If the arm is moving through free space, the torque needed at each joint follows from the arm's mass, the tool's mass, gravity and the commanded acceleration. When the tool meets an object, the joints need more torque than the model predicts, or they stop following the commanded position, and that gap is the signal.</p>
+<p>FANUC describes its Collision Detection as monitoring disturbance torque and stopping motion immediately on detecting a collision. ABB describes its RobotWare option as detecting abnormal torque levels on any robot axis, including front collisions, and stopping the robot quickly and then backing off to relieve the force between robot and environment.</p>
+<h2>What does the robot do after the stop?</h2>
+<p>It backs away, which is the part that separates a useful detection function from a trip. ABB states that the robot stops quickly and thereafter backs off to release the tension, and that it can be jogged immediately or its program restarted. The back-off matters for the workpiece as much as for the robot: a tool pressed into a fixture after the stop keeps loading the part until someone intervenes.</p>
+<h2>Why is this better than a mechanical collision clutch?</h2>
+<p>A mechanical clutch sits between the wrist and the tool and releases when the force exceeds a set level. A software function compares well on several counts, as ABB's own product description sets out.</p>
+<table><thead><tr><th>Property</th><th>Software detection</th><th>Mechanical clutch</th></tr></thead><tbody>
+<tr><td>Direction of detection</td><td>Any axis, including collisions at the front of the tool</td><td>Depends on the clutch's mounting and design</td></tr>
+<tr><td>Moving parts</td><td>None</td><td>Mechanical release mechanism</td></tr>
+<tr><td>Cabling</td><td>None extra</td><td>Signal cabling to the controller</td></tr>
+<tr><td>Tool offset</td><td>Unchanged</td><td>Extends the tool offset, which reduces usable tool weight</td></tr>
+<tr><td>Modes covered</td><td>Teach and automatic, per ABB</td><td>Wherever the clutch is fitted</td></tr>
+</tbody></table>
+<h2>What does detection need in order to work?</h2>
+<p>It needs to know the load. ABB notes that its Collision Detection works together with the Load Identification functions, so the trimming work is avoided. Without an accurate tool mass and centre of gravity, the controller's model of the expected torque is wrong, and the gap it looks for is either permanently present or never large enough.</p>
+<ul><li>Payload data that matches the tool actually fitted, updated when the tool changes.</li><li>A sensitivity setting that suits the motion: fast moves and high accelerations produce large torque transients that can look like a collision.</li><li>Filtering and a short confirmation window, so a single noisy sample does not stop the cell.</li></ul>
+<h2>What can collision detection not do?</h2>
+<p>It cannot make a cell safe for a person. Detection acts after contact, with whatever force the arm had already applied, and its reaction time is a control cycle rather than a safety function's response time. It is not a protective device in the sense of a light curtain or a safety-rated speed limit, and it is not what allows a person to work beside a moving robot.</p>
+<p>It is also blind to slow events. A gripper that closes gently on a part that is slightly too large produces a small, sustained torque offset, not a spike, and a detector tuned for crashes may not see it at all.</p>
+<h2>Where is it worth having?</h2>
+<ul><li>First runs of a new program, where paths are still uncertain and a fixture is in the wrong place.</li><li>Welding and cutting cells, where the torch, the wire and the workpiece all sit inside the collision envelope.</li><li>Machine tending, where a part that is not seated properly becomes an obstruction at the next move.</li><li>Any cell where a crash means a broken spindle or a scrapped part, and the recovery cost is far above the option price.</li><li>Trend monitoring: repeated collision events in the log point at a fixture that has moved or a program that has drifted.</li></ul>
+<h2>Frequently asked questions</h2>
+<h3>Does collision detection protect people?</h3><p>No. It limits damage after contact. Protecting people is the job of the guarding, the safety functions and the risk assessment, and for collaborative applications of the specific safety functions the standard allows.</p>
+<h3>Why does the robot stop on a fast move with no collision?</h3><p>Because the torque transient of the acceleration exceeded the sensitivity threshold. The usual fix is a better payload identification and a sensitivity that accounts for the move, not disabling the function.</p>
+<h3>Does it work in manual mode?</h3><p>ABB states that its Collision Detection is active in both teach and automatic modes, which matters because jogging near fixtures is where many collisions happen.</p>
+<h3>Is collision detection the same as a force-torque sensor?</h3><p>No. A force-torque sensor measures contact force directly and can support force control. Collision detection infers an unexpected load from the joint torques the controller already knows about.</p>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/why-robots-fail-common-failure-modes-and-how-systems-recover">Why Robots Fail: Common Failure Modes</a></li><li><a href="/articles/force-torque-sensors-and-impedance-control-for-robots">Force-Torque Sensors and Impedance Control</a></li><li><a href="/articles/computed-torque-control-and-robot-dynamics-explained">Computed Torque Control and Robot Dynamics</a></li><li><a href="/articles/robot-payload-and-center-of-gravity-explained-why-reach-reduces-capacity">Robot Payload and Centre of Gravity Explained</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body>
+</html>
