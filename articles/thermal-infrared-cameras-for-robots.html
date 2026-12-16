@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal Infrared Cameras for Robots: LWIR, Microbolometers and NETD</title>
+<meta name="description" content="An uncooled thermal camera gives a robot a temperature image with no light at all. What long-wave infrared, microbolometer arrays, NETD, emissivity and radiometric output mean for robot perception.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/thermal-infrared-cameras-for-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Thermal Infrared Cameras for Robots: LWIR, Microbolometers and NETD"><meta property="og:description" content="An uncooled thermal camera gives a robot a temperature image with no light at all. What long-wave infrared, microbolometer arrays, NETD, emissivity and radiometric output mean for robot perception."><meta property="og:url" content="https://robotintelligence.bot/articles/thermal-infrared-cameras-for-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Thermal Infrared Cameras for Robots: LWIR, Microbolometers and NETD"><meta name="twitter:description" content="An uncooled thermal camera gives a robot a temperature image with no light at all. What long-wave infrared, microbolometer arrays, NETD, emissivity and radiometric output mean for robot perception."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Thermal Infrared Cameras for Robots: LWIR, Microbolometers and NETD", "description": "An uncooled thermal camera gives a robot a temperature image with no light at all. What long-wave infrared, microbolometer arrays, NETD, emissivity and radiometric output mean for robot perception.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://robotintelligence.bot/articles/thermal-infrared-cameras-for-robots", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Perception</div><h1>Thermal Infrared Cameras for Robots: LWIR, Microbolometers and NETD</h1><div class="meta">Published 2026-12-16 · RobotIntelligence.bot</div><p class="lead">A thermal camera images the long-wave infrared band, roughly 8 to 14 micrometres, where objects at everyday temperatures radiate, so a robot can see people, hot equipment and leaks with no light at all. The common sensor is an uncooled microbolometer array, and its key figures are pixel pitch, resolution and thermal sensitivity, quoted as NETD in millikelvin. What it cannot do is see through glass or read a surface temperature without knowing the surface's emissivity.</p>
+<h2>What does a thermal camera actually measure?</h2>
+<p>Every surface above absolute zero emits infrared radiation, and in the long-wave band the amount rises steeply with temperature. A microbolometer pixel absorbs that radiation, warms slightly, and changes its electrical resistance; the array reads those changes into an image. Because the sensor measures its own heating rather than counting photons, it does not need cryogenic cooling, which is what made thermal cameras small enough for a robot.</p>
+<p>Teledyne FLIR's Boson module is a useful reference point for what an OEM part looks like: a 12 micrometre pitch uncooled detector in 640 by 512 or 320 by 256, a spectral band of 8 to 14 micrometres, thermal sensitivity down to 20 millikelvin on the Boson+ variant, and power draw from as little as 600 milliwatts.</p>
+<h2>What do the specifications mean?</h2>
+<table><thead><tr><th>Specification</th><th>What it decides</th></tr></thead><tbody>
+<tr><td>Spectral band (8-14 µm)</td><td>The band that carries room-temperature emission and passes through the atmosphere</td></tr>
+<tr><td>Pixel pitch (12 or 17 µm)</td><td>How small the optics can be for a given field of view</td></tr>
+<tr><td>Resolution (320×256, 640×512)</td><td>How much detail per scene; thermal images are far coarser than RGB</td></tr>
+<tr><td>NETD (mK)</td><td>The temperature difference the sensor can resolve; lower is better</td></tr>
+<tr><td>Radiometric or not</td><td>Whether the output is a picture or an actual temperature per pixel</td></tr>
+</tbody></table>
+<p>The distinction between a thermal picture and a radiometric measurement matters. A non-radiometric camera shows contrast, which is enough for detection. A radiometric one reports a temperature per pixel, which is what a robot needs to find an overheating motor or a cold leak, and it only works if emissivity, distance and atmospheric transmission are handled.</p>
+<h2>Why does emissivity break naive temperature readings?</h2>
+<p>A thermal camera infers temperature from received radiation, and how much radiation a surface emits depends on its emissivity. Bare shiny metal has low emissivity and reflects the surroundings instead of emitting its own signature, so a polished aluminium panel reads as whatever it is reflecting. Low-emissivity surfaces need an emissivity setting, a sticker or tape of known emissivity, or acceptance that the number is qualitative.</p>
+<p>The same physics explains two common surprises: glass is opaque in the long-wave band, so a thermal camera cannot see through a window, and a transparent plastic bag is nearly invisible while the object inside shows clearly.</p>
+<h2>Where does thermal help a robot?</h2>
+<ul><li><strong>People detection in the dark:</strong> a person is a warm object against a cooler background, and no illumination is required.</li><li><strong>Industrial inspection:</strong> hot bearings, overloaded drives, blocked cooling and electrical hot spots are all temperature signatures.</li><li><strong>Leak and insulation surveys:</strong> moisture and missing insulation change the surface temperature pattern.</li><li><strong>Fire and hot-work monitoring:</strong> embers and smouldering material show before smoke does.</li></ul>
+<p>Thermal also fails in specific, predictable ways. It has low resolution and low contrast compared with RGB, it is affected by sun loading and wind, and it cannot read through water or glass. The usual answer is fusion: thermal for the candidate, RGB for the identification.</p>
+<h2>How is it integrated on a robot?</h2>
+<p>The module is a component, not a camera in a housing. It needs a lens chosen for the working distance, a mechanical mount that survives vibration, and a data path that carries its output format into the robot's compute. Calibration matters too: a thermal image is coarser than the RGB frame beside it, so the extrinsics between the two have to be measured rather than assumed, or the fused overlay drifts by tens of pixels.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can a thermal camera see through walls or glass?</h3><p>No. Long-wave infrared is blocked by ordinary glass and by most building materials, which is why thermal surveys look at surfaces and why a robot cannot use a thermal camera through a window.</p>
+<h3>Is a cooled thermal camera better?</h3><p>Cooled photon detectors are more sensitive and faster, and they cost far more and need a cryocooler with a limited life. For robot perception the uncooled microbolometer is the default.</p>
+<h3>What NETD do I need?</h3><p>For people detection and general inspection, tens of millikelvin is plenty. For measuring small temperature differences on a stable scene, lower NETD helps, but emissivity and calibration usually dominate the error.</p>
+<h3>Do thermal cameras work in fog or smoke?</h3><p>Better than visible light for smoke, because longer wavelengths scatter less on large particles, but not perfectly. Fog and dust still attenuate the signal and reduce range.</p>
+<p class="sources"><strong>Sources:</strong></p><ul class="sources"><li><a href="https://oem.flir.com/products/boson/">Teledyne FLIR OEM, Boson uncooled LWIR thermal camera module</a></li><li><a href="https://media.digikey.com/pdf/Data%20Sheets/FLIR%20PDFs/Lepton_with_Radiometry_DS_Rev110_12-7-16.pdf">FLIR, Lepton with radiometry datasheet</a></li></ul>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/depth-sensing-for-robots-stereo-structured-light-and-time-of-flight">Depth sensing: stereo, structured light and time of flight</a></li><li><a href="/articles/event-cameras-for-robots-explained-dynamic-vision-sensors">Event cameras for robots</a></li><li><a href="/articles/how-robot-vision-works-detection-and-segmentation">How robot vision works</a></li><li><a href="/articles/predictive-maintenance-for-robots-explained">Predictive maintenance for robots</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

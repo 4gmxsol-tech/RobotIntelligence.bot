@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Motion Capture for Robots: Using Cameras as Ground Truth</title>
+<meta name="description" content="Optical motion capture measures a robot's pose from reflective markers seen by several cameras, and it is the usual reference when a robot's own estimate has to be checked. What sets its accuracy, and where it stops being the truth.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/optical-motion-capture-for-robots-ground-truth">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Optical Motion Capture for Robots: Using Cameras as Ground Truth"><meta property="og:description" content="Optical motion capture measures a robot's pose from reflective markers seen by several cameras, and it is the usual reference when a robot's own estimate has to be checked. What sets its accuracy, and where it stops being the truth."><meta property="og:url" content="https://robotintelligence.bot/articles/optical-motion-capture-for-robots-ground-truth">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Optical Motion Capture for Robots: Using Cameras as Ground Truth"><meta name="twitter:description" content="Optical motion capture measures a robot's pose from reflective markers seen by several cameras, and it is the usual reference when a robot's own estimate has to be checked. What sets its accuracy, and where it stops being the truth."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Optical Motion Capture for Robots: Using Cameras as Ground Truth", "description": "Optical motion capture measures a robot's pose from reflective markers seen by several cameras, and it is the usual reference when a robot's own estimate has to be checked. What sets its accuracy, and where it stops being the truth.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "mainEntityOfPage": "https://robotintelligence.bot/articles/optical-motion-capture-for-robots-ground-truth", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Measurement</div><h1>Optical Motion Capture for Robots: Using Cameras as Ground Truth</h1><div class="meta">Published 2026-12-16 · RobotIntelligence.bot</div><p class="lead">Optical motion capture tracks reflective markers on a robot with several synchronised cameras and triangulates their positions, which makes it the usual reference when a robot's own state estimate has to be checked. Vendors publish sub-millimetre dynamic accuracy: Vicon quotes 0.105 mm dynamic RMS tracking across a 10 by 5 metre volume with 24 Valkyrie cameras. That number is only valid for that volume, that camera count and that calibration.</p>
+<h2>How does a motion capture system measure a pose?</h2>
+<p>Each camera sees a marker as a bright dot and reports its two-dimensional position. The system knows where every camera is, from a calibration procedure, so two or more views of the same marker give a three-dimensional position by triangulation. A rigid cluster of at least three markers then gives position and orientation, which is what a robot evaluation actually needs.</p>
+<p>Everything else is engineering around that idea: strobed infrared illumination so the markers stand out from room light, shutters short enough to freeze motion, and a network that delivers all camera frames with one timestamp. Latency and timestamp alignment matter as much as resolution once the data is fed into a control loop.</p>
+<h2>What accuracy should you expect?</h2>
+<table><thead><tr><th>Condition</th><th>Effect on accuracy</th></tr></thead><tbody>
+<tr><td>Larger volume</td><td>Error grows roughly with the volume, because each camera's angular error becomes a larger position error at distance</td></tr>
+<tr><td>Fewer cameras</td><td>Markers get occluded and the rigid body drops out, so the pose is missing rather than wrong</td></tr>
+<tr><td>Calibration quality</td><td>Sets the floor: a poor wand calibration cannot be recovered by more cameras</td></tr>
+<tr><td>Marker size and spacing</td><td>Small clusters give weaker orientation estimates, and identical spacing invites label swaps</td></tr>
+<tr><td>Rigid mounting</td><td>Any flex between the markers and the body they describe is error that no camera can see</td></tr>
+</tbody></table>
+<p>Published figures illustrate the range. Vicon states 0.105 mm dynamic RMS for a 24-camera Valkyrie VK26 setup covering 10 by 5 metres, measured against externally measured ground truth. NIST published a test method for six-degree-of-freedom tracking systems that fixes an artefact with two marker clusters on a metrology bar, so the position and angular errors of a system can be measured rather than taken from a brochure.</p>
+<h2>Where does motion capture fit in robot work?</h2>
+<ul><li><strong>Ground truth for state estimation:</strong> comparing a legged robot's odometry against where it actually went.</li><li><strong>Accuracy and repeatability testing:</strong> the same job a laser tracker does for an industrial arm, but with full six-dimensional pose and no line-of-sight reflector.</li><li><strong>Closed-loop control research:</strong> mocap pose fed into a controller at low latency, common with quadrotors and small humanoids.</li><li><strong>Learning data:</strong> human demonstration and robot motion captured in the same frame, so retargeting has one reference.</li></ul>
+<p>It is not a substitute for metrology in every case. A laser tracker or a coordinate measuring machine measures a static point far more accurately over a large working volume, and a motion capture system earns its place when the object is moving.</p>
+<h2>What are the practical limits?</h2>
+<p>Occlusion is the first. A humanoid crouching behind its own arm loses markers, and the software has to bridge the gap or the trial is spoiled. Room geometry is the second: reflective floors, windows and shiny machine surfaces create ghost markers, so the capture volume is usually a dedicated lab with matte surfaces and controlled lighting.</p>
+<p>The third is that markers define what is measured. Markers on a torso segment measure the torso, not the tool centre point, and a rigid-body offset has to be calibrated or the reported accuracy is about something other than the thing being evaluated.</p>
+<h2>How does it compare with the alternatives?</h2>
+<p>A robot's own encoders and an inertial unit are cheap, continuous and available in the field, and they drift. A lidar or visual SLAM system gives pose in a map and is what the robot will actually use, but it is also what is being tested, so it cannot be the reference. Motion capture sits between them: an external, independent, high-rate measurement over a room-sized volume, with the cost and the lab around it.</p>
+<h2>Frequently asked questions</h2>
+<h3>How accurate is motion capture compared with a laser tracker?</h3><p>A laser tracker measures a single reflector to a few tens of micrometres over metres and needs line of sight to a static target. Motion capture gives full pose at high rate over a room, with typical sub-millimetre dynamic accuracy. Choose by whether the thing moves.</p>
+<h3>Do you need a marker on every joint?</h3><p>No. Rigid bodies are defined per segment, and a humanoid evaluation usually tracks the pelvis, feet, hands and head, then derives joint angles from the relative poses.</p>
+<h3>Can motion capture work outdoors?</h3><p>It can, with weatherproof cameras and controlled sunlight, but infrared interference and volume size make it much harder. Outdoor robot work usually uses RTK GNSS or a total station instead.</p>
+<h3>What sample rate is enough?</h3><p>It depends on the fastest motion being studied. Walking and manipulation are well covered in the low hundreds of hertz, while impacts and foot strike transients need more.</p>
+<p class="sources"><strong>Sources:</strong></p><ul class="sources"><li><a href="https://www.vicon.com/applications/engineering/robotics/">Vicon, Robot motion capture and tracking systems</a></li><li><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=918302">NIST, Measurement of a six degrees-of-freedom tracking system</a></li><li><a href="https://www.mdpi.com/1424-8220/17/7/1591">MDPI Sensors, A Study of Vicon System Positioning Performance</a></li></ul>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-calibration-accuracy-and-repeatability-explained">Robot calibration, accuracy and repeatability</a></li><li><a href="/articles/iso-9283-accuracy-and-repeatability-testing-explained">ISO 9283 accuracy and repeatability testing</a></li><li><a href="/articles/sensor-fusion-and-kalman-filters-for-robots">Sensor fusion and Kalman filters</a></li><li><a href="/articles/camera-calibration-for-robots-intrinsics-extrinsics-and-distortion">Camera calibration for robots</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
