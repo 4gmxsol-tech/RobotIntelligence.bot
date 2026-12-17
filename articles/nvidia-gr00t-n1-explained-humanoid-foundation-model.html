@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NVIDIA GR00T N1 Explained: A Dual-System Humanoid Foundation Model</title>
+<meta name="description" content="GR00T N1 is an open vision-language-action foundation model for humanoid robots with a dual-system design. How the two systems divide the work and what it needs.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/nvidia-gr00t-n1-explained-humanoid-foundation-model">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="NVIDIA GR00T N1 Explained: A Dual-System Humanoid Foundation Model"><meta property="og:description" content="GR00T N1 is an open vision-language-action foundation model for humanoid robots with a dual-system design. How the two systems divide the work and what it needs."><meta property="og:url" content="https://robotintelligence.bot/articles/nvidia-gr00t-n1-explained-humanoid-foundation-model">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NVIDIA GR00T N1 Explained: A Dual-System Humanoid Foundation Model"><meta name="twitter:description" content="GR00T N1 is an open vision-language-action foundation model for humanoid robots with a dual-system design. How the two systems divide the work and what it needs."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NVIDIA GR00T N1 Explained: A Dual-System Humanoid Foundation Model", "description": "GR00T N1 is an open vision-language-action foundation model for humanoid robots with a dual-system design. How the two systems divide the work and what it needs.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": "https://robotintelligence.bot/articles/nvidia-gr00t-n1-explained-humanoid-foundation-model", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Humanoid AI</div><h1>NVIDIA GR00T N1 Explained: A Dual-System Humanoid Foundation Model</h1><div class="meta">Published 2026-12-17 · RobotIntelligence.bot</div><p class="lead">GR00T N1 is an open foundation model for humanoid robots, described in its paper as a vision-language-action model with a dual-system architecture. A vision-language module interprets the scene and the instruction, and a diffusion transformer module generates motor actions in real time. The two modules are jointly trained end to end on a mixture of real robot trajectories, human videos and synthetic data.</p>
+<h2>What does dual-system mean here?</h2>
+<p>It splits slow reasoning from fast control. The vision-language module, called System 2 in the paper, reads images and language and works out what the robot should be doing. The diffusion transformer module, System 1, turns that into a stream of actions at control rate. Naming them after the fast and slow systems of human cognition is a design metaphor, not a biological claim.</p>
+<h2>Why split the model at all?</h2>
+<p>Because the two jobs have different rates. Understanding a scene and an instruction can tolerate tens of milliseconds; producing smooth joint commands cannot. A single network asked to do both tends to be either too slow for control or too shallow for reasoning, so the architecture assigns each part the rate it needs.</p>
+<h2>What is it trained on?</h2>
+<p>A heterogeneous mixture: real robot trajectories, human videos and synthetically generated datasets. The human video component is the interesting one, because human demonstrations are far more plentiful than robot ones, though they need retargeting to a robot body before they are useful.</p>
+<h2>What does a humanoid robot need to run it?</h2>
+<ul><li>Compute on the robot or a nearby machine, sized for the diffusion module's inference rate.</li><li>A consistent action space and observation set across the embodiments it was trained on.</li><li>A safety layer outside the model: limits, e-stop and collision checking.</li><li>Task-specific fine-tuning data for anything beyond simple pick and place.</li></ul>
+<h2>Is it a product or a research release?</h2>
+<p>It is published as an open foundation model with a paper describing the architecture and training mixture. As with any foundation model, the useful question for a robot team is not the benchmark table but what data it was fine-tuned on for the task at hand, and how it behaves when the scene is outside that distribution.</p>
+<h2>What should you watch for in vendor claims?</h2>
+<p>Whether the demonstration is teleoperated, how long the robot ran unsupervised, and what the failure rate was. A foundation model changes how a policy is built, not whether the robot needs a safety system, a maintenance plan and a person accountable for it.</p>
+<h2>Sources</h2><ul><li><a href="https://arxiv.org/abs/2503.14734" rel="noopener">GR00T N1: An Open Foundation Model for Generalist Humanoid Robots (arXiv 2503.14734)</a></li></ul>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/vision-language-action-models-explained">Vision-language-action models explained</a></li><li><a href="/articles/humanoid-robots-hardest-problems">Humanoid robots hardest problems</a></li><li><a href="/articles/pi0-flow-matching-vla-explained">pi0 flow matching explained</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

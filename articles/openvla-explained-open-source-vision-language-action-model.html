@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVLA Explained: An Open-Source Vision-Language-Action Model</title>
+<meta name="description" content="OpenVLA is an open-source vision-language-action model built on a pretrained vision-language model and trained on robot demonstrations. What it does and its limits.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/openvla-explained-open-source-vision-language-action-model">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="OpenVLA Explained: An Open-Source Vision-Language-Action Model"><meta property="og:description" content="OpenVLA is an open-source vision-language-action model built on a pretrained vision-language model and trained on robot demonstrations. What it does and its limits."><meta property="og:url" content="https://robotintelligence.bot/articles/openvla-explained-open-source-vision-language-action-model">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="OpenVLA Explained: An Open-Source Vision-Language-Action Model"><meta name="twitter:description" content="OpenVLA is an open-source vision-language-action model built on a pretrained vision-language model and trained on robot demonstrations. What it does and its limits."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVLA Explained: An Open-Source Vision-Language-Action Model", "description": "OpenVLA is an open-source vision-language-action model built on a pretrained vision-language model and trained on robot demonstrations. What it does and its limits.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "mainEntityOfPage": "https://robotintelligence.bot/articles/openvla-explained-open-source-vision-language-action-model", "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Robot learning</div><h1>OpenVLA Explained: An Open-Source Vision-Language-Action Model</h1><div class="meta">Published 2026-12-17 · RobotIntelligence.bot</div><p class="lead">OpenVLA is an open-source vision-language-action model: it takes camera images and a language instruction and outputs robot actions directly, and its weights are released so others can fine-tune it. It is built on a pretrained vision-language model rather than trained from scratch, which is how it inherits general visual and language knowledge. The paper presents it as a way to study generalist robot policies without a closed model.</p>
+<h2>What is a vision-language-action model?</h2>
+<p>A single network that maps observations and an instruction to actions. A vision-language model already connects images to language; a VLA adds an action output, so the same network that can describe a scene can also decide where to move a gripper. That is different from a pipeline of separate perception, planning and control modules.</p>
+<h2>What is new about OpenVLA?</h2>
+<p>It is open. The paper describes an open-source model with released weights and code, which matters for research because results can be reproduced and fine-tuned on new robots. Most capable VLAs are described in papers but not distributed, so a lab cannot test one on its own hardware.</p>
+<h2>Where does its training data come from?</h2>
+<p>From robot demonstrations pooled across many robots and tasks, of the kind collected in the Open X-Embodiment effort. Training on mixed embodiments is what lets one model handle several arm types, at the cost of being excellent at none of them without fine-tuning.</p>
+<h2>What can it do, and what can it not?</h2>
+<ul><li>It can follow short language instructions from a camera view and produce arm actions.</li><li>It can be fine-tuned on a small dataset for a specific robot and task.</li><li>It does not plan long horizons reliably, and it has no model of the world beyond what its training covered.</li><li>It inherits the biases of its vision-language backbone, including misread scenes and confident wrong answers.</li></ul>
+<h2>Why does fine-tuning matter more than raw performance?</h2>
+<p>Because a generalist policy is a starting point. A lab with a specific arm, gripper and set of objects gets more from fine-tuning on a few hundred demonstrations than from the base model's zero-shot behaviour. The paper's framing is a foundation to adapt, not a finished controller.</p>
+<h2>How should you judge a VLA claim?</h2>
+<p>Ask what it was trained on, how many embodiments, what the success rate was on tasks it had not seen, and whether the weights are available. A number from a paper's own benchmark is not a prediction for your cell, your lighting and your objects.</p>
+<h2>Sources</h2><ul><li><a href="https://arxiv.org/abs/2406.09246" rel="noopener">OpenVLA: An Open-Source Vision-Language-Action Model (arXiv 2406.09246)</a></li></ul>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/vision-language-action-models-explained">Vision-language-action models explained</a></li><li><a href="/articles/open-x-embodiment-explained-pooling-robot-data-across-22-robots">Open X-Embodiment explained</a></li><li><a href="/articles/how-robot-training-datasets-are-collected-labeled-and-curated">How robot training datasets are collected</a></li></ul><p><a href="/articles">All guides</a> · <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
