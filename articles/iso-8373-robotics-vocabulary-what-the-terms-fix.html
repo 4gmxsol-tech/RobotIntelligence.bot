@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO 8373: Robotics Vocabulary and the Terms</title>
+<meta name="description" content="ISO 8373:2021 is the robotics vocabulary standard. How the terms it fixes decide whether a datasheet, a tender or a safety file says what the buyer thinks.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iso-8373-robotics-vocabulary-what-the-terms-fix">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ISO 8373: Robotics Vocabulary and the Terms"><meta property="og:description" content="ISO 8373:2021 is the robotics vocabulary standard. How the terms it fixes decide whether a datasheet, a tender or a safety file says what the buyer thinks."><meta property="og:url" content="https://robotintelligence.bot/articles/iso-8373-robotics-vocabulary-what-the-terms-fix">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO 8373: Robotics Vocabulary and the Terms"><meta name="twitter:description" content="ISO 8373:2021 is the robotics vocabulary standard. How the terms it fixes decide whether a datasheet, a tender or a safety file says what the buyer thinks."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 8373: Robotics Vocabulary and the Terms", "description": "ISO 8373:2021 is the robotics vocabulary standard. How the terms it fixes decide whether a datasheet, a tender or a safety file says what the buyer thinks.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iso-8373-robotics-vocabulary-what-the-terms-fix"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div>
+<h1>ISO 8373: Robotics Vocabulary and the Terms</h1>
+<div class="meta">Published 2026-12-18 &middot; RobotIntelligence.bot</div>
+<p class="lead">ISO 8373 is the vocabulary standard for robotics, and the third edition was published on 8 November 2021. It matters commercially because the words it fixes are the words in datasheets, tenders and safety files, and two of them, accuracy and repeatability, are routinely swapped by people who then argue about a number.</p>
+<h2>What is ISO 8373 for?</h2>
+<p>It defines the terms used in relation to robots and robotic devices, so that a specification written in one country and read in another means the same thing. The vocabulary covers the machine, its subsystems, its programming and the properties used to describe its performance. Without it, a word like payload is a negotiation; with it, the term has a definition and a test method behind it.</p>
+<h2>Which pairs of terms cause the most trouble?</h2>
+<table>
+<thead>
+<tr><th>Term</th><th>What people mean by it</th><th>Why it matters</th></tr>
+</thead>
+<tbody>
+<tr><td>Accuracy</td><td>How close the robot gets to the commanded pose</td><td>A quote for accuracy is a quote for a different machine than one for repeatability</td></tr>
+<tr><td>Repeatability</td><td>How close repeated visits to the same pose land to each other</td><td>A robot can repeat to 0.03 mm and still be 0.5 mm from where you asked</td></tr>
+<tr><td>Payload</td><td>The mass the robot can carry at rated conditions</td><td>Rated payload is quoted with a centre-of-gravity and speed assumption</td></tr>
+<tr><td>End effector</td><td>The tool at the end of the arm</td><td>Not the same as the tool centre point, which is a frame</td></tr>
+<tr><td>Collaborative operation</td><td>A mode of working, not a machine class</td><td>A cobot in a cell without a risk assessment is still an industrial robot cell</td></tr>
+</tbody>
+</table>
+<h2>Why does vocabulary decide a contract?</h2>
+<p>Because a tender response is written in the buyer's words. If the buyer asks for 0.05 mm accuracy and the vendor answers with 0.05 mm repeatability, the answer can be true and the machine unsuitable at the same time. The same happens with payload: a rated figure at a specified centre of gravity becomes a different figure once the tool is heavy and the reach is extended. Naming the standard and the test condition in the requirement is what makes the answer checkable.</p>
+<h2>How do you use it in a specification?</h2>
+<ol>
+<li>Name the standard and the edition in the requirement, so both sides are working from the same definitions.</li>
+<li>Ask for the measurement conditions with every performance figure: load, centre of gravity, speed and the test standard used.</li>
+<li>Separate what the machine does from how it is used. Collaborative operation is a property of the application, not a label on the robot.</li>
+<li>Keep the vocabulary in the acceptance test. If the acceptance test uses different words from the purchase order, the dispute is already written.</li>
+</ol>
+<h2>What does it not cover?</h2>
+<p>Safety requirements, performance test methods and the frames themselves live in other standards in the same family. ISO 8373 gives you the words; ISO 10218, ISO 9283 and ISO 9787 give you the requirements, the tests and the coordinates. Quoting the vocabulary standard as if it certified anything is a common and expensive mistake.</p>
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.iso.org/standard/75539.html" rel="noopener">ISO 8373:2021, Robotics — Vocabulary</a>
+</li>
+<li>
+<a href="https://knowledge.bsigroup.com/products/robotics-vocabulary-1" rel="noopener">BSI Knowledge: ISO 8373:2021 Robotics vocabulary</a>
+</li>
+</ul>
+<aside class="rel">
+<h2>Related guides</h2>
+<ul>
+<li>
+<a href="/articles/how-to-read-a-robot-arm-datasheet-payload-reach-and-repeatability">How to read a robot arm datasheet</a>
+</li>
+<li>
+<a href="/articles/robot-calibration-accuracy-and-repeatability-explained">Robot calibration, accuracy and repeatability</a>
+</li>
+<li>
+<a href="/articles/iso-9283-accuracy-and-repeatability-testing-explained">ISO 9283 accuracy and repeatability testing</a>
+</li>
+</ul>
+<p>
+<a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a>
+</p>
+</aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
