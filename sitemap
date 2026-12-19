@@ -238,10 +238,29 @@
   <url><loc>https://robotintelligence.bot/articles/stereolabs-zed-x-stereo-camera-for-robots</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/luxonis-oak-d-pro-spatial-ai-camera</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/hailo-8-ai-accelerator-for-robots</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/openvla-explained-open-source-vision-language-action-model</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/pi0-flow-matching-vla-explained</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/action-chunking-act-explained</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/gaussian-splatting-for-robot-scenes-explained</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/nvidia-gr00t-n1-explained-humanoid-foundation-model</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
   <url><loc>https://robotintelligence.bot/articles/basler-blaze-101-time-of-flight-camera-for-robots</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/photoneo-phoxi-3d-scanner-l-gen2-for-robot-cells</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/axelera-metis-m2-ai-accelerator-for-robots</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/lmi-gocator-2500-3d-laser-profile-sensor-explained</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://robotintelligence.bot/articles/rockchip-rk3588-for-robot-edge-compute</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-9787-coordinate-systems-and-motion-nomenclature-for-robots</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-8373-robotics-vocabulary-what-the-terms-fix</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/ansi-a3-r15-06-us-robot-safety-adoption-of-iso-10218</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/atex-zones-for-robots-in-explosive-atmospheres</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-13849-2-validation-of-safety-functions</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://robotintelligence.bot/articles/iso-ts-15066-collaborative-robot-power-and-force-limiting</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://robotintelligence.bot/articles/iso-10218-1-2025-industrial-robot-safety-requirements</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://robotintelligence.bot/articles/iso-14118-prevention-of-unexpected-start-up</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://robotintelligence.bot/articles/iso-13857-safety-distances-to-hazard-zones</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://robotintelligence.bot/articles/iso-13855-2024-positioning-of-safeguards</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-13849-1-2023-performance-levels-for-robot-safety</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-10218-2-2025-robot-cell-integration</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-13851-2019-two-hand-control-devices</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://robotintelligence.bot/articles/iso-12100-risk-assessment-before-a-robot-cell</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
