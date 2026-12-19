@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO/TS 15066: The Cobot Power and Force Specification</title>
+<meta name="description" content="ISO/TS 15066:2016 sets safety requirements for collaborative industrial robot systems and supplements ISO 10218-1 and 10218-2. What it covers.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iso-ts-15066-collaborative-robot-power-and-force-limiting">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ISO/TS 15066: The Cobot Power and Force Specification"><meta property="og:description" content="ISO/TS 15066:2016 sets safety requirements for collaborative industrial robot systems and supplements ISO 10218-1 and 10218-2. What it covers."><meta property="og:url" content="https://robotintelligence.bot/articles/iso-ts-15066-collaborative-robot-power-and-force-limiting">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO/TS 15066: The Cobot Power and Force Specification"><meta name="twitter:description" content="ISO/TS 15066:2016 sets safety requirements for collaborative industrial robot systems and supplements ISO 10218-1 and 10218-2. What it covers."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO/TS 15066: The Cobot Power and Force Specification", "description": "ISO/TS 15066:2016 sets safety requirements for collaborative industrial robot systems and supplements ISO 10218-1 and 10218-2. What it covers.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iso-ts-15066-collaborative-robot-power-and-force-limiting"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div>
+<h1>ISO/TS 15066: The Cobot Power and Force Specification</h1>
+<div class="meta">Published 2026-12-19 &middot; RobotIntelligence.bot</div>
+<p class="lead">ISO/TS 15066:2016 is the technical specification for collaborative industrial robot systems and their work environment. Its abstract says it supplements the requirements and guidance on collaborative operation in ISO 10218-1 and ISO 10218-2, and that it applies to industrial robot systems as those two standards describe them.</p>
+<h2>What does ISO/TS 15066 cover?</h2>
+<p>It specifies safety requirements for collaborative industrial robot systems and the work environment. The scope is deliberately narrow: industrial robot systems as described in ISO 10218-1 and ISO 10218-2, supplemented with the detail those standards do not carry about collaboration.</p>
+<p>The abstract adds that it does not apply to non-industrial robots, though the safety principles it presents can be useful elsewhere. That sentence matters for anyone building a service or humanoid robot and reaching for it as if it were a compliance route.</p>
+<h2>Why is it a technical specification and not a standard?</h2>
+<p>ISO published it as a Technical Specification in February 2016, edition 1, and it was reviewed and confirmed in 2022, so the 2016 text remains current. A TS is a different instrument from a full International Standard: it carries agreed technical content without the same consensus weight.</p>
+<p>In practice a robot cell is certified against ISO 10218-1 and 10218-2, and the TS supplies the method for the collaborative modes those standards define.</p>
+<h2>What does "supplements" mean for a real cell?</h2>
+<table>
+<thead>
+<tr><th>Question</th><th>Where the answer sits</th></tr>
+</thead>
+<tbody>
+<tr><td>Is the robot safe to integrate?</td><td>ISO 10218-1, the robot as partly completed machinery</td></tr>
+<tr><td>Is the cell safe as built?</td><td>ISO 10218-2, the integration</td></tr>
+<tr><td>How is collaborative operation assessed?</td><td>ISO/TS 15066</td></tr>
+<tr><td>Is it a service robot?</td><td>Not this document; its scope excludes non-industrial robots</td></tr>
+</tbody>
+</table>
+<p>The split matters at audit. A supplier who says a cobot "is compliant with ISO/TS 15066" is describing the robot, while the risk assessment that decides whether a person can work beside it belongs to the integrator and to 10218-2.</p>
+<h2>Does it apply to cells built before 2016?</h2>
+<p>No. The abstract states that the Technical Specification does not apply to collaborative applications designed prior to its publication. An older cell is assessed against the standards in force when it was designed, which is a different question from whether it would pass today.</p>
+<p>That is worth knowing when a used cobot cell changes hands: the new integrator inherits a design, not a certificate.</p>
+<h2>Where does it stop being the right document?</h2>
+<ul>
+<li>A mobile manipulator that drives between workstations is not the fixed industrial system the two parts describe.</li>
+<li>A service or medical robot falls under its own family of standards, and the TS says so.</li>
+<li>A humanoid working beside people has no ISO/TS 15066 route, even though its power and force limits are the same engineering problem.</li>
+</ul>
+<p>The gap is not a loophole. It means the risk assessment has to carry more of the argument, because there is no published annex to point at.</p>
+<h2>Sources</h2>
+<ul>
+<li>
+<a href="https://www.iso.org/standard/62996.html" rel="noopener">ISO/TS 15066:2016, Robots and robotic devices — Collaborative robots</a>
+</li>
+</ul>
+<aside class="rel">
+<h2>Related guides</h2>
+<ul>
+<li>
+<a href="/articles/iso-10218-and-collaborative-robot-safety-modes-explained">ISO 10218 and collaborative safety modes</a>
+</li>
+<li>
+<a href="/articles/collaborative-robots-vs-industrial-robots-key-differences">Collaborative vs industrial robots</a>
+</li>
+<li>
+<a href="/articles/iso-12100-risk-assessment-for-robot-systems">ISO 12100 risk assessment</a>
+</li>
+</ul>
+<p>
+<a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a>
+</p>
+</aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
