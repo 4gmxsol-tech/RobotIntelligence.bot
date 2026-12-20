@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IEC 61508: Functional Safety and SIL Levels</title>
+<meta name="description" content="IEC 61508 is the generic functional-safety standard behind SIL ratings. What SIL 1 to 4 mean, how PFDavg and PFH are used, and where machinery standards fit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iec-61508-functional-safety-and-sil-levels">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="IEC 61508: Functional Safety and SIL Levels"><meta property="og:description" content="IEC 61508 is the generic functional-safety standard behind SIL ratings. What SIL 1 to 4 mean, how PFDavg and PFH are used, and where machinery standards fit."><meta property="og:url" content="https://robotintelligence.bot/articles/iec-61508-functional-safety-and-sil-levels">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="IEC 61508: Functional Safety and SIL Levels"><meta name="twitter:description" content="IEC 61508 is the generic functional-safety standard behind SIL ratings. What SIL 1 to 4 mean, how PFDavg and PFH are used, and where machinery standards fit."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "IEC 61508: Functional Safety and SIL Levels", "description": "IEC 61508 is the generic functional-safety standard behind SIL ratings. What SIL 1 to 4 mean, how PFDavg and PFH are used, and where machinery standards fit.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iec-61508-functional-safety-and-sil-levels"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div>
+<h1>IEC 61508: Functional Safety and SIL Levels</h1>
+<div class="meta">Published 2026-12-20 &middot; RobotIntelligence.bot</div>
+<p class="lead">IEC 61508 is the generic standard for functional safety of electrical, electronic and programmable electronic safety-related systems. It defines the safety lifecycle and the four safety integrity levels, and it sets the target failure measures that a SIL number stands for. Machinery has its own sector standards, ISO 13849-1 and IEC 62061, which implement the same ideas for machine control.</p>
+<h2>What is a safety integrity level?</h2>
+<p>A SIL is a discrete level from 1 to 4 that states how much confidence the standard requires in a safety function, with SIL 4 the most demanding. The level is assigned during risk assessment from the consequence and frequency of the hazard, and it then drives the design: hardware fault tolerance, diagnostic coverage, systematic capability and the rigour of the development process. SIL 4 is rare in machinery and common in process and rail applications.</p>
+<h2>How is the target failure measure expressed?</h2>
+<p>Two measures are used, and which one applies depends on how often the safety function is demanded. In low demand mode, the measure is the average probability of failure on demand (PFDavg). In high demand or continuous mode, it is the probability of a dangerous failure per hour (PFH).</p><table><thead><tr><th>SIL</th><th>PFDavg, low demand</th><th>PFH, high demand or continuous</th></tr></thead><tbody><tr><td>1</td><td>1e-2 to 1e-1</td><td>1e-6 to 1e-5</td></tr><tr><td>2</td><td>1e-3 to 1e-2</td><td>1e-7 to 1e-6</td></tr><tr><td>3</td><td>1e-4 to 1e-3</td><td>1e-8 to 1e-7</td></tr><tr><td>4</td><td>1e-5 to 1e-4</td><td>1e-9 to 1e-8</td></tr></tbody></table><p>Quoting a SIL without saying which measure and which mode was used is meaningless, which is why the tables are read together.</p>
+<h2>What does the safety lifecycle require?</h2>
+<ul><li>A hazard and risk analysis that defines the safety functions and their SIL targets.</li><li>An overall safety requirements specification, allocated to the systems that will deliver it.</li><li>Design and implementation evidence: architecture, diagnostics, and the techniques used at the required SIL.</li><li>Verification and validation, planned before the design starts rather than after.</li><li>Installation, commissioning, and a documented proof-test interval.</li><li>Operation, maintenance, modification control and decommissioning.</li></ul><p>The lifecycle is the point of the standard. A safety function that meets its numbers but has no modification control fails the assessment.</p>
+<h2>What is systematic capability?</h2>
+<p>Hardware numbers do not cover design faults, so the standard adds systematic capability: SC 1 to SC 4, a statement of the rigour applied to the development process. A component can have excellent failure rates and still be limited to SIL 2 because its development process only supports SC 2. This is why a certified device datasheet lists both the hardware figures and the systematic capability, and why the lower of the two governs the claim.</p>
+<h2>How does machinery use it?</h2>
+<p>ISO 13849-1 and IEC 62061 are the machinery sector implementations. ISO 13849-1 uses performance levels a to e with categories and MTTFd, and is the common route for robot cells; IEC 62061 uses SIL and is closer to the 61508 structure. Both are harmonised under the machinery rules, so a cell built to either can be presumed to meet the safety objectives, provided the standard was applied for the function it covers. IEC 61508 remains the parent document that defines the vocabulary, the lifecycle and the SIL tables that the sector standards inherit.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is IEC 61508 mandatory?</h3>
+<p>It is not law. It becomes binding through a contract, a sector standard that references it, or a product-safety regime that presumes conformity with harmonised standards.</p>
+<h3>What is the difference between SIL and PL?</h3>
+<p>SIL is the IEC 61508 and IEC 62061 scale with four levels; PL is the ISO 13849 scale with five levels a to e. There is an approximate correspondence between them, but they are assessed differently.</p>
+<h3>Does software need a SIL?</h3>
+<p>The safety function has a SIL, and the software that implements it must be developed to the corresponding requirements of Part 3, including the techniques required at that level.</p>
+<h3>Why is SIL 4 unusual in robotics?</h3>
+<p>Because most robot hazards are handled by guards, interlocks and reduced-speed functions whose risk does not justify it. SIL 4 appears where a failure can kill with no other protection.</p>
+<p><strong>Further reading:</strong> <a href="https://webstore.iec.ch/en/publication/5515">IEC 61508-1:2010, functional safety of E/E/PE safety-related systems</a> &middot; <a href="https://www.iso.org/standard/69883.html">ISO 13849-1, safety-related parts of control systems</a>.</p>
+<aside class="rel">
+<h2>Related guides</h2>
+<ul><li><a href="/articles/iso-13849-1-2023-performance-levels-for-robot-safety">ISO 13849-1:2023 performance levels</a></li>
+<li><a href="/articles/iec-62061-vs-iso-13849-sil-or-pl-for-robot-safety">IEC 62061 and machine safety integrity</a></li>
+<li><a href="/articles/iso-12100-risk-assessment-before-a-robot-cell">ISO 12100 risk assessment</a></li></ul>
+<p>
+<a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a>
+</p>
+</aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

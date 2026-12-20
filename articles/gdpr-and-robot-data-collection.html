@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDPR and Robots: Cameras, Audio and Employee Data</title>
+<meta name="description" content="A robot with a camera and a microphone processes personal data. What GDPR requires for legal basis, retention, DPIAs and vendor contracts in a deployed fleet.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/gdpr-and-robot-data-collection">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="GDPR and Robots: Cameras, Audio and Employee Data"><meta property="og:description" content="A robot with a camera and a microphone processes personal data. What GDPR requires for legal basis, retention, DPIAs and vendor contracts in a deployed fleet."><meta property="og:url" content="https://robotintelligence.bot/articles/gdpr-and-robot-data-collection">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GDPR and Robots: Cameras, Audio and Employee Data"><meta name="twitter:description" content="A robot with a camera and a microphone processes personal data. What GDPR requires for legal basis, retention, DPIAs and vendor contracts in a deployed fleet."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GDPR and Robots: Cameras, Audio and Employee Data", "description": "A robot with a camera and a microphone processes personal data. What GDPR requires for legal basis, retention, DPIAs and vendor contracts in a deployed fleet.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/gdpr-and-robot-data-collection"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Regulation</div>
+<h1>GDPR and Robots: Cameras, Audio and Employee Data</h1>
+<div class="meta">Published 2026-12-20 &middot; RobotIntelligence.bot</div>
+<p class="lead">Any robot that captures images, audio or location data about identifiable people is processing personal data, so the GDPR applies to the operator. The duties are the ordinary ones: a lawful basis, a stated purpose, data minimisation, a retention limit, a record of processing, and a data protection impact assessment where monitoring is systematic and large scale.</p>
+<h2>When does a robot process personal data?</h2>
+<p>Almost always when it is near people. A camera that streams to a remote operator captures faces; a microphone captures voices; a lidar or depth sensor can be used to identify gait or count people; a delivery robot records addresses and doorbell audio. The question is not whether the data is sensitive in the ordinary sense but whether a person can be identified, directly or indirectly, from it or from it combined with other records.</p>
+<h2>Which lawful basis fits a robot deployment?</h2>
+<table><thead><tr><th>Basis</th><th>Where it fits</th></tr></thead><tbody><tr><td>Contract</td><td>A delivery robot processing the address and access details needed to complete the delivery</td></tr><tr><td>Legitimate interests</td><td>Security or theft prevention, with a documented balancing test</td></tr><tr><td>Consent</td><td>Optional features such as a greeting or a personalisation service</td></tr><tr><td>Legal obligation</td><td>Records a sector rule requires, such as incident logs</td></tr></tbody></table><p>Consent is the weakest choice for anything the robot must do to operate, because it has to be freely given and withdrawable, and a robot cannot stop working when someone withdraws it.</p>
+<h2>What does data minimisation mean for a robot?</h2>
+<p>Design the pipeline so the robot keeps what the task needs and discards the rest at the sensor. Face blurring at the edge, on-device inference that returns a count rather than an image, and a retention period measured in hours rather than weeks all reduce the exposure and the paperwork. A fleet that stores full video indefinitely carries a much larger risk than one that stores an event log and a ten-second clip around each event.</p>
+<h2>When is a DPIA required?</h2>
+<p>Article 35 requires one where processing is likely to result in a high risk, and it names systematic monitoring of a publicly accessible area on a large scale as an example. A robot fleet that films streets, shops or workplaces will usually meet that test. The assessment has to describe the processing, assess necessity and proportionality, identify the risks to people, and set out the measures that address them, before the deployment starts.</p>
+<h2>What belongs in the vendor contract?</h2>
+<p>Article 28 requires a written agreement with every processor that handles the data on your behalf: the subject matter and duration, the nature and purpose, the types of data, the security measures, sub-processor rules, assistance with data subject requests, deletion on termination, and audit rights. For a robot that sends telemetry to a manufacturer's cloud, that manufacturer is a processor for the personal data in the stream, and the agreement has to say so.</p><p>Two more items are easy to forget: the record of processing activities under Article 30, and the transfer mechanism if the data leaves the EEA. Fines reach 20 million euro or 4% of worldwide turnover, whichever is higher, for the serious infringements.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does a robot that only detects people, without identifying them, still need GDPR compliance?</h3>
+<p>Detection can still be personal data if a person is identifiable from the images or from context. Keep the raw frames out of storage and document why the output is not identifying.</p>
+<h3>Who is the controller in a robot deployment?</h3>
+<p>Usually the organisation that decides why the robot runs and what happens to the data, which is normally the operator, not the robot manufacturer.</p>
+<h3>How long can footage be kept?</h3>
+<p>There is no fixed number. The GDPR requires that it be no longer than necessary for the purpose, and a stated retention period with a deletion mechanism is the evidence that you applied it.</p>
+<h3>Do workplace robots need employee consultation?</h3>
+<p>Employee monitoring is a high-risk processing activity in most member states, and national rules often require informing or consulting works councils before monitoring starts.</p>
+<p><strong>Further reading:</strong> <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU) 2016/679, the GDPR</a> &middot; <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Regulation (EU) 2024/1689, the AI Act</a>.</p>
+<aside class="rel">
+<h2>Related guides</h2>
+<ul><li><a href="/articles/eu-ai-act-and-robots-high-risk-obligations">The EU AI Act and robots</a></li>
+<li><a href="/articles/ce-marking-for-robot-machinery">CE marking for robot machinery</a></li>
+<li><a href="/articles/iso-22737-low-speed-automated-driving">ISO 22737 for low-speed automated driving</a></li></ul>
+<p>
+<a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a>
+</p>
+</aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>

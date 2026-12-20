@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO 22737: Low-Speed Automated Driving Explained</title>
+<meta name="description" content="ISO 22737:2021 sets performance and test requirements for low-speed automated shuttles on predefined routes. What it covers, what it leaves out, and how it differs from UN R157.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iso-22737-low-speed-automated-driving">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ISO 22737: Low-Speed Automated Driving Explained"><meta property="og:description" content="ISO 22737:2021 sets performance and test requirements for low-speed automated shuttles on predefined routes. What it covers, what it leaves out, and how it differs from UN R157."><meta property="og:url" content="https://robotintelligence.bot/articles/iso-22737-low-speed-automated-driving">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO 22737: Low-Speed Automated Driving Explained"><meta name="twitter:description" content="ISO 22737:2021 sets performance and test requirements for low-speed automated shuttles on predefined routes. What it covers, what it leaves out, and how it differs from UN R157."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 22737: Low-Speed Automated Driving Explained", "description": "ISO 22737:2021 sets performance and test requirements for low-speed automated shuttles on predefined routes. What it covers, what it leaves out, and how it differs from UN R157.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iso-22737-low-speed-automated-driving"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div>
+<h1>ISO 22737: Low-Speed Automated Driving Explained</h1>
+<div class="meta">Published 2026-12-20 &middot; RobotIntelligence.bot</div>
+<p class="lead">ISO 22737:2021 is the standard for low-speed automated driving systems that run a predefined route, the category that covers autonomous shuttles and campus pods. It defines the operational design domain, the behaviour required inside it, and the test procedures used to show the behaviour, rather than certifying a vehicle.</p>
+<h2>What is the scope of the standard?</h2>
+<p>It is published by ISO technical committee 204 for intelligent transport systems, and its subject is LSAD systems for predefined routes. The scope is deliberately narrow: a route that is mapped and approved in advance, a low speed envelope, and a vehicle that may run without a driver on board while a remote supervisor can intervene. A robotaxi that picks arbitrary destinations is outside it; a shuttle that loops a fixed campus route is inside it.</p>
+<h2>What does the standard require of the system?</h2>
+<ul><li>A defined operational design domain, including road type, weather, lighting and traffic conditions.</li><li>Detection and response to objects in the path, including vulnerable road users.</li><li>A minimum-risk manoeuvre that brings the vehicle to a safe stop when the system cannot continue.</li><li>Remote supervision with a defined handover and a way to resolve a stuck vehicle.</li><li>Event logging and a documented fallback when a sensor or the positioning source degrades.</li></ul><p>The theme is that the system must know the edge of its own competence and stop at it, which is what separates a route-bound shuttle from a general autonomous vehicle.</p>
+<h2>How is it tested?</h2>
+<p>Through performance test procedures that describe scenarios rather than a single pass mark: a pedestrian stepping out from behind a parked vehicle, a cyclist overtaking, a vehicle cutting in, a blocked route, a loss of the positioning signal, and a communication failure with the remote supervisor. The tests are run in a closed facility and on the route, and the results are recorded against the scenario description so that two systems can be compared on the same cases.</p>
+<h2>How does it differ from UN R157?</h2>
+<p>UN Regulation No. 157 is the type-approval regulation for automated lane keeping systems on motorways, originally limited to 60 km/h, and it is law for new vehicles in the countries that apply it. ISO 22737 is a voluntary international standard for a different environment: low speed, urban or campus, predefined route, often with a remote operator. One is a legal approval route for a driver-assistance feature; the other is an engineering standard for a shuttle.</p>
+<h2>What does the standard not cover?</h2>
+<p>It does not cover the vehicle's crashworthiness, the road infrastructure, the operating permit from a local authority, or data protection for the cameras and microphones a shuttle carries. Each of those sits in separate rules, and an operator that treats ISO 22737 as the whole compliance story will be missing the parts a city asks for first.</p>
+<h2>Frequently asked questions</h2>
+<h3>Who publishes ISO 22737?</h3>
+<p>ISO technical committee 204, intelligent transport systems. The current edition is ISO 22737:2021.</p>
+<h3>Does ISO 22737 certify a vehicle?</h3>
+<p>No. It sets performance requirements and test procedures. Approval to operate comes from the relevant vehicle type-approval and local permit regime.</p>
+<h3>Is it only for shuttles?</h3>
+<p>It applies to any low-speed automated driving system operating a predefined route, which in practice means shuttles, pods and some industrial site vehicles.</p>
+<h3>What is a minimum-risk manoeuvre?</h3>
+<p>The planned response when the system cannot continue: slow down and stop in a safe place, with hazard lights, rather than handing control to nobody.</p>
+<p><strong>Further reading:</strong> <a href="https://www.iso.org/standard/73767.html">ISO 22737:2021, LSAD systems for predefined routes</a> &middot; <a href="https://unece.org/transport/vehicle-regulations-wp29/standards/addenda-1958-agreement-regulations-101-160">UN Regulation No. 157, automated lane keeping systems</a>.</p>
+<aside class="rel">
+<h2>Related guides</h2>
+<ul><li><a href="/articles/eu-ai-act-and-robots-high-risk-obligations">The EU AI Act and robots</a></li>
+<li><a href="/articles/ce-marking-for-robot-machinery">CE marking for robot machinery</a></li>
+<li><a href="/articles/iso-3691-4-driverless-industrial-trucks-safety-explained">ISO 3691-4 for driverless industrial trucks</a></li></ul>
+<p>
+<a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a>
+</p>
+</aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
