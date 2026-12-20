@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO 21448 (SOTIF): When a Robot Is Not Broken</title>
+<meta name="description" content="SOTIF covers hazards that come from what a system was never specified to handle, not from a fault. What ISO 21448:2022 asks for, and how it maps onto robots.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iso-21448-sotif-for-robot-perception">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ISO 21448 (SOTIF): When a Robot Is Not Broken"><meta property="og:description" content="SOTIF covers hazards that come from what a system was never specified to handle, not from a fault. What ISO 21448:2022 asks for, and how it maps onto robots."><meta property="og:url" content="https://robotintelligence.bot/articles/iso-21448-sotif-for-robot-perception">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO 21448 (SOTIF): When a Robot Is Not Broken"><meta name="twitter:description" content="SOTIF covers hazards that come from what a system was never specified to handle, not from a fault. What ISO 21448:2022 asks for, and how it maps onto robots."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 21448 (SOTIF): When a Robot Is Not Broken", "description": "SOTIF covers hazards that come from what a system was never specified to handle, not from a fault. What ISO 21448:2022 asks for, and how it maps onto robots.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iso-21448-sotif-for-robot-perception"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Functional safety</div>
+<h1>ISO 21448 (SOTIF): When a Robot Is Not Broken</h1>
+<div class="meta">Published 2026-12-20 &middot; RobotIntelligence.bot</div>
+<p class="lead">A robot can fail without a single component breaking. ISO 21448:2022, the SOTIF standard, is the framework for exactly that case: unreasonable risk that comes from functional insufficiencies rather than faults.</p>
+<h2>What does SOTIF mean in one sentence?</h2>
+<p>SOTIF is the safety of the intended functionality: the absence of unreasonable risk due to hazards caused by functional insufficiencies. The standard is ISO 21448:2022, published in June 2022 as edition 1, and it was written for road vehicles, not robots.</p>
+<h2>Which two kinds of insufficiency does it name?</h2>
+<p>The ISO abstract splits them in two: insufficiencies in the specification of the intended functionality at the vehicle level, and insufficiencies of specification or performance in the implementation of electric and electronic elements. Put plainly, the system may do exactly what it was told and still be dangerous, because what it was told did not cover the situation.</p>
+<h2>Why does this matter for a robot with learned perception?</h2>
+<p>Because a vision model has no specification for the cases it has never seen. A person in a reflective coat, a pallet wrapped in clear film or a low cart on a polished floor can produce a confident wrong answer with no fault anywhere in the chain. ISO 12100 risk assessment assumes you can describe the hazard; SOTIF is the argument that the function itself, at the performance it actually achieves, does not create unreasonable risk.</p>
+<h2>What does the standard ask you to do?</h2>
+<p>It gives a general argument framework and guidance on design, verification and validation measures, plus activities during the operation phase, so that SOTIF is achieved and maintained. The practical output is a set of scenarios you know are unsafe, scenarios you know are safe, and the unknown area in between that you keep shrinking with testing and field data.</p><table><thead><tr><th>Area</th><th>What it holds</th></tr></thead><tbody><tr><td>Known safe</td><td>Scenarios verified as handled correctly</td></tr><tr><td>Known unsafe</td><td>Scenarios that produce a hazard and are designed around</td></tr><tr><td>Unknown unsafe</td><td>The residual risk you argue down with evidence</td></tr></tbody></table>
+<h2>What does ISO 21448 deliberately leave out?</h2>
+<p>Faults covered by the ISO 26262 series, cybersecurity threats, and hazards that come from the vehicle itself outside the intended functionality. That boundary matters when you reuse the idea on a robot: component failures belong in ISO 13849 or IEC 62061, and network attacks belong in IEC 62443. SOTIF covers only the gap those two leave, which is the performance of the function in the world it meets.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is ISO 21448 a robot standard?</h3><p>No. It is a road-vehicle standard from ISO/TC 22. Robot safety standards such as ISO 10218 do not yet have an equivalent, so teams borrow its argument structure.</p>
+<h3>How is SOTIF different from functional safety?</h3><p>Functional safety deals with faults: something breaks. SOTIF deals with insufficiencies: nothing breaks, but the function does not perform well enough for the situation.</p>
+<h3>Does SOTIF apply to teleoperated robots?</h3><p>The standard brings operation or assistance by a remote user into scope where it can lead to safety hazards, which is the closest it gets to teleoperation.</p>
+
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/iso-12100-risk-assessment-before-a-robot-cell">ISO 12100 risk assessment</a></li><li><a href="/articles/iec-62443-zones-and-conduits-for-robot-cells">IEC 62443 zones and conduits</a></li><li><a href="/articles/iso-10218-and-collaborative-robot-safety-modes-explained">ISO 10218 safety modes</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
