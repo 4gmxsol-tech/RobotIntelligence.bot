@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleanroom Robots: What ISO 14644 Classes Require</title>
+<meta name="description" content="An ISO Class 5 cleanroom allows 3,520 particles of 0.5 µm or larger per cubic metre. What a robot has to change to work there, and how equipment suitability is assessed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/cleanroom-robots-iso-14644-classes-explained">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="Cleanroom Robots: What ISO 14644 Classes Require"><meta property="og:description" content="An ISO Class 5 cleanroom allows 3,520 particles of 0.5 µm or larger per cubic metre. What a robot has to change to work there, and how equipment suitability is assessed."><meta property="og:url" content="https://robotintelligence.bot/articles/cleanroom-robots-iso-14644-classes-explained">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cleanroom Robots: What ISO 14644 Classes Require"><meta name="twitter:description" content="An ISO Class 5 cleanroom allows 3,520 particles of 0.5 µm or larger per cubic metre. What a robot has to change to work there, and how equipment suitability is assessed."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cleanroom Robots: What ISO 14644 Classes Require", "description": "An ISO Class 5 cleanroom allows 3,520 particles of 0.5 \u00b5m or larger per cubic metre. What a robot has to change to work there, and how equipment suitability is assessed.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/cleanroom-robots-iso-14644-classes-explained"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Manufacturing</div>
+<h1>Cleanroom Robots: What ISO 14644 Classes Require</h1>
+<div class="meta">Published 2026-12-22 &middot; RobotIntelligence.bot</div>
+<p class="lead">An ISO Class 5 cleanroom allows 3,520 particles of 0.5 µm or larger in a cubic metre of air. A robot that works in one has to add almost none of them while it moves, and that changes its seals, its lubricant, its surfaces, its cabling and how it is cooled.</p>
+<h2>What does an ISO 14644-1 class allow?</h2>
+<p>ISO 14644-1:2015 classifies air cleanliness by particle concentration on a scale from ISO 1, the cleanest, to ISO 9. The concentration limit for a class and a particle size follows one formula, Cn = 10^N x (0.1/D)^2.08, where N is the class number and D the particle size in micrometres. Table 1 of the standard fixes the numbers.</p>
+<table><thead><tr><th>ISO class</th><th>Particles at or above 0.5 µm, per m³</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>ISO 3</td><td>35</td><td>Critical semiconductor front-end areas</td></tr>
+<tr><td>ISO 4</td><td>352</td><td>Semiconductor, high-grade aseptic filling</td></tr>
+<tr><td>ISO 5</td><td>3,520</td><td>EU GMP Grade A and B at rest, wafer handling</td></tr>
+<tr><td>ISO 6</td><td>35,200</td><td>Pharmaceutical cleanrooms, medical devices</td></tr>
+<tr><td>ISO 7</td><td>352,000</td><td>EU GMP Grade C, operating theatres</td></tr>
+<tr><td>ISO 8</td><td>3,520,000</td><td>EU GMP Grade D, electronics assembly</td></tr>
+<tr><td>ISO 9</td><td>35,200,000</td><td>General controlled environment</td></tr>
+</tbody></table>
+<p>The old US Federal Standard 209E labels, Class 100 and Class 10,000, were withdrawn in 2001, which is why the same room is now described as ISO 5 or ISO 7. In pharmaceutical manufacturing the EU GMP Annex 1 grades map onto the ISO classes: Grade A and Grade B at rest are ISO 5, Grade C is ISO 7 and Grade D is ISO 8.</p>
+<h2>Why is a moving robot a particle source?</h2>
+<p>Particles come off anything that rubs. In a robot that means the gearbox, the bearings, the seal lips, the cable jacket flexing at the wrist and the grease that migrates out of all of them. Motion makes it worse: every acceleration throws off what was resting on a surface, and a joint that reverses direction works its seal twice per cycle.</p>
+<p>Cooling is the second source. A fan pulls room air through a housing, and whatever that air carries leaves with it. In a cleanroom the same fan has to pull filtered air, which costs pressure, space and a filter that somebody has to change.</p>
+<p>A walking robot adds foot impacts and disturbs whatever has settled on the floor around it, which is one reason legged machines are rare in semiconductor areas and wheeled or fixed-base handling robots are not.</p>
+<h2>How is equipment suitability assessed?</h2>
+<p>ISO 14644-14 is the part of the series that covers equipment. The 2016 edition specifies a methodology to assess the suitability of equipment, including machinery, measuring equipment, process equipment, components and tools, for use in cleanrooms, with respect to airborne particle cleanliness as defined in ISO 14644-1, over particle sizes from 0.1 µm to 5 µm and above. ISO records that 2016 edition as withdrawn and replaced by ISO 14644-14:2026, so a supplier quoting the standard should say which edition the test followed.</p>
+<p>The method is a measurement in operation, not a materials declaration. What counts is how many particles the equipment emits over a working cycle, against the class it will sit in and the airflow that will dilute it. A robot that passes in a still-air test can fail when it runs a fast cycle next to a laminar hood.</p>
+<h2>What changes in a cleanroom robot?</h2>
+<p>The pattern is always the same: seal everything, remove texture, and keep the drive train inside a skin.</p>
+<ul>
+<li>Fully enclosed arm and joints, with lip seals in place of sliding seals.</li>
+<li>Cleanroom-compatible grease with low outgassing, and no open breathers on the gearbox.</li>
+<li>Bellows over any exposed rod or spindle.</li>
+<li>Cable runs inside the arm, with cleanroom-rated jackets that do not shed.</li>
+<li>Smooth, wipeable surfaces, usually a coated aluminium or polyurethane skin.</li>
+<li>Cooling through a filtered path, or the motor moved outside the clean zone.</li>
+</ul>
+<p>Stäubli's semiconductor range shows the shape of it: the SCR and CR versions of its six-axis arms are rated to ISO Class 2 and ISO Class 4 respectively, with special cleanroom lip seals and a fully enclosed arm with a glossy polyurethane surface. The extra cost buys the seals, the surface and the test, not a different kinematic model.</p>
+<h2>What about particles per wafer pass?</h2>
+<p>In a semiconductor fab the number that gets quoted is particles per wafer pass, or PWP: how many particles a handler adds to a wafer each time it moves one. SEMI E14, the standard that defined the measurement, was withdrawn in 2003, so today the figure is the supplier's own test on the supplier's own bench. Ask which surface was measured, which particle size channels were counted and which cycle was run before comparing two robots on a PWP number.</p>
+<h2>Does IP67 make a robot cleanroom-ready?</h2>
+<p>No. An IP rating describes what gets into the robot, dust and water, while a cleanroom rating describes what comes out of it. A washdown arm with IP69K protection and sliding seals can be the dirtiest thing in an ISO Class 6 room. The two ratings answer different questions, and a datasheet that offers one is not answering the other. Our guide to <a href="/articles/robot-ip-ratings-and-washdown-protection-explained-ip54-ip67-and-ip69k">IP ratings on robots</a> covers what those codes do and do not promise.</p>
+<h2>What should you ask a vendor?</h2>
+<ul>
+<li>Which ISO class was the robot tested to, in operation and not at rest?</li>
+<li>Which edition of ISO 14644-14 was used, and was the test done by the maker or a third party?</li>
+<li>What particle sizes were counted, and what was the emission rate per cycle?</li>
+<li>What is the grease, and is there an outgassing data sheet for it?</li>
+<li>How is the drive cooled, and is the cooling air filtered?</li>
+<li>What is the seal service life, and what does replacing the seals cost?</li>
+<li>Does the quoted class hold at full speed, or only at reduced acceleration?</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Is ISO Class 5 the same as Class 100?</h3><p>At 0.5 µm, yes. Class 100 meant 100 particles per cubic foot, which is about 3,520 per cubic metre, the ISO 5 limit. The Federal Standard 209E classes were withdrawn in 2001.</p>
+<h3>Can an industrial robot be retrofitted for a cleanroom?</h3><p>Partly. Seals, cable routing and a filtered cooling path can be added, but a gearbox with an open breather and standard grease keeps emitting. Makers usually sell a factory cleanroom variant instead of converting a standard arm.</p>
+<h3>Which class do wafer handling robots run in?</h3><p>Most front-end wafer handling sits in ISO Class 3 to ISO Class 5 environments. The robot is often rated one or two classes cleaner than the room so that it does not use up the room's margin.</p>
+
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/robot-ip-ratings-and-washdown-protection-explained-ip54-ip67-and-ip69k">IP ratings and washdown protection</a></li><li><a href="/articles/robot-cable-management-and-dress-packs-explained-routing-bend-radius-and-fatigue">Cable management and dress packs</a></li><li><a href="/articles/why-robots-fail-common-failure-modes-and-how-systems-recover">Why robots fail</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
