@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISO 23247: What the Digital Twin Standard Specifies</title>
+<meta name="description" content="ISO 23247's four parts fix a reference architecture, per-element attributes and information exchange for manufacturing digital twins. What the standard decides, and what it leaves to the integrator.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://robotintelligence.bot/articles/iso-23247-digital-twin-framework-for-robots">
+<meta name="theme-color" content="#05070b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="RobotIntelligence.bot">
+<meta property="og:title" content="ISO 23247: What the Digital Twin Standard Specifies"><meta property="og:description" content="Four parts, four domains, five functional entities and a synchronisation rule that leaves the rate to the application. How ISO 23247 maps onto a robot cell."><meta property="og:url" content="https://robotintelligence.bot/articles/iso-23247-digital-twin-framework-for-robots">
+<meta property="og:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ISO 23247: What the Digital Twin Standard Specifies"><meta name="twitter:description" content="The four parts of ISO 23247, the reference architecture they define, and the synchronisation rate they deliberately do not fix."><meta name="twitter:image" content="https://robotintelligence.bot/robot-intelligence-social.svg">
+<link rel="stylesheet" href="/articles/articles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ISO 23247: What the Digital Twin Standard Specifies", "description": "ISO 23247's four parts fix a reference architecture, per-element attributes and information exchange for manufacturing digital twins. What the standard decides, and what it leaves to the integrator.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://robotintelligence.bot/articles/iso-23247-digital-twin-framework-for-robots"}, "author": {"@type": "Organization", "name": "RobotIntelligence.bot"}, "publisher": {"@type": "Organization", "name": "RobotIntelligence.bot", "url": "https://robotintelligence.bot/"}}</script>
+<style>
+.tw{overflow-x:auto;margin:22px 0}
+.tw table{width:100%;min-width:300px;border-collapse:collapse;font-size:15px}
+.tw th,.tw td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.tw th{color:#e6edf5;font-weight:600}
+.tw td{color:#c3ccd6}
+@media(max-width:520px){.tw table{font-size:13.5px}.tw th,.tw td{padding:8px 9px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="/">RobotIntelligence<span>.bot</span></a><nav aria-label="Primary navigation"><a href="/articles">Guides</a><a href="/buyer-radar">Buyer Radar</a><a href="/#contact">Inquire</a></nav></div></header>
+<main class="w">
+<div class="k">Standards</div>
+<h1>ISO 23247: What the Digital Twin Standard Specifies</h1>
+<div class="meta">Published 2026-12-30 &middot; RobotIntelligence.bot</div>
+<p class="lead">ISO 23247 is the framework standard for digital twins in manufacturing. It is four parts, all first editions published in October 2021 by ISO technical committee 184, subcommittee 4, and it does something narrower than the phrase "digital twin standard" suggests: it defines what a digital twin of a manufacturing element is, how the architecture is divided, which attributes an element's record holds, and how information moves between the parts. It does not pick a protocol, a database, a sync rate or a vendor.</p>
+
+<h2>The definition that does the work</h2>
+<p>The series is built on one sentence: a digital twin is a fit-for-purpose digital representation of an <strong>Observable Manufacturing Element</strong> with synchronisation between the element and its digital representation. The element, shortened to OME, is anything with an observable physical presence or operation in manufacturing: personnel, equipment, material, a process, a facility, the environment, a product, or a supporting document.</p>
+<p>Two consequences follow, and both matter when a robot is the element. First, the twin is defined by the element it represents, not by the software it runs in, so a robot cell can have several twins with different scopes without any of them being wrong. Second, synchronisation is part of the definition, not an optional feature: a static CAD model of a robot is not a twin under this standard, because nothing keeps it current.</p>
+
+<h2>The four parts</h2>
+<div class="tw"><table><thead><tr><th>Part</th><th>Title</th><th>Pages</th><th>The question it answers</th></tr></thead><tbody>
+<tr><td>ISO 23247-1:2021</td><td>Overview and general principles</td><td>12</td><td>What a digital twin is, the terms the other parts use, and the requirements the framework has to meet</td></tr>
+<tr><td>ISO 23247-2:2021</td><td>Reference architecture</td><td>9</td><td>How the system is divided into domains and functional entities</td></tr>
+<tr><td>ISO 23247-3:2021</td><td>Digital representation of manufacturing elements</td><td>24</td><td>Which information attributes a typical element's representation carries</td></tr>
+<tr><td>ISO 23247-4:2021</td><td>Information exchange</td><td>42</td><td>How information moves between the entities of the framework</td></tr>
+</tbody></table></div>
+<p>All four carry the same edition date, October 2021, and the same classification: ICS 25.040.40 for industrial process measurement and control, and 35.240.50 for IT applications in industry. Part 1 entered publication on 22 October 2021. The page counts are a rough guide to where the detail sits: the architecture is a short document, and the two parts that carry the volume are the attribute model and the exchange layer.</p>
+
+<h2>The architecture: four domains, five entities</h2>
+<p>Part 2 gives two views of the same system. The domain view splits the world into four parts, and the entity view names the functional blocks that do the work.</p>
+<div class="tw"><table><thead><tr><th>Domain</th><th>What sits there</th></tr></thead><tbody>
+<tr><td>Observable manufacturing</td><td>The physical element itself, outside the digital twin framework, interacting with the data collection and control layer</td></tr>
+<tr><td>Data collection and device control</td><td>The link between element and twin: reading sensors, and controlling or actuating the element</td></tr>
+<tr><td>Core</td><td>The twin itself: operation and management, applications and services such as analytics and simulation, and resource access and interchange</td></tr>
+<tr><td>User</td><td>Whoever or whatever consumes the twin: a person, a device, an application, an MES, an ERP, or another twin</td></tr>
+</tbody></table></div>
+<p>The functional entities are the OMEs, a data collection and device control entity with separate data-collection and device-control sub-entities, a core entity with operation, application and resource-access sub-entities, a user entity, and a cross-system entity that carries data translation, data assurance and security across domains. The cross-system entity is the one integrators forget: it is where identity mapping and access control live, and it is the reason the standard can stay neutral about which protocol you use.</p>
+
+<h2>What an element's record has to hold</h2>
+<p>Part 3 is the practical part for anyone building a twin of a robot. It describes the basic information attributes for typical observable manufacturing elements, and it splits them into static and dynamic information. Static information is what does not change while the element runs; dynamic information is what the twin has to keep current.</p>
+<p>The standard's instruction is to reuse existing models rather than invent one. It points at IEC 62264-2, the enterprise-control system integration model object attributes, as a way to represent element information, and it says each element should use the enterprise unique identifier where one exists. That last point sounds administrative and is not: a twin whose identifier is a serial number printed on a nameplate cannot be joined to the asset register, the maintenance history or the fleet dashboard without a mapping table that someone has to maintain forever.</p>
+
+<h2>Synchronisation: the rate is yours to choose</h2>
+<p>Part 1 states that synchronisation keeps the twin current with its element through communication protocols "at a rate defined by the application". There is no numeric requirement anywhere in the series. That is deliberate, and it is the single most useful thing to understand before scoping a robot twin, because the rate is set by the decision the twin feeds, not by the standard:</p>
+<ul>
+<li><strong>Virtual commissioning</strong> needs the controller's behaviour reproduced offline. The twin is used before the cell exists, and the "sync" is a re-import when the program changes.</li>
+<li><strong>Condition monitoring</strong> needs a stream fast enough to see the event it is looking for. A gearbox fault shows up in torque and vibration data at a rate a maintenance dashboard never needs to display.</li>
+<li><strong>OEE and throughput</strong> need state transitions and counts, which are events, not a sampled signal.</li>
+<li><strong>Fleet reporting</strong> needs minutes, not milliseconds, and is the case where a fast twin is pure cost.</li>
+</ul>
+<p>A cell that streams every servo cycle into a cloud twin is usually paying for data nobody reads. A cell that syncs once an hour cannot detect a jam. The standard leaves you to answer that question per use case, which is why two twins of the same robot can both conform and behave nothing alike.</p>
+
+<h2>What the standard does not do</h2>
+<ul>
+<li><strong>It is not a certification.</strong> There is no ISO 23247 conformance mark for a digital twin. You can implement the architecture and say so; nobody audits it.</li>
+<li><strong>It does not cover safety functions.</strong> Machine safety for a robot comes from the robot safety standards and the machinery regulation, and a twin is not a safety device.</li>
+<li><strong>It does not specify AI.</strong> Models, learning and inference sit in the application and service sub-entity as applications; the standard does not describe them.</li>
+<li><strong>It does not mandate a protocol or a schema.</strong> The series gives examples of relevant standards for data collection, communication and integration rather than binding one. That is why the same framework can be implemented over OPC UA, MQTT, MTConnect or a vendor API.</li>
+<li><strong>It is not the only framework.</strong> IEC TS 62832 covers the digital factory, the Asset Administration Shell describes an asset for exchange between systems, IPC 2551 addresses digital twin readiness, and IEEE P2806 targets digital representation of physical objects in factory environments. ISO 23247 is the one that describes the twin architecture itself.</li>
+</ul>
+
+<h2>Mapping it onto a robot cell</h2>
+<p>A six-axis cell with a gripper, a safety scanner and a conveyor is one element or several, depending on the scope you declare. The useful split for most integrators is: the robot as one element, the tool as a second, and the cell as a third that aggregates them, because that matches how spares, warranties and maintenance intervals are actually organised.</p>
+<div class="tw"><table><thead><tr><th>Layer</th><th>What it holds for a robot cell</th><th>Changes when</th></tr></thead><tbody>
+<tr><td>Static attributes</td><td>Kinematic model, axis limits, rated payload, tool geometry, controller model, safety configuration</td><td>Engineering change, retrofit, tool swap</td></tr>
+<tr><td>Dynamic attributes</td><td>Joint positions, torque or current, program state, cycle count, alarms, gripper state</td><td>Continuously, at whatever rate the use case needs</td></tr>
+<tr><td>Identity</td><td>Enterprise unique identifier tied to the asset register, plus the manufacturer serial</td><td>Never, for the life of the asset</td></tr>
+<tr><td>Cross-system</td><td>Unit mapping, access control, time synchronisation between controller and twin</td><td>Configuration change</td></tr>
+</tbody></table></div>
+<p>Two failure modes show up again and again in these projects, and neither is a standards problem. The first is a twin built without a declared scope, which then gets asked to answer questions it was never fed data for. The second is a twin with no update path for the static side: the cell is retrofitted with a new gripper, the kinematic model in the twin still describes the old one, and every simulation after that is quietly wrong. Part 3's static/dynamic split is the checklist that catches the second one.</p>
+
+<h2>Where to start</h2>
+<ul>
+<li>Write down the decision the twin has to support, in one sentence. The sync rate, the attributes and the retention period all follow from it.</li>
+<li>Declare the element boundary: robot, tool, cell. Do not let it drift.</li>
+<li>Map the static attributes to a model you already own, such as the URDF or the controller's own configuration export, rather than a new schema.</li>
+<li>Give the twin the same identifier the asset register uses, and keep the manufacturer serial as a secondary key.</li>
+<li>Put the cross-system pieces in place before the first data source: identity, access control and a shared clock. Retrofitting them later means rebuilding the history.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Is ISO 23247 mandatory?</h3><p>No. It is a voluntary international standard. No EU regulation points at it as a compliance route, and there is no certification scheme attached to it.</p>
+<h3>Does ISO 23247 tell me how often to update my twin?</h3><p>No. It requires synchronisation and leaves the rate to the application. The use case decides whether that is milliseconds, events or minutes.</p>
+<h3>Can a robot have more than one digital twin under the standard?</h3><p>Yes. The twin is defined by the element and the scope, so a maintenance twin and a throughput twin of the same cell are separate twins with different attributes and rates.</p>
+<h3>How does ISO 23247 relate to the Asset Administration Shell?</h3><p>They overlap in purpose but differ in scope. The AAS describes an asset for exchange between systems; ISO 23247 describes the architecture of a twin and its synchronisation with the element. A twin can use an AAS as its representation format.</p>
+<h3>Which part do I read first?</h3><p>Part 2 if you are designing the system, Part 3 if you are deciding what data to store. Part 1 is twelve pages and sets the vocabulary the other three use.</p>
+
+<h2>Sources</h2>
+<ul><li><a href="https://www.iso.org/standard/75066.html" rel="noopener">ISO 23247-1:2021, Overview and general principles (published 2021-10-22, 12 pages, ISO/TC 184/SC 4)</a></li><li><a href="https://www.iso.org/standard/78743.html" rel="noopener">ISO 23247-2:2021, Reference architecture (2021-10, 9 pages)</a></li><li><a href="https://www.iso.org/standard/78744.html" rel="noopener">ISO 23247-3:2021, Digital representation of manufacturing elements (2021-10, 24 pages)</a></li><li><a href="https://www.iso.org/standard/78745.html" rel="noopener">ISO 23247-4:2021, Information exchange (2021-10, 42 pages)</a></li><li><a href="https://doi.org/10.6028/NIST.AMS.400-2" rel="noopener">NIST Advanced Manufacturing Series 400-2, Use Case Scenarios for Digital Twin Implementation Based on ISO 23247 (May 2021): the four domains, five functional entities and the synchronisation-rate wording</a></li></ul>
+<aside class="rel"><h2>Related guides</h2><ul><li><a href="/articles/eu-machinery-regulation-2023-1230-what-changes-for-robots">The Machinery Regulation and robots</a></li><li><a href="/articles/urdf-explained-how-robots-are-described-in-ros">URDF: how robots are described in ROS</a></li><li><a href="/articles/time-sensitive-networking-tsn-for-robot-cells">Time-sensitive networking for robot cells</a></li><li><a href="/articles/eu-battery-passport-for-robots-2027">The EU Battery Passport and robots</a></li></ul><p><a href="/articles">All guides</a> &middot; <a href="/">RobotIntelligence.bot home</a></p></aside>
+</main>
+<footer><div class="w">RobotIntelligence.bot is a premium domain for robotics intelligence, Physical AI and embodied AI. <a href="/#contact">Inquire about the domain</a> &middot; <a href="/privacy">Privacy</a></div></footer>
+<script src="/assets/js/adsterra-ads.js" defer></script>
+</body></html>
